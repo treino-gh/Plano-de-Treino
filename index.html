@@ -232,7 +232,7 @@ body{padding-bottom:110px}
 body{background:light-dark(#f4f4f6,#0e0f11)}
 .appbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .ab{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(5vw,16px)}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:850;font-stretch:115%;font-size:20px;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;flex:none;color:var(--ink);text-decoration:none;font-weight:850;font-stretch:115%;font-size:20px;letter-spacing:-.01em}
 .brand svg{width:32px;height:32px}
 .appbar .acct{display:flex;flex-direction:column;align-items:flex-end;text-decoration:none;color:var(--soft);font-size:13px;line-height:1.3;max-width:55%}
 .appbar .acct b{font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
@@ -396,6 +396,12 @@ svg.body .on{fill:var(--mus);stroke:var(--card);stroke-width:1.2;stroke-linejoin
 .vars{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:var(--soft)}
 .vchip{font:inherit;font-size:13px;font-weight:600;min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--mute2);background:var(--bg);color:var(--ink);cursor:pointer}
 .vchip:hover{border-color:var(--ink)}
+.dhead{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:flex-start}
+.dqcard{margin-top:18px;padding:20px;border-radius:18px;border:1.5px solid var(--line);display:grid;gap:16px}
+.dqcard h3{margin:0;font-size:22px}
+.dq{border:0;margin:0;padding:0;display:grid;gap:8px}
+.dq legend{font-weight:700;font-size:16px;padding:0;margin-bottom:6px}
+.dq .msg{margin:0}
 @media(max-width:600px){
 .week{gap:4px}.lab{font-size:13px}.lab span{display:none}
 #sheet thead{display:none}
@@ -523,9 +529,11 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 
 <section class="band diet view" data-view="dieta">
 <div class="wrap">
-<h2 id="dietTitle">Dieta</h2>
-<p class="focus" id="dietIntro"></p>
+<div class="dhead"><div><h2 id="dietTitle">Dieta</h2>
+<p class="focus" id="dietIntro"></p></div><button class="btn" type="button" id="dietEdit" hidden>Editar preferências</button></div>
 <div class="figs" id="dietFigs"></div>
+<div id="dietQ" hidden></div>
+<div id="dietBody">
 <div id="meals"></div>
 
 <div class="meal">
@@ -547,9 +555,10 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 
 <div class="meal">
 <div class="mh"><h3>Lista de compras base</h3></div>
-<ul class="shop"><li>Ovos (bastante)</li><li>Leite integral</li><li>Pasta de amendoim</li><li>Aveia em flocos</li><li>Banana</li><li>Pão francês ou de forma</li><li>Arroz e feijão</li><li>Frango e carne moída</li><li>Atum ou sardinha em lata</li><li>Macarrão</li><li>Amendoim torrado ou paçoca</li><li>Iogurte natural integral</li><li>Muçarela e presunto</li><li>Azeite</li><li>Whey (Growth) e creatina</li></ul>
+<p class="msg">Tudo que aparece nas suas opções:</p><ul class="shop" id="shopList"></ul>
 </div>
 <p class="note">Calorias e proteínas são aproximadas, com base na tabela TACO e em rótulos comuns; marcas e preparos mudam os valores. Quem decide se está bom é a balança.</p>
+</div>
 </div>
 </section>
 
@@ -614,6 +623,6 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 
 <script src="config.js?v=3.2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="app.js?v=3.8"></script>
+<script src="app.js?v=3.9"></script>
 </body>
 </html>

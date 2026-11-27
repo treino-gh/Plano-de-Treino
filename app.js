@@ -535,22 +535,157 @@ $('hoje').addEventListener('click',e=>{const b=e.target.closest('[data-goday]');
 $('hjPesoForm').addEventListener('submit',async e=>{e.preventDefault();const kg=num($('hjKg').value),m=$('hjMsg');if(!(kg>20&&kg<300)){m.textContent='Confira o peso.';return}
 m.textContent='Salvando…';try{const p=await S.store.addPeso({data:today(),kg});S.peso.push(p);$('hjKg').value='';m.textContent='';toast('Peso salvo.');renderHoje();renderProg();renderDieta();renderPerfil()}catch(err){m.textContent='Não deu pra salvar.'}});
 
-/* ---------- tela: dieta ---------- */
-const SHARE=[.19,.12,.25,.20,.24,0];
+/* ---------- dieta personalizada ---------- */
+// alimento: [nome, unidade, passo, kcal por unidade, proteína por unidade, etiquetas, gramas por unidade (só exibição)]
+const F={
+pao_frances:['Pão francês','unid.',.5,150,4,['gluten'],50],
+pao_forma:['Pão de forma','fatias',1,65,2.2,['gluten'],25],
+pao_integral:['Pão integral','fatias',1,62,3,['gluten'],25],
+tapioca:['Tapioca (goma hidratada)','g',10,2.4,0,[]],
+cuscuz:['Cuscuz de milho','g',10,1.13,.022,[]],
+ovo:['Ovo','unid.',1,72,6.3,['ovo'],50],
+mucarela:['Muçarela','fatias',1,45,3.5,['leite','queijo'],15],
+queijo_branco:['Queijo branco','fatias',1,70,5,['leite','queijo'],30],
+peito_peru:['Peito de peru','fatias',1,16,3,['carne'],15],
+requeijao:['Requeijão light','colheres de sopa',.5,55,3,['leite'],30],
+manteiga:['Manteiga','colheres de chá',.5,36,0,['leite'],5],
+leite_int:['Leite integral','ml',50,.61,.032,['leite','leiteb']],
+leite_desn:['Leite desnatado','ml',50,.35,.034,['leite','leiteb']],
+leite_zl:['Leite sem lactose','ml',50,.45,.033,['leite']],
+bebida_veg:['Bebida vegetal de soja','ml',50,.4,.03,['soja']],
+iogurte:['Iogurte natural','g',10,.62,.04,['leite','iog']],
+iogurte_zl:['Iogurte sem lactose','g',10,.6,.04,['leite']],
+whey:['Whey protein','g',5,4,.77,['leite','whey']],
+whey_veg:['Proteína vegetal em pó','g',5,3.9,.72,['soja']],
+banana:['Banana','unid.',.5,90,1,['banana']],
+maca:['Maçã','unid.',.5,70,.3,[]],
+mamao:['Mamão','g',10,.4,.005,[]],
+aveia:['Aveia em flocos','g',5,3.85,.14,['gluten','aveia']],
+pasta_amendoim:['Pasta de amendoim','g',5,6,.27,['amendoim']],
+amendoim:['Amendoim torrado','g',5,5.7,.26,['amendoim']],
+castanhas:['Castanhas (caju ou pará)','g',5,6,.16,['castanha']],
+arroz:['Arroz','g',10,1.28,.025,[]],
+arroz_int:['Arroz integral','g',10,1.24,.026,[]],
+feijao:['Feijão','g',10,.76,.048,['feijao']],
+grao:['Grão-de-bico cozido','g',10,1.64,.089,[]],
+macarrao:['Macarrão cozido','g',10,1.57,.058,['gluten']],
+batata:['Batata cozida','g',10,.52,.012,[]],
+batata_doce:['Batata-doce cozida','g',10,.77,.006,['batata_doce']],
+mandioca:['Mandioca cozida','g',10,1.25,.006,[]],
+frango:['Peito de frango','g',10,1.59,.32,['frango']],
+carne_moida:['Carne moída (patinho)','g',10,2.19,.359,['carne','vermelha']],
+bife:['Bife (alcatra ou patinho)','g',10,2.1,.3,['carne','vermelha']],
+tilapia:['Tilápia','g',10,1.28,.26,['peixe']],
+atum:['Atum em água','g',10,1.16,.26,['peixe','atum']],
+tofu:['Tofu','g',10,.8,.085,['soja','tofu']],
+molho:['Molho de tomate','colheres de sopa',1,10,.3,[]],
+azeite:['Azeite','colheres de sopa',.5,72,0,[]],
+salada:['Salada e legumes','à vontade',0,40,2,[]],
+cafe:['Café sem açúcar','à vontade',0,0,0,[]]};
+// opções: [nome, objetivos, [[alimento, quantidade-base]]]
+const MEALS={
+cafe:{n:'Café da manhã',w:'Antes de sair de casa.',o:[
+['Pão com ovos','pmg',[['pao_frances',2],['ovo',2],['leite_int',200]]],
+['Misto quente','mg',[['pao_forma',2],['mucarela',2],['peito_peru',2],['leite_int',200]]],
+['Pão integral com ovos e queijo','pm',[['pao_integral',2],['ovo',2],['queijo_branco',1],['cafe',1]]],
+['Tapioca com ovo','pmg',[['tapioca',60],['ovo',2],['queijo_branco',1],['cafe',1]]],
+['Cuscuz com ovos','pmg',[['cuscuz',150],['ovo',2],['manteiga',1],['leite_int',150]]],
+['Iogurte com fruta e aveia','pm',[['iogurte',170],['mamao',150],['aveia',20]]],
+['Vitamina reforçada','g',[['leite_int',300],['banana',1],['aveia',40],['pasta_amendoim',30]]],
+['Pão com pasta de amendoim (vegano)','pmg',[['pao_integral',2],['pasta_amendoim',20],['banana',1],['bebida_veg',200]]],
+['Tapioca com banana e castanhas (vegano)','pmg',[['tapioca',60],['banana',1],['castanhas',15],['bebida_veg',200]]],
+['Cuscuz com tofu mexido (vegano)','pmg',[['cuscuz',150],['tofu',120],['azeite',.5],['cafe',1]]]]},
+lanche:{n:'Lanche',w:'Prático pra levar na mochila.',o:[
+['Fruta e castanhas','pmg',[['maca',1],['castanhas',20]]],
+['Iogurte com banana','pmg',[['iogurte',170],['banana',1]]],
+['Pão com pasta de amendoim','mg',[['pao_integral',2],['pasta_amendoim',30]]],
+['Ovos cozidos e fruta','pm',[['ovo',2],['maca',1]]],
+['Shake de whey','pmg',[['whey',30],['leite_desn',250],['banana',1]]],
+['Sanduíche de frango','pmg',[['pao_integral',2],['frango',60],['salada',1]]],
+['Shake vegetal','pmg',[['whey_veg',30],['bebida_veg',250],['banana',1]]],
+['Banana com amendoim (vegano)','mg',[['banana',1],['amendoim',25]]],
+['Shake hipercalórico caseiro','g',[['leite_int',300],['whey',30],['banana',1],['pasta_amendoim',30],['aveia',30]]]]},
+principal:{n:'Refeição',w:'Monte o prato e complete com salada à vontade.',o:[
+['Arroz, feijão e frango','pmg',[['arroz',200],['feijao',140],['frango',150],['salada',1],['azeite',.5]]],
+['Arroz, feijão e carne','pmg',[['arroz',200],['feijao',140],['bife',150],['salada',1],['azeite',.5]]],
+['Macarrão com carne moída','mg',[['macarrao',220],['carne_moida',150],['molho',3],['salada',1]]],
+['Batata-doce com tilápia','pmg',[['batata_doce',250],['tilapia',180],['salada',1],['azeite',1]]],
+['Arroz integral, feijão e ovos','pmg',[['arroz_int',180],['feijao',140],['ovo',3],['salada',1]]],
+['Arroz, feijão e atum','pm',[['arroz',180],['feijao',140],['atum',120],['salada',1],['azeite',.5]]],
+['Mandioca com carne','mg',[['mandioca',220],['bife',150],['salada',1]]],
+['Arroz, grão-de-bico e tofu (vegano)','pmg',[['arroz',180],['grao',150],['tofu',150],['salada',1],['azeite',1]]],
+['Batata-doce, feijão e tofu (vegano)','pmg',[['batata_doce',250],['feijao',140],['tofu',150],['salada',1],['azeite',1]]],
+['Arroz, feijão e grão-de-bico (vegano)','pmg',[['arroz',180],['feijao',140],['grao',120],['salada',1],['azeite',1]]],
+['Batata, feijão e frango','pm',[['batata',300],['feijao',140],['frango',150],['salada',1],['azeite',.5]]]]},
+ceia:{n:'Ceia',w:'Antes de dormir.',o:[
+['Iogurte com aveia','pmg',[['iogurte',170],['aveia',20]]],
+['Leite com aveia','g',[['leite_int',300],['aveia',30]]],
+['Ovos mexidos','pm',[['ovo',2]]],
+['Queijo branco e fruta','pm',[['queijo_branco',2],['maca',1]]],
+['Fruta com pasta de amendoim (vegano)','pmg',[['banana',1],['pasta_amendoim',15]]]]}};
+const MEALPLAN={3:[['cafe',.3],['principal',.4,'Almoço'],['principal',.3,'Jantar']],4:[['cafe',.25],['principal',.35,'Almoço'],['lanche',.15,'Lanche da tarde'],['principal',.25,'Jantar']],5:[['cafe',.2],['lanche',.12,'Lanche da manhã'],['principal',.3,'Almoço'],['lanche',.15,'Lanche da tarde'],['principal',.23,'Jantar']],6:[['cafe',.18],['lanche',.1,'Lanche da manhã'],['principal',.27,'Almoço'],['lanche',.15,'Lanche da tarde'],['principal',.22,'Jantar'],['ceia',.08]]};
+const DQ={
+restr:[['vegetariano','Vegetariano'],['vegano','Vegano'],['lactose','Intolerância à lactose'],['gluten','Sem glúten (celíaco)']],
+alerg:[['amendoim','Amendoim'],['castanha','Castanhas'],['ovo','Ovo'],['leite','Proteína do leite'],['peixe','Peixe e frutos do mar'],['soja','Soja']],
+nao:[['ovo','Ovo'],['frango','Frango'],['vermelha','Carne vermelha'],['peixe','Peixe'],['atum','Atum'],['leiteb','Leite'],['iog','Iogurte'],['queijo','Queijo'],['amendoim','Pasta de amendoim'],['aveia','Aveia'],['banana','Banana'],['feijao','Feijão'],['batata_doce','Batata-doce'],['tofu','Tofu'],['whey','Whey']]};
+const DKEY=()=>'ficha-dieta-'+(S.user?S.user.id:'local');
+function dietPrefs(){const d=S.perfil.dieta&&typeof S.perfil.dieta==='object'?S.perfil.dieta:LSget(DKEY(),null);return d&&d.done?d:null}
+function blocked(p){const b=new Set();const r=p.restr||[],a=p.alerg||[],n=p.nao||[];
+if(r.includes('vegetariano')||r.includes('vegano'))['carne','frango','peixe'].forEach(x=>b.add(x));
+if(r.includes('vegano'))['ovo','leite'].forEach(x=>b.add(x));
+if(r.includes('gluten'))b.add('gluten');a.forEach(x=>b.add(x));n.forEach(x=>b.add(x));return b}
+function subFood(id,p,obj){const r=p.restr||[],a=p.alerg||[];
+if(r.includes('lactose')&&!a.includes('leite')&&!r.includes('vegano')){if(id==='leite_int'||id==='leite_desn')return'leite_zl';if(id==='iogurte')return'iogurte_zl'}
+if(id==='whey'&&(r.includes('vegano')||a.includes('leite')))return'whey_veg';
+if((r.includes('vegano')||a.includes('leite'))&&(id==='leite_int'||id==='leite_desn'))return'bebida_veg';
+if(obj==='perder'){if(id==='leite_int')return'leite_desn';if(id==='pao_forma'||id==='pao_frances')return'pao_integral'}
+if(obj==='ganhar'&&id==='leite_desn')return'leite_int';return id}
+const roundStep=(q,st)=>st?Math.max(st,Math.round(q/st)*st):q;
+const fmtQ=(q,u)=>{const v=(Math.round(q*10)/10).toLocaleString('pt-BR');if(u==='à vontade')return'à vontade';if(u==='g'||u==='ml')return v+' '+u;return v+' '+(q<=1&&u==='fatias'?'fatia':q<=1&&u==='colheres de sopa'?'colher de sopa':q<=1&&u==='colheres de chá'?'colher de chá':u)};
+function buildOption(opt,p,obj,target){
+const bl=blocked(p);let items=opt[2].map(([id,q])=>[subFood(id,p,obj),q]);
+if(items.some(([id])=>F[id][5].some(t=>bl.has(t))))return null;
+const base=items.reduce((s,[id,q])=>s+F[id][3]*q,0),fixed=items.filter(([id])=>!F[id][2]).reduce((s,[id,q])=>s+F[id][3]*q,0);
+const f=Math.min(2.4,Math.max(.5,(target-fixed)/Math.max(1,base-fixed)));
+items=items.map(([id,q])=>{const st=F[id][2];return[id,st?roundStep(q*f,st):q]});
+const kcal=items.reduce((s,[id,q])=>s+F[id][3]*q,0),prot=items.reduce((s,[id,q])=>s+F[id][4]*q,0);
+const name=items.some(x=>x[0]==='whey_veg')&&/whey/i.test(opt[0])?'Shake de proteína vegetal':opt[0];
+return{name,items,kcal,prot}}
 function renderDieta(){
-const mt=metas(),L='ABCD';
-const title={ganhar:'Dieta pra ganhar peso',manter:'Dieta pra manter o peso',perder:'Dieta pra perder gordura'}[mt.obj];
-$('dietTitle').textContent=title;
-$('dietIntro').textContent=mt.ok?'As metas abaixo foram calculadas com o seu perfil. Escolha uma opção em cada refeição e ajuste as porções pela porcentagem indicada.':'Preencha seu perfil (peso, altura, idade e objetivo) pra calcular as suas calorias. Até lá, os valores abaixo são pra quem tem uns 56 kg e quer ganhar peso.';
-const kcal=mt.ok?mt.kcal:3200,prot=mt.ok?mt.prot:110,rt=RATE[mt.obj]||RATE.ganhar;
+const mt=metas(),p=dietPrefs(),box=$('dietQ');
+const title={ganhar:'Dieta pra ganhar peso',manter:'Dieta pra manter o peso',perder:'Dieta pra perder gordura'}[mt.obj];$('dietTitle').textContent=title;
+if(!p){$('dietBody').hidden=true;box.hidden=false;renderDietQ(null);$('dietIntro').textContent='Antes de montar sua dieta, me conta um pouco do que você come.';$('dietFigs').innerHTML='';$('dietEdit').hidden=true;return}
+box.hidden=true;$('dietBody').hidden=false;$('dietEdit').hidden=false;
+const kcal=mt.ok?mt.kcal:3200,prot=mt.ok?mt.prot:110,rt=RATE[mt.obj]||RATE.ganhar,og=mt.obj[0];
+const tags=[...(p.restr||[]).filter(x=>!(x==='vegetariano'&&(p.restr||[]).includes('vegano'))).map(x=>DQ.restr.find(y=>y[0]===x)[1]),...(p.alerg||[]).map(x=>'alergia a '+DQ.alerg.find(y=>y[0]===x)[1].toLowerCase()),...(p.nao||[]).length?['sem '+(p.nao||[]).map(x=>DQ.nao.find(y=>y[0]===x)[1].toLowerCase()).join(', ')]:[]];
+$('dietIntro').textContent=(mt.ok?'Calculada pelo seu perfil':'Preencha o perfil pra calcular suas calorias; até lá, uso valores padrão')+` · ${p.ref} refeições por dia`+(tags.length?' · '+tags.join(' · '):'')+'. As quantidades já estão ajustadas pra bater a sua meta.';
 $('dietFigs').innerHTML=`<div class="fg"><strong>${fmtInt(kcal)} kcal</strong><span>meta por dia${mt.ok?'':' (padrão)'}</span></div><div class="fg"><strong>${prot} g</strong><span>proteína por dia</span></div><div class="fg"><strong>${mt.ok?fmtInt(mt.tdee)+' kcal':'—'}</strong><span>gasto estimado por dia</span></div><div class="fg"><strong>${rt[3]}</strong><span>ritmo esperado por semana</span></div>`;
-$('meals').innerHTML=M.map((m,mi)=>{const share=SHARE[mi],tgt=share?Math.round(kcal*share/10)*10:0;
-const avg=m.o.reduce((a,o)=>a+o[1].reduce((x,f)=>x+f[2],0),0)/m.o.length,pct=tgt?Math.round(tgt/avg*20)*5:0;
-const ceia=!share;if(ceia&&mt.obj==='perder')return'';
-return `<div class="meal"><div class="mh"><h3>${m.n}</h3><span>${ceia?'opcional':'sua meta: ~'+fmtInt(tgt)+' kcal'}</span><p>${m.w}${!ceia&&Math.abs(pct-100)>=10?` <b class="pct">Suas porções: ~${pct}% das quantidades mostradas.</b>`:''}</p></div><div class="opts">${m.o.map((o,i)=>{const k=o[1].reduce((a,f)=>a+f[2],0),pr=o[1].reduce((a,f)=>a+f[3],0);return `<div class="opt"><h4>Opção ${L[i]}: ${o[0]}</h4><ul class="fl">${o[1].map(f=>`<li>${f[0]}<small>${f[1]}</small><b>${f[2]} kcal</b></li>`).join('')}</ul><div class="tot"><span>${fmtInt(k)} kcal</span><span>${pr} g proteína</span></div></div>`}).join('')}</div></div>`}).join('');
+const L='ABCDEFGHI',shop=new Map();
+$('meals').innerHTML=(MEALPLAN[p.ref]||MEALPLAN[5]).map(([k,share,label])=>{const m=MEALS[k],tgt=Math.round(kcal*share/10)*10;
+const seen=new Set();const opts=m.o.filter(o=>o[1].includes(og)).map(o=>buildOption(o,p,mt.obj,tgt)).filter(o=>{if(!o)return false;const k=o.items.map(x=>x[0]).sort().join();if(seen.has(k))return false;seen.add(k);return true}).slice(0,4);
+opts.forEach(o=>o.items.forEach(([id])=>{if(F[id][2])shop.set(F[id][0],1)}));
+const body=opts.length?opts.map((o,i)=>`<div class="opt"><h4>Opção ${L[i]}: ${esc(o.name)}</h4><ul class="fl">${o.items.map(([id,q])=>`<li>${esc(F[id][0])}<small>${esc(fmtQ(q,F[id][1]))}${F[id][6]&&F[id][1]!=='g'&&F[id][2]?' ('+fmtInt(q*F[id][6])+' g)':''}</small><b>${F[id][3]?fmtInt(F[id][3]*q)+' kcal':''}</b></li>`).join('')}</ul><div class="tot"><span>${fmtInt(o.kcal)} kcal</span><span>${Math.round(o.prot)} g proteína</span></div></div>`).join(''):'<p class="msg">Nenhuma opção desta refeição combina com as suas restrições. Toque em "Editar preferências" pra revisar.</p>';
+return `<div class="meal"><div class="mh"><h3>${label||m.n}</h3><span>meta: ~${fmtInt(tgt)} kcal</span><p>${m.w}</p></div><div class="opts">${body}</div></div>`}).join('');
+const bl=blocked(p);
+$('mist').innerHTML=MI2.filter(r=>!r[4].some(t=>bl.has(t))).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]} g</td></tr>`).join('');
+$('carb').innerHTML=CA.filter((r,i)=>!(bl.has('gluten')&&/Macarrão|Pão/.test(r[0]))).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]} g</td></tr>`).join('');
+$('shopList').innerHTML=[...shop.keys()].sort().map(x=>`<li>${esc(x)}</li>`).join('');
 }
-const trr=a=>a.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]} g</td></tr>`).join('');
-$('mist').innerHTML=trr(MI);$('carb').innerHTML=trr(CA);
+const MI2=[['Peito de frango grelhado','150 g',240,48,['frango']],['Coxa ou sobrecoxa sem pele','150 g',300,39,['frango']],['Carne moída (patinho)','150 g',330,53,['carne','vermelha']],['Bife (acém, alcatra)','150 g',320,42,['carne','vermelha']],['Tilápia ou outro peixe','150 g',190,39,['peixe']],['Ovos','4 unid.',290,25,['ovo']],['Atum em lata (em água)','1 lata (120 g)',140,30,['peixe','atum']],['Tofu','200 g',160,17,['soja','tofu']],['Grão-de-bico ou lentilha cozidos','200 g',330,18,[]]];
+function renderDietQ(p){const cur=p||{restr:[],alerg:[],nao:[],ref:5};
+const grp=(k,title,hint)=>`<fieldset class="dq"><legend>${title}</legend>${hint?`<p class="msg">${hint}</p>`:''}<div class="chips">${DQ[k].map(([v,l])=>`<button type="button" class="chip" data-dq="${k}" data-v="${v}" aria-pressed="${(cur[k]||[]).includes(v)}">${l}</button>`).join('')}</div></fieldset>`;
+$('dietQ').innerHTML=`<div class="dqcard"><h3>Antes de montar sua dieta</h3><p class="msg">Marque o que vale pra você. Se nada valer, é só deixar em branco e salvar.</p>${grp('restr','Restrições')}${grp('alerg','Alergias','As opções com esses alimentos somem da sua dieta.')}${grp('nao','Não gosto de comer')}<fieldset class="dq"><legend>Quantas refeições você faz por dia?</legend><div class="chips">${[3,4,5,6].map(n=>`<button type="button" class="chip" data-ref="${n}" aria-pressed="${cur.ref===n}">${n} refeições</button>`).join('')}</div></fieldset><div class="obrow"><button type="button" class="btn pri" id="dqSave">Montar minha dieta</button>${p?'<button type="button" class="btn" id="dqCancel">Cancelar</button>':''}<span class="msg" id="dqMsg" role="status"></span></div></div>`}
+$('dietQ').addEventListener('click',async e=>{const c=e.target.closest('[data-dq]');if(c){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true');
+if(c.dataset.v==='vegano'&&c.getAttribute('aria-pressed')==='true'){const v=$('dietQ').querySelector('[data-dq=restr][data-v=vegetariano]');v.setAttribute('aria-pressed','true')}return}
+const r=e.target.closest('[data-ref]');if(r){$('dietQ').querySelectorAll('[data-ref]').forEach(x=>x.setAttribute('aria-pressed',String(x===r)));return}
+if(e.target.closest('#dqCancel')){renderDieta();return}
+if(e.target.closest('#dqSave')){const g=k=>[...$('dietQ').querySelectorAll(`[data-dq=${k}][aria-pressed=true]`)].map(x=>x.dataset.v);
+const rb=$('dietQ').querySelector('[data-ref][aria-pressed=true]');const d={done:true,restr:g('restr'),alerg:g('alerg'),nao:g('nao'),ref:rb?+rb.dataset.ref:5};
+$('dqMsg').textContent='Salvando…';LSset(DKEY(),d);
+try{await S.store.savePerfil({dieta:d});S.perfil.dieta=d}catch(err){S.perfil.dieta=d}
+renderDieta();window.scrollTo(0,0)}});
+$('dietEdit').addEventListener('click',()=>{$('dietBody').hidden=true;$('dietQ').hidden=false;renderDietQ(dietPrefs());$('dietEdit').hidden=true});
+
 
 /* ---------- assistente (chat) ---------- */
 const OB={step:0,a:{}};

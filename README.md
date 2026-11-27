@@ -11,7 +11,7 @@ Depois de criar a conta (com confirmação de senha), um assistente em formato d
 - **Hoje**: treino do dia com botão de começar, anel da semana, sequência, peso, volume semanal, recordes recentes e dica do dia.
 - **Treino**: semana em "anilhas", imagem de execução, músculos trabalhados, registro série por série (carga e repetições, ✓ inicia o descanso e a última série salva o exercício), recorde pessoal e 1RM estimado, cronômetro de descanso automático e editor de treino (trocar, adicionar, remover e reordenar exercícios; escolher dias de descanso).
 - **Progresso**: peso corporal, ritmo semanal comparado ao objetivo, frequência, sequência de semanas batendo a meta, volume por semana, evolução da carga por exercício e status (progredindo, subir carga, travado).
-- **Dieta**: metas de calorias e proteína calculadas pelo perfil (Mifflin-St Jeor + nível de atividade + objetivo), opções por refeição e porcentagem de porção pra cada pessoa.
+- **Dieta**: na primeira visita, a pessoa marca restrições (vegetariano, vegano, sem lactose, sem glúten), alergias, alimentos que não gosta e quantas refeições faz por dia. As metas de calorias e proteína vêm do perfil (Mifflin-St Jeor + atividade + objetivo), o cardápio muda por objetivo, as opções incompatíveis somem e as quantidades de cada alimento são recalculadas pra bater a meta de cada refeição. A lista de compras acompanha.
 - **Dicas** e **Perfil** (dados pessoais, conta, backup).
 
 Funciona como app instalável (PWA): no celular, "Adicionar à tela inicial".

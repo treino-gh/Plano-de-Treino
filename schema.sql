@@ -58,3 +58,6 @@ grant usage on schema public to authenticated;
 grant select, insert, update, delete on public.perfis    to authenticated;
 grant select, insert, update, delete on public.registros to authenticated;
 grant select, insert, update, delete on public.pesagens  to authenticated;
+
+-- Preferências da dieta (restrições, alergias, alimentos que não gosta, refeições por dia).
+alter table public.perfis add column if not exists dieta jsonb;
