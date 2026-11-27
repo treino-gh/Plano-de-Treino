@@ -366,15 +366,15 @@ function renderTreino(){
 renderWeek();const d=(S.editing?S.draft:S.plan)[S.day];const sheet=$('sheet');
 const c=d.rest?['#8a8f98','#fff']:PL[d.p];sheet.style.setProperty('--c',c[0]);sheet.style.setProperty('--ct',c[1]);
 $('dtag').textContent=WD[S.day]+(S.day===(new Date().getDay()+6)%7?' · hoje':'');
-$('editBtn').hidden=S.editing;$('shareBtn').hidden=S.editing;
+$('editBtn').hidden=S.editing;$('shareBtn').hidden=S.editing;$('focusBtn').hidden=S.editing||(S.editing?S.draft:S.plan)[S.day].rest;
 if(S.editing){$('dname').textContent='Editando o treino';$('dfocus').textContent='Troque, adicione, remova ou reordene os exercícios de cada dia. Toque num dia acima pra editar outro.';rows.innerHTML=editorHTML(d);dayProgress();return}
-if(d.rest){$('dname').textContent='Dia de descanso';$('dfocus').textContent='Recuperar também faz o músculo crescer: coma bem, beba água e durma 7–9 h.';rows.innerHTML='';dayProgress();return}
+if(d.rest){S.focus=null;document.body.classList.remove('focusing');$('dname').textContent='Dia de descanso';$('dfocus').textContent='Recuperar também faz o músculo crescer: coma bem, beba água e durma 7–9 h.';rows.innerHTML='';dayProgress();return}
 const sets=d.ex.reduce((a,it)=>a+(rangeOf(it.s).sets||3),0);
 $('dname').textContent='Treino '+d.n;$('dfocus').textContent=(d.f?d.f+' ':'')+`${sets} séries · uns ${Math.round(sets*2.4/5)*5} min.`;
 rows.innerHTML=d.ex.map((it,i)=>{const e=exInfo(it),q=encodeURIComponent(e.name.replace(/\(.*?\)/g,'')+' execução'),done=todayRegs(e.id).length>0;
 const img=e.img?`<img src="img/${e.img}.webp" alt="Execução: ${esc(e.name)}" loading="lazy" width="240" height="180">`:`<div class="noimg"><span>${esc(e.name)}</span></div>`;
 return `<article class="exr${done?' done':''}" data-id="${esc(e.id)}"><div class="media">${img}<div class="mus" title="Músculos trabalhados">${body(e.m)}</div></div><div class="info"><span class="num">Exercício ${i+1} de ${d.ex.length}</span><div class="ex">${esc(e.name)}</div><p class="tip">${esc(e.tip)}</p><a class="yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Ver vídeo no YouTube</a>${variantsOf(e.id).length?`<div class="vars"><span>Trocar por:</span>${variantsOf(e.id).map(v=>`<button type="button" class="vchip" data-swap="${i}:${v}">${esc(LIB[v][0])}</button>`).join('')}</div>`:''}<p class="last" id="last-${i}"></p></div><div class="side"><div class="sethead"><span class="sr">${esc(it.s)}</span>${done?'<span class="donechip">Feito hoje</span>':''}</div><ol class="sets" id="sets-${i}">${setRows(i,it)}</ol><div class="setfoot"><button type="button" class="link" data-addset="${i}">+ série</button><button class="btn sm" type="button" data-save="${i}">${done?'Registrar de novo':'Salvar exercício'}</button></div></div></article>`}).join('');
-fillLast();dayProgress();
+fillLast();dayProgress();applyFocus();
 }
 function fillLast(){
 if(S.editing)return;const d=S.plan[S.day];if(d.rest)return;
@@ -397,7 +397,7 @@ try{const r=await S.store.addReg({data:today(),ex:info.id,nome:info.name,kg,reps
 const sv=ses();delete sv.ex[info.id];sesSave(sv);
 const pr=info.id!=='cardio'&&prev.length&&(kg>prevMax||nowE>prevE+0.01);
 if(pr)toast(`<b>Novo recorde!</b> ${esc(info.name)}: ${esc(kgf(kg))} × ${reps[0]}`,'pr');else if(!auto)toast('Exercício salvo.');
-renderTreino();renderProg();renderHoje();checkDayDone()}
+renderTreino();renderProg();renderHoje();checkDayDone();syncStats();if(S.focus!=null)focusNext()}
 catch(err){el.textContent='Não deu pra salvar agora. Tente de novo.';if(b){b.disabled=false;b.textContent='Salvar exercício'}}}
 function checkDayDone(){const d=S.plan[S.day];if(d.rest)return;if(!d.ex.every(it=>todayRegs(it.id).length))return;
 const key='ficha-fim-'+today()+'-'+S.day;if(LSget(key,false))return;LSset(key,true);
@@ -464,7 +464,7 @@ $('pesoMeta').textContent='meta: '+rt[2];
 chart($('pchart'),ps.map(p=>({l:p.data,y:p.kg})),'kg','Sem pesagens ainda. Registre seu peso acima.');
 $('plist').innerHTML=[...ps].reverse().slice(0,8).map(p=>`<li><div>${dm(p.data)} <span>· ${esc(kgf(p.kg))}${p.pend?' · a enviar':''}</span></div><button class="del" type="button" data-delp="${esc(p.id)}">Apagar</button></li>`).join('');
 let c='<em></em>'+['S','T','Q','Q','S','S','D'].map(x=>`<b>${x}</b>`).join('');const t0=today();
-for(let w=7;w>=0;w--){const st=new Date(mon);st.setDate(st.getDate()-7*w);let n=0,cells='';for(let i=0;i<7;i++){const d=new Date(st);d.setDate(d.getDate()+i);const k=iso(d),on=days.has(k);if(on)n++;cells+=`<i class="${k>t0?'fut':on?'on':''}" title="${dm(k)}"></i>`}c+=`<em>${dm(iso(st))} · ${n}/${goal}</em>${cells}`}
+for(let w=7;w>=0;w--){const st=new Date(mon);st.setDate(st.getDate()-7*w);let n=0,cells='';for(let i=0;i<7;i++){const d=new Date(st);d.setDate(d.getDate()+i);const k=iso(d),on=days.has(k);if(on)n++;cells+=`<button type="button" class="cd ${k>t0?'fut':on?'on':''}" data-day="${k}" ${k>t0?'disabled':''} aria-label="${dm(k)}${on?', treinou':''}" title="${dm(k)}"></button>`}c+=`<em>${dm(iso(st))} · ${n}/${goal}</em>${cells}`}
 $('cal').innerHTML=c;$('freqTxt').textContent=`${days.size} ${days.size===1?'dia treinado':'dias treinados'} no total`;$('freqMeta').textContent=goal;
 const list=exList(),cur=exsel.value||LSget('ficha-exsel','');
 exsel.innerHTML=list.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}${x.old?' (fora do treino atual)':''}</option>`).join('');
@@ -473,7 +473,7 @@ $('extab').innerHTML=list.map(x=>{const rs=recsOf(x.id);if(!rs.length)return'';c
 {const vs=[];for(let w=7;w>=0;w--){const m=monday(new Date());m.setDate(m.getDate()-7*w);vs.push([dm(iso(m)),weekVolume(w)])}const mx=Math.max(1,...vs.map(v=>v[1]));
 $('vol').innerHTML=vs.map(([l,v],i)=>`<div class="vrow${i===7?' cur':''}"><span>${l}</span><div class="vbar"><i style="width:${v/mx*100}%"></i></div><b>${v?fmtInt(v)+' kg':'—'}</b></div>`).join('')}
 $('rlist').innerHTML=[...regs].reverse().slice(0,15).map(r=>`<li><div>${esc(r.nome)} <span>· ${esc(kgf(r.kg))} · ${esc((r.reps||[]).join(', '))} reps · ${dm(r.data)}${r.pend?' · a enviar':''}</span></div><button class="del" type="button" data-delr="${esc(r.id)}">Apagar</button></li>`).join('')||'<li><span>Nenhum registro ainda.</span></li>';
-renderEx();
+renderEx();renderDayDetail();
 }
 function renderEx(){const id=exsel.value,rs=id?recsOf(id):[],sum=$('exsum');
 if(!rs.length){sum.innerHTML='';chart($('echart'),[],'kg','Sem registros desse exercício ainda. Salve a carga na tela Treino.');return}
@@ -482,7 +482,7 @@ sum.innerHTML=`<div><span>Início</span><b>${esc(kgf(f.kg))}</b></div><div><span
 chart($('echart'),rs.map(r=>({l:r.data,y:r.kg})),'kg','')}
 exsel.addEventListener('change',()=>{LSset('ficha-exsel',exsel.value);renderEx()});
 $('progView').addEventListener('click',async e=>{const b=e.target.closest('[data-delp],[data-delr]');if(!b)return;b.disabled=true;
-try{if(b.dataset.delp){await S.store.delPeso(b.dataset.delp);S.peso=S.peso.filter(x=>x.id!==b.dataset.delp)}else{await S.store.delReg(b.dataset.delr);S.regs=S.regs.filter(x=>x.id!==b.dataset.delr)}renderProg();renderTreino();renderHoje()}catch(err){b.disabled=false;b.textContent='Tente de novo'}});
+try{if(b.dataset.delp){await S.store.delPeso(b.dataset.delp);S.peso=S.peso.filter(x=>x.id!==b.dataset.delp)}else{await S.store.delReg(b.dataset.delr);S.regs=S.regs.filter(x=>x.id!==b.dataset.delr)}renderProg();renderTreino();renderHoje();syncStats()}catch(err){b.disabled=false;b.textContent='Tente de novo'}});
 $('pdata').value=today();
 $('pform').addEventListener('submit',async e=>{e.preventDefault();const msg=$('pmsg'),kg=num($('pkg').value),data=$('pdata').value;
 if(!(kg>20&&kg<300)||!okDate(data)){msg.textContent='Confira o peso e a data.';return}
@@ -514,7 +514,7 @@ card.innerHTML=`<div class="hjc-body"><span class="tag">Hoje</span><h2>Dia de de
 else{const c=PL[d.p],ms=[...new Set(d.ex.flatMap(it=>exInfo(it).m))],done=d.ex.filter(it=>todayRegs(it.id).length).length,sets=d.ex.reduce((a,it)=>a+(rangeOf(it.s).sets||3),0);
 card.style.setProperty('--c',c[0]);card.style.setProperty('--ct',c[1]);
 const lbl=done===d.ex.length?'Treino concluído':done?'Continuar treino':'Começar treino';
-card.innerHTML=`<div class="hjc-body"><span class="tag">Treino de hoje</span><h2>${esc(d.n)}</h2><p>${d.ex.length} exercícios · ${sets} séries · uns ${Math.round(sets*2.4/5)*5} min</p><div class="hjbar"><i style="width:${done/d.ex.length*100}%"></i></div><p class="hjsmall">${done} de ${d.ex.length} feitos</p><button class="btn big" type="button" data-goday="${tw}">${lbl}</button></div><div class="hjc-fig">${body(ms)}</div>`}
+card.innerHTML=`<div class="hjc-body"><span class="tag">Treino de hoje</span><h2>${esc(d.n)}</h2><p>${d.ex.length} exercícios · ${sets} séries · uns ${Math.round(sets*2.4/5)*5} min</p><div class="hjbar"><i style="width:${done/d.ex.length*100}%"></i></div><p class="hjsmall">${done} de ${d.ex.length} feitos</p><button class="btn big" type="button" data-goday="${tw}" data-focus="${done<d.ex.length?1:''}">${lbl}</button></div><div class="hjc-fig">${body(ms)}</div>`}
 // semana
 const mon=monday(now),days=new Set(S.regs.map(r=>r.data)),goal=trainDays(S.plan);let n=0,dots='';
 for(let i=0;i<7;i++){const x=new Date(mon);x.setDate(x.getDate()+i);const k=iso(x),on=days.has(k);if(on)n++;const pd=S.plan[i];
@@ -529,9 +529,10 @@ const old=!cur||(now-new Date(cur.data))/864e5>=6;$('hjPeso').hidden=!old;
 // recordes recentes
 const rec=prEvents().slice(-3).reverse();$('hjPrs').innerHTML=rec.length?rec.map(r=>`<li><span class="medal" aria-hidden="true"></span><div><b>${esc(r.nome)}</b><span>${esc(kgf(r.kg))} × ${esc((r.reps||[]).join(', '))} · ${dm(r.data)}</span></div></li>`).join(''):'<li class="empty">Seus recordes vão aparecer aqui quando você superar uma carga.</li>';
 // dica
+{const gb=$('hjGroup');if(S.store&&S.store.kind==='remote'&&G.cur&&G.members.length){gb.hidden=false;gb.innerHTML=`<div class="hjgh"><h3>${esc(G.cur.nome)}</h3><a href="#grupos" class="link">Ver grupo</a></div>${rankHTML(G.members,3)}`}else{gb.hidden=false;gb.innerHTML=`<div class="hjgh"><h3>Treine com seus amigos</h3><a href="#grupos" class="link">${S.store&&S.store.kind==='remote'?'Criar ou entrar num grupo':'Saiba mais'}</a></div><p class="msg">Monte um grupo e acompanhe quem está mantendo a frequência. Ninguém vê suas cargas nem seu peso.</p>`}}
 const doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5),tp=TIPS[doy%TIPS.length];$('hjTip').innerHTML=`<b>${tp[0]}</b> ${tp[1]}`;
 }
-$('hoje').addEventListener('click',e=>{const b=e.target.closest('[data-goday]');if(!b)return;S.day=+b.dataset.goday;LSset('ficha-dia',S.day);renderTreino();location.hash='#treino'});
+$('hoje').addEventListener('click',e=>{const b=e.target.closest('[data-goday]');if(!b)return;S.day=+b.dataset.goday;LSset('ficha-dia',S.day);location.hash='#treino';if(b.dataset.focus)enterFocus();else renderTreino()});
 $('hjPesoForm').addEventListener('submit',async e=>{e.preventDefault();const kg=num($('hjKg').value),m=$('hjMsg');if(!(kg>20&&kg<300)){m.textContent='Confira o peso.';return}
 m.textContent='Salvando…';try{const p=await S.store.addPeso({data:today(),kg});S.peso.push(p);$('hjKg').value='';m.textContent='';toast('Peso salvo.');renderHoje();renderProg();renderDieta();renderPerfil()}catch(err){m.textContent='Não deu pra salvar.'}});
 
@@ -730,11 +731,11 @@ try{await S.store.savePerfil(perfil);
 if(!S.peso.length){try{const p=await S.store.addPeso({data:today(),kg:a.peso});S.peso.push(p)}catch(e){}}
 LSset('ficha-ob-respostas',a);S.day=pickDay();
 box.innerHTML='<div class="obrow"><button type="button" class="btn pri big2" id="obGo">Ver meu treino</button></div>';
-$('obGo').addEventListener('click',()=>{document.body.classList.remove('onboarding');renderAll();location.hash='#hoje';window.scrollTo(0,0);checkShared()})}
+$('obGo').addEventListener('click',()=>{document.body.classList.remove('onboarding');renderAll();location.hash='#hoje';window.scrollTo(0,0);afterReady()})}
 catch(err){S.perfil=old;box.innerHTML='<p class="msg">Não deu pra salvar. Confira a internet.</p><div class="obrow"><button type="button" class="btn pri" id="obRetry">Tentar de novo</button></div>';$('obRetry').addEventListener('click',obFinish)}}
 function startOnboarding(){document.body.classList.add('onboarding');$('obChat').innerHTML='';
 OB.step=0;OB.a={nome:S.perfil.nome||(S.user&&S.user.user_metadata&&S.user.user_metadata.nome)||''};window.scrollTo(0,0);obAsk()}
-$('obSkip').addEventListener('click',()=>{document.body.classList.remove('onboarding');LSset('ficha-ob-pulou',true);renderAll();checkShared()});
+$('obSkip').addEventListener('click',()=>{document.body.classList.remove('onboarding');LSset('ficha-ob-pulou',true);renderAll();afterReady()});
 $('obRedo').addEventListener('click',()=>startOnboarding());
 
 /* ---------- compartilhar treino ---------- */
@@ -753,16 +754,105 @@ const m=$('shareModal');const dias=sh.plan.map((d,i)=>d.rest?null:`<li><span cla
 $('smTitle').textContent=sh.de?`${sh.de} compartilhou um treino com você`:'Treino compartilhado com você';
 $('smBody').innerHTML=`<ul class="smdays">${dias}</ul><p class="msg">Se você usar este treino, ele substitui o seu treino atual. Seus registros de carga e de peso continuam salvos.</p>`;
 m.hidden=false;$('smUse').focus()}
-$('smUse').addEventListener('click',async()=>{const sh=readShared(LSget('ficha-compartilhado',null));if(!sh){$('shareModal').hidden=true;return}
+$('smUse').addEventListener('click',async()=>{if($('smUse').dataset.mode==='grupo'){const c=LSget('ficha-convite',null);$('smUse').disabled=true;$('smMsg').textContent='Entrando…';try{await joinGroup(c);LSset('ficha-convite',null);$('shareModal').hidden=true;$('smUse').dataset.mode='';$('smUse').textContent='Usar este treino';G.cur=null;await loadGroups();location.hash='#grupos';toast('Você entrou no grupo.')}catch(err){$('smMsg').textContent=gErr(err)}$('smUse').disabled=false;return}
+const sh=readShared(LSget('ficha-compartilhado',null));if(!sh){$('shareModal').hidden=true;return}
 $('smUse').disabled=true;$('smMsg').textContent='Salvando…';
 try{await S.store.savePerfil({plano:sh.plan});S.perfil.plano=sh.plan;S.plan=sh.plan;LSset('ficha-compartilhado',null);$('shareModal').hidden=true;S.day=pickDay();renderAll();toast('Treino adicionado à sua ficha.')}
 catch(e){$('smMsg').textContent='Não deu pra salvar. Confira a internet e tente de novo.'}$('smUse').disabled=false});
-$('smNo').addEventListener('click',()=>{LSset('ficha-compartilhado',null);$('shareModal').hidden=true});
+$('smNo').addEventListener('click',()=>{if($('smUse').dataset.mode==='grupo'){LSset('ficha-convite',null);$('smUse').dataset.mode='';$('smUse').textContent='Usar este treino';$('shareModal').hidden=true;return}LSset('ficha-compartilhado',null);$('shareModal').hidden=true;checkInvite()});
 $('shareBtn').addEventListener('click',()=>{const p=$('sharePanel');if(!p.hidden){p.hidden=true;return}const link=shareLink();$('shareUrl').value=link;
 const txt='Olha o meu treino na Ficha de treino: '+link;$('shareWa').href='https://wa.me/?text='+encodeURIComponent(txt);$('shareNative').hidden=!navigator.share;$('shareMsg').textContent='';p.hidden=false});
 $('shareCopy').addEventListener('click',async()=>{const v=$('shareUrl').value;try{await navigator.clipboard.writeText(v);$('shareMsg').textContent='Link copiado.'}catch(e){$('shareUrl').select();$('shareMsg').textContent='Selecione o link e copie.'}});
 $('shareNative').addEventListener('click',async()=>{try{await navigator.share({title:'Meu treino',text:'Olha o meu treino na Ficha de treino',url:$('shareUrl').value})}catch(e){}});
 $('shareClose').addEventListener('click',()=>{$('sharePanel').hidden=true});
+
+/* ---------- modo treino (tela cheia) ---------- */
+let WL=null;
+async function wakeOn(){try{if('wakeLock' in navigator&&document.visibilityState==='visible')WL=await navigator.wakeLock.request('screen')}catch(e){WL=null}}
+function wakeOff(){try{WL&&WL.release()}catch(e){}WL=null}
+document.addEventListener('visibilitychange',()=>{if(S.focus!=null&&document.visibilityState==='visible')wakeOn()});
+function applyFocus(){const on=S.focus!=null&&!S.editing&&!S.plan[S.day].rest;document.body.classList.toggle('focusing',on);if(!on)return;
+const d=S.plan[S.day],n=d.ex.length;if(S.focus>=n)S.focus=n-1;
+[...rows.children].forEach((c,i)=>c.classList.toggle('cur',i===S.focus));
+const done=d.ex.filter(it=>todayRegs(it.id).length).length;
+$('fcStep').textContent=`Exercício ${S.focus+1} de ${n}`;$('fcName').textContent='Treino '+d.n;
+$('fcBar').style.width=(done/n*100)+'%';$('fcPrev').disabled=S.focus===0;$('fcNext').textContent=S.focus===n-1?'Concluir':'Próximo';}
+function enterFocus(i){const d=S.plan[S.day];if(d.rest)return;
+if(i==null){i=d.ex.findIndex(it=>!todayRegs(it.id).length);if(i<0)i=0}
+S.focus=i;renderTreino();window.scrollTo(0,0);wakeOn()}
+function exitFocus(){S.focus=null;document.body.classList.remove('focusing');wakeOff();renderTreino()}
+function focusNext(){const d=S.plan[S.day];if(S.focus==null)return;
+let j=-1;for(let k=1;k<=d.ex.length;k++){const x=(S.focus+k)%d.ex.length;if(!todayRegs(d.ex[x].id).length){j=x;break}}
+if(j<0){exitFocus();return}S.focus=j;applyFocus();window.scrollTo(0,0)}
+$('focusBtn').addEventListener('click',()=>enterFocus());
+$('fcExit').addEventListener('click',exitFocus);
+$('fcPrev').addEventListener('click',()=>{if(S.focus>0){S.focus--;applyFocus();window.scrollTo(0,0)}});
+$('fcNext').addEventListener('click',()=>{const n=S.plan[S.day].ex.length;if(S.focus>=n-1){exitFocus();return}S.focus++;applyFocus();window.scrollTo(0,0)});
+document.addEventListener('keydown',e=>{if(S.focus==null)return;if(e.key==='Escape')exitFocus();else if(e.key==='ArrowRight'&&!/INPUT/.test(document.activeElement.tagName))$('fcNext').click();else if(e.key==='ArrowLeft'&&!/INPUT/.test(document.activeElement.tagName))$('fcPrev').click()});
+
+/* ---------- histórico por dia ---------- */
+let selDay=null;
+function renderDayDetail(){const box=$('dayDetail');if(!box)return;const days=[...new Set(S.regs.map(r=>r.data))].sort();
+const k=selDay||days[days.length-1];if(!k){box.innerHTML='<p class="msg">Toque num dia do calendário pra ver o que você fez nele.</p>';return}
+const rs=sortedRegs().filter(r=>r.data===k),ps=S.peso.filter(p=>p.data===k),dt=new Date(k+'T12:00:00');
+const vol=rs.reduce((a,r)=>a+r.kg*(r.reps||[]).reduce((x,y)=>x+y,0),0),ser=rs.reduce((a,r)=>a+(r.reps||[]).length,0);
+const t=dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+box.innerHTML=`<div class="ddh"><h4>${esc(t.charAt(0).toUpperCase()+t.slice(1))}</h4>${rs.length?`<span>${rs.length} ${rs.length===1?'exercício':'exercícios'} · ${ser} séries · ${fmtInt(vol)} kg de volume</span>`:''}</div>
+${rs.length?`<ul class="ddl">${rs.map(r=>`<li><b>${esc(r.nome)}</b><span>${r.ex==='cardio'?esc((r.reps||[])[0]||0)+' min':esc(kgf(r.kg))+' × '+esc((r.reps||[]).join(', '))}</span></li>`).join('')}</ul>`:'<p class="msg">Nenhum treino registrado neste dia.</p>'}
+${ps.length?`<p class="msg">Pesagem: <b>${esc(kgf(ps[ps.length-1].kg))}</b></p>`:''}`;
+$('cal').querySelectorAll('.cd').forEach(b=>b.classList.toggle('sel',b.dataset.day===k))}
+$('cal').addEventListener('click',e=>{const b=e.target.closest('.cd');if(!b||b.disabled)return;selDay=b.dataset.day;renderDayDetail()});
+
+/* ---------- grupos ---------- */
+const G={list:[],cur:null,members:[],err:'',loaded:false};
+const CODE_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>CODE_ABC[b%CODE_ABC.length]).join('');
+const myName=()=>((S.perfil.nome||(S.user&&S.user.user_metadata&&S.user.user_metadata.nome)||(S.user&&S.user.email||'Atleta').split('@')[0]).split(' ')[0]).slice(0,30);
+const gErr=e=>{const m=String(e&&(e.message||e.code)||'');if(/relation|does not exist|42P01|schema cache|PGRST20/i.test(m))return'Os grupos ainda não foram ativados no banco de dados (falta rodar o SQL dos grupos).';if(/codigo invalido/i.test(m))return'Código não encontrado. Confira as letras e números.';if(isNetErr(e))return'Sem conexão com a internet.';return'Não deu certo agora. Tente de novo.'};
+function myStats(){const days=new Set(S.regs.map(r=>r.data)),mon=iso(monday(new Date())),goal=trainDays(S.plan),lim=new Date();lim.setDate(lim.getDate()-30);
+return{semana:mon,dias_semana:[...days].filter(x=>x>=mon).length,meta_semana:goal,sequencia:weeksStreak(goal,days),treinos_mes:[...days].filter(x=>x>=iso(lim)).length,atualizado_em:new Date().toISOString()}}
+let syncT=0;
+function syncStats(){if(!S.store||S.store.kind!=='remote'||!G.list.length)return;clearTimeout(syncT);syncT=setTimeout(async()=>{try{await sb.from('membros').update(Object.assign(myStats(),{nome:myName()})).eq('user_id',S.user.id);if(G.cur)await loadMembers()}catch(e){}},800)}
+async function loadGroups(){if(!S.store||S.store.kind!=='remote'){G.loaded=true;renderGrupos();return}
+try{const{data,error}=await sb.from('membros').select('grupo_id,grupos(id,nome,codigo,dono)').eq('user_id',S.user.id);if(error)throw error;
+G.list=(data||[]).map(r=>r.grupos).filter(Boolean);G.err='';const keep=G.cur&&G.list.find(g=>g.id===G.cur.id);G.cur=keep||G.list[0]||null;
+if(G.list.length){await sb.from('membros').update(Object.assign(myStats(),{nome:myName()})).eq('user_id',S.user.id)}
+if(G.cur)await loadMembers()}catch(e){G.err=gErr(e)}G.loaded=true;renderGrupos();renderHoje()}
+async function loadMembers(){const{data,error}=await sb.from('membros').select('user_id,nome,semana,dias_semana,meta_semana,sequencia,treinos_mes,atualizado_em').eq('grupo_id',G.cur.id);if(error)throw error;
+const mon=iso(monday(new Date()));G.members=(data||[]).map(m=>Object.assign({},m,{dias_semana:m.semana===mon?m.dias_semana:0})).sort((a,b)=>b.dias_semana-a.dias_semana||b.sequencia-a.sequencia||b.treinos_mes-a.treinos_mes||String(a.nome).localeCompare(String(b.nome)))}
+function rankHTML(list,limit){return `<ol class="rank">${list.slice(0,limit||99).map((m,i)=>{const me=S.user&&m.user_id===S.user.id,pct=m.meta_semana?Math.min(100,m.dias_semana/m.meta_semana*100):0;
+return `<li class="${me?'me':''}"><span class="pos">${i+1}</span><div class="rk"><div class="rkt"><b>${esc(m.nome)}${me?' (você)':''}</b><span>${m.dias_semana} de ${m.meta_semana||'—'} nesta semana</span></div><div class="hjbar"><i style="width:${pct}%"></i></div><small>${m.sequencia} ${m.sequencia===1?'semana seguida':'semanas seguidas'} · ${m.treinos_mes} treinos em 30 dias</small></div></li>`}).join('')}</ol>`}
+function renderGrupos(){const box=$('grBody');if(!box)return;
+if(!S.store||S.store.kind!=='remote'){box.innerHTML='<p class="pfres">Grupos precisam de uma conta, porque o ranking é compartilhado com os seus amigos. Crie uma conta no Perfil pra usar.</p>';return}
+if(!G.loaded){box.innerHTML='<p class="msg">Carregando…</p>';return}
+const join=`<div class="grcards"><form class="grc" id="grCreate"><h3>Criar um grupo</h3><p class="msg">Você vira o dono e recebe um código pra convidar os amigos.</p><label>Nome do grupo<input id="grName" maxlength="40" placeholder="Ex.: Galera da academia" required></label><button class="btn pri" type="submit">Criar grupo</button></form><form class="grc" id="grJoin"><h3>Entrar com código</h3><p class="msg">Peça o código de 6 letras pra quem criou o grupo.</p><label>Código<input id="grCode" maxlength="6" placeholder="Ex.: K7M2QX" autocapitalize="characters" required></label><button class="btn" type="submit">Entrar</button></form></div><p class="msg" id="grMsg" role="status">${esc(G.err)}</p>`;
+if(!G.list.length){box.innerHTML=`<p class="focus">Entre num grupo com seus amigos e acompanhem quem está treinando mais. O ranking é de <b>frequência</b> (dias treinados), nunca de carga, e ninguém vê seus pesos nem suas cargas.</p>`+join;return}
+const g=G.cur,link=location.origin+location.pathname+'?g='+encodeURIComponent(g.codigo),owner=S.user&&g.dono===S.user.id;
+box.innerHTML=`${G.list.length>1?`<label class="sel">Grupo<select id="grSel">${G.list.map(x=>`<option value="${esc(x.id)}"${x.id===g.id?' selected':''}>${esc(x.nome)}</option>`).join('')}</select></label>`:''}
+<div class="grhead"><div><h3>${esc(g.nome)}</h3><span class="msg">${G.members.length} ${G.members.length===1?'pessoa':'pessoas'} · ranking desta semana</span></div><div class="grcode"><span>Código</span><b>${esc(g.codigo)}</b></div></div>
+${rankHTML(G.members)}
+<div class="sharep"><b>Convide seus amigos</b><span class="msg">Mande o link ou o código. Quem entrar vê só nome, dias treinados e sequência.</span><div class="obrow"><input id="grLink" readonly value="${esc(link)}" aria-label="Link de convite"><button class="btn pri" type="button" id="grCopy">Copiar link</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Entra no meu grupo de treino "'+g.nome+'": '+link)}">WhatsApp</a></div></div>
+<div class="obrow"><button class="btn" type="button" id="grLeave">${owner?'Apagar o grupo':'Sair do grupo'}</button><button class="link" type="button" id="grMore">Criar ou entrar em outro grupo</button></div><div id="grMoreBox" hidden>${join}</div>`}
+async function createGroup(nome){for(let t=0;t<4;t++){const codigo=newCode();const{data,error}=await sb.from('grupos').insert({nome,codigo,dono:S.user.id}).select().single();
+if(!error){const r=await sb.from('membros').insert(Object.assign({grupo_id:data.id,user_id:S.user.id,nome:myName()},myStats()));if(r.error)throw r.error;return data}
+if(!/duplicate|23505/.test(error.message||error.code))throw error}throw new Error('codigo')}
+async function joinGroup(code){const{data,error}=await sb.rpc('entrar_grupo',{p_codigo:code.toUpperCase().trim(),p_nome:myName()});if(error)throw error;return data}
+$('grBody').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,msg=$('grMsg')||{};const b=f.querySelector('button');b.disabled=true;msg.textContent='Aguarde…';
+try{if(f.id==='grCreate'){const g=await createGroup(f.querySelector('#grName').value.trim().slice(0,40));G.cur=g;toast('Grupo criado! Agora é só convidar.')}
+else{const id=await joinGroup(f.querySelector('#grCode').value);G.cur={id};toast('Você entrou no grupo.')}
+await loadGroups()}catch(err){if($('grMsg'))$('grMsg').textContent=gErr(err);b.disabled=false}});
+$('grBody').addEventListener('change',async e=>{if(e.target.id!=='grSel')return;G.cur=G.list.find(g=>g.id===e.target.value);try{await loadMembers()}catch(err){}renderGrupos()});
+$('grBody').addEventListener('click',async e=>{const t=e.target;
+if(t.id==='grCopy'){try{await navigator.clipboard.writeText($('grLink').value);toast('Link copiado.')}catch(err){$('grLink').select()}}
+if(t.id==='grMore'){$('grMoreBox').hidden=!$('grMoreBox').hidden}
+if(t.id==='grLeave'){const g=G.cur,owner=g.dono===S.user.id;if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent=owner?'Toque de novo pra apagar o grupo de todos':'Toque de novo pra confirmar';return}
+try{if(owner){const{error}=await sb.from('grupos').delete().eq('id',g.id);if(error)throw error}else{const{error}=await sb.from('membros').delete().eq('grupo_id',g.id).eq('user_id',S.user.id);if(error)throw error}
+G.cur=null;await loadGroups();toast(owner?'Grupo apagado.':'Você saiu do grupo.')}catch(err){toast(gErr(err))}}});
+{const u=new URL(location.href),c=u.searchParams.get('g');if(c&&/^[A-Za-z0-9]{6}$/.test(c)){LSset('ficha-convite',c.toUpperCase());u.searchParams.delete('g');history.replaceState(null,'',u.pathname+u.search+u.hash)}}
+function checkInvite(){const c=LSget('ficha-convite',null);if(!c||document.body.classList.contains('onboarding')||document.body.classList.contains('authing'))return;
+if(!S.store||S.store.kind!=='remote'){return}
+$('smTitle').textContent='Você foi convidado pra um grupo de treino';$('smBody').innerHTML=`<p>Código do grupo: <b>${esc(c)}</b></p><p class="msg">No grupo, os participantes veem seu primeiro nome, quantos dias você treinou na semana e sua sequência. Cargas, peso e dieta não aparecem.</p>`;
+$('smUse').textContent='Entrar no grupo';$('smUse').dataset.mode='grupo';$('shareModal').hidden=false}
 
 /* ---------- tela: perfil ---------- */
 function renderPerfil(){
@@ -829,10 +919,10 @@ else if(AUTH==='nova'){if(pass.length<6)throw{message:'6 characters'};if(pass!==
 function showAuthKeep(){$('auPass').value=''}
 
 /* ---------- navegação ---------- */
-const VIEWS=['hoje','treino','progresso','dieta','dicas','perfil'];
+const VIEWS=['hoje','treino','progresso','dieta','dicas','perfil','grupos'];
 function go(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'hoje';for(const el of document.querySelectorAll('.view'))el.hidden=el.dataset.view!==v;
 for(const a of document.querySelectorAll('#nav a')){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
-window.addEventListener('hashchange',()=>{go();window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{if(S.focus!=null&&location.hash!=='#treino'){S.focus=null;document.body.classList.remove('focusing');wakeOff()}go();window.scrollTo(0,0)});
 function setHello(){const n=S.perfil.nome||(S.user&&S.user.user_metadata&&S.user.user_metadata.nome)||'';
 $('hello').textContent=n?`Olá, ${n.split(' ')[0]}.`:'';$('who').textContent=S.store&&S.store.kind==='remote'?S.user.email:'sem conta · salvo neste aparelho'}
 
@@ -840,15 +930,16 @@ $('hello').textContent=n?`Olá, ${n.split(' ')[0]}.`:'';$('who').textContent=S.s
 function renderAll(){S.plan=planOf();if(S.day==null||S.plan[S.day].rest)S.day=pickDay();renderTreino();renderProg();renderDieta();renderPerfil();renderHoje();setHello();go()}
 async function reload(){const d=await S.store.load();S.regs=d.regs;S.peso=d.peso;S.perfil=d.perfil||{};renderAll()}
 function setLoading(t){$('boot').hidden=!t;if(t)$('bootTxt').textContent=t}
-async function startLocal(){S.store=LocalStore();S.user=null;document.body.classList.remove('authing');await reload();setLoading('');maybeOnboard()}
-function maybeOnboard(){if(obNeeded()&&!LSget('ficha-ob-pulou',false))startOnboarding();else checkShared()}
+async function startLocal(){S.store=LocalStore();S.user=null;document.body.classList.remove('authing');await reload();setLoading('');maybeOnboard();G.loaded=true;renderGrupos()}
+function maybeOnboard(){if(obNeeded()&&!LSget('ficha-ob-pulou',false))startOnboarding();else afterReady()}
+function afterReady(){checkShared();if($('shareModal').hidden)checkInvite()}
 async function startRemote(user){if(S.user&&S.user.id===user.id&&S.store)return;S.user=user;S.store=RemoteStore(user.id);document.body.classList.remove('authing');setLoading('Carregando seus dados…');
 const tm=setTimeout(()=>setLoading('A conexão está lenta… continue esperando ou confira a internet.'),10000);
 try{await S.store.flush();await reload();
 const pend=LSget('ficha-nome-pendente',null);if(pend&&!S.perfil.nome){try{await S.store.savePerfil({nome:pend});S.perfil.nome=pend;setHello();renderPerfil()}catch(e){}}LSset('ficha-nome-pendente',null);
-clearTimeout(tm);setLoading('');maybeOnboard()}catch(err){clearTimeout(tm);setLoading('');$('netMsg').hidden=false;$('netMsg').textContent='Não deu pra carregar seus dados agora. Confira a internet e recarregue a página.'}}
+clearTimeout(tm);setLoading('');maybeOnboard();loadGroups()}catch(err){clearTimeout(tm);setLoading('');$('netMsg').hidden=false;$('netMsg').textContent='Não deu pra carregar seus dados agora. Confira a internet e recarregue a página.'}}
 window.addEventListener('online',async()=>{if(S.store&&S.store.kind==='remote'&&S.store.pending()){const n=await S.store.flush();if(n)await reload()}});
-S.day=LSget('ficha-dia',null);
+S.day=LSget('ficha-dia',null);S.focus=null;
 (async function boot(){
 if(!HAS_SB){await startLocal();return}
 setLoading('Abrindo…');
