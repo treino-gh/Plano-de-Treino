@@ -59,7 +59,7 @@ td.fig{width:132px}
 svg.body{width:120px;height:98px;display:block}
 svg.body .n{fill:var(--mute2)}
 svg.body .m{fill:var(--mute)}
-svg.body .on{fill:var(--c)}
+svg.body .on{fill:var(--mus)}
 .ex{font-weight:700;font-size:17px;line-height:1.3}
 .tip{color:var(--soft);font-size:14px;margin:3px 0 4px}
 .yt{font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline 2px var(--c);text-underline-offset:3px}
@@ -126,7 +126,7 @@ tr.done svg{opacity:.55}
 .exr.done{opacity:.6}
 .exr.done .ex{text-decoration:line-through 2px var(--c)}
 @media(max-width:760px){.exr{grid-template-columns:minmax(0,1fr) auto}.media{grid-column:1/-1}.media img{max-width:none}}
-@media(max-width:600px){.media svg.body{width:72px;height:59px}.lab .lg{display:none}.lab .sh{display:inline}.disc b{top:8%}.disc::after{width:16%}}
+@media(max-width:600px){.media svg.body{width:96px;height:78px}.lab .lg{display:none}.lab .sh{display:inline}.disc b{top:8%}.disc::after{width:16%}}
 
 .prog{border-top:8px solid var(--ink)}
 .bk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
@@ -227,7 +227,7 @@ body{padding-bottom:110px}
 @media(max-width:600px){.timer{grid-template-columns:minmax(0,1fr)}.timer .tb{justify-content:flex-start}.timer button{flex:1;padding:0 6px}.nav{gap:6px}.nav a{padding:0 11px;font-size:14px}.edlist li{grid-template-columns:minmax(0,1fr)}.ednum{display:none}.edf{grid-template-columns:minmax(0,1fr)}.edf input[data-f=n]{grid-row:auto}.edb{justify-content:flex-end}.acct{text-align:left}}
 
 /* ---------- v3: visual de app ---------- */
-:root{--card:light-dark(#ffffff,#17181b);--shadow:0 1px 2px rgba(16,18,22,.06),0 8px 24px rgba(16,18,22,.07)}
+:root{--mus:light-dark(#e5383b,#ff5a5f);--card:light-dark(#ffffff,#17181b);--shadow:0 1px 2px rgba(16,18,22,.06),0 8px 24px rgba(16,18,22,.07)}
 :root[data-theme=dark],:root[data-theme=dark] body{--shadow:0 1px 0 rgba(255,255,255,.04)}
 body{background:light-dark(#f4f4f6,#0e0f11)}
 .appbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
@@ -285,7 +285,7 @@ body{background:light-dark(#f4f4f6,#0e0f11)}
 .btn.big:hover{background:var(--ct);opacity:.92}
 .hjc-fig{position:relative;z-index:1;background:color-mix(in srgb,#fff 88%,transparent);border-radius:18px;padding:10px}
 .hjc-fig svg.body{width:150px;height:122px}
-.hjc-fig svg.body .on{fill:var(--c)}
+.hjc-fig svg.body .on{fill:#e5383b}
 .hjweek{background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:22px;display:flex;gap:18px;align-items:center}
 .ring{width:96px;height:96px;flex:none}
 .hjw-t strong{display:block;font-size:30px;font-weight:850;font-stretch:115%;line-height:1.05}
@@ -597,6 +597,6 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 
 <script src="config.js?v=3.2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="app.js?v=3.3"></script>
+<script src="app.js?v=3.4"></script>
 </body>
 </html>
