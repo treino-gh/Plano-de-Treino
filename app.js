@@ -333,16 +333,20 @@ function toast(html,kind){const t=$('toast');t.innerHTML=html;t.className='toast
 
 const DAYICON={
 moon:'<path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z"/>',
-torso:'<path d="M8 4l4 2.5L16 4l4 3.5-2.5 3V20h-11v-9.5L4 7.5z"/>',
+arm:'<path d="M4.5 18.5c-.8-4.2.6-8.3 3.6-11.2L9.3 4h3.4l-.6 2.6-2 1.4.9 3.2c1.6-1.6 4.4-1.8 6.4-.3 2.4 1.8 2.3 5.6-.3 7.2-1.5.9-3.4 1.3-5.3 1.3H6z"/>',
+chest:'<path d="M12 7.2C9.6 4.8 5.4 4.6 2.5 6.2v6.6c2.8 3.2 6.8 3.6 9.5 1.3 2.7 2.3 6.7 1.9 9.5-1.3V6.2c-2.9-1.6-7.1-1.4-9.5 1z"/><path d="M12 7.2v6.9M8 19h8"/>',
+back:'<path d="M4 5.5l4.2-1.3L12 6l3.8-1.8L20 5.5l-2.6 7.2L15 20H9l-2.4-7.3z"/><path d="M12 6v14"/>',
+bust:'<circle cx="12" cy="6.5" r="2.6"/><path d="M4 20v-3.5a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5V20"/>',
+abs:'<rect x="7.5" y="3.5" width="9" height="17" rx="3"/><path d="M7.5 9h9M7.5 14h9M12 3.5v17"/>',
 leg:'<path d="M9 3c-.6 3.5-.4 6.5 1 9.5l-1.5 6.5H15M14.5 3c.6 3.2.2 6.3-1.2 9.2l-.8 6.8"/><path d="M9.3 12.2h4.2"/>',
-push:'<path d="M4 19h16M12 16V5M7.5 9.5L12 5l4.5 4.5"/>',
-pull:'<path d="M4 5h16M12 8v11M7.5 14.5L12 19l4.5-4.5"/>',
 body:'<circle cx="12" cy="5" r="2.2"/><path d="M12 8v6M6.5 10.5l5.5 1 5.5-1M9 21l3-7 3 7"/>',
 house:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
 bell:'<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>'};
 function dayIcon(d){if(!d||d.rest)return DAYICON.moon;const n=slug(d.n);
-if(/casa/.test(n))return DAYICON.house;if(/corpo|full/.test(n))return DAYICON.body;if(/push|peito/.test(n))return DAYICON.push;if(/pull|costa/.test(n))return DAYICON.pull;
-if(/inferior|perna|leg|gluteo/.test(n))return DAYICON.leg;if(/superior|upper|braco|ombro/.test(n))return DAYICON.torso;return DAYICON.bell}
+if(/casa/.test(n))return DAYICON.house;if(/corpo|full/.test(n))return DAYICON.body;
+if(/peito|push|chest/.test(n))return DAYICON.chest;if(/costa|pull|dorsal|back/.test(n))return DAYICON.back;
+if(/ombro|shoulder/.test(n))return DAYICON.bust;if(/abd|core/.test(n))return DAYICON.abs;
+if(/inferior|perna|leg|gluteo|coxa/.test(n))return DAYICON.leg;if(/superior|upper|braco|bicep|tricep/.test(n))return DAYICON.arm;return DAYICON.bell}
 /* ---------- tela: treino ---------- */
 const week=$('week'),rows=$('rows');
 function renderWeek(){const p=S.editing?S.draft:S.plan,tw=(new Date().getDay()+6)%7;
