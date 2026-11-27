@@ -52,3 +52,9 @@ drop policy if exists "pesagens proprias" on public.pesagens;
 create policy "pesagens proprias" on public.pesagens
   for all to authenticated
   using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- Permissões: só usuários logados acessam as tabelas (e o RLS acima limita aos próprios dados).
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.perfis    to authenticated;
+grant select, insert, update, delete on public.registros to authenticated;
+grant select, insert, update, delete on public.pesagens  to authenticated;
