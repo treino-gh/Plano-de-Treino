@@ -816,12 +816,12 @@ function syncStats(){if(!S.store||S.store.kind!=='remote'||!G.list.length)return
 async function loadGroups(){if(!S.store||S.store.kind!=='remote'){G.loaded=true;renderGrupos();return}
 try{const{data,error}=await sb.from('membros').select('grupo_id,grupos(id,nome,codigo,dono)').eq('user_id',S.user.id);if(error)throw error;
 G.list=(data||[]).map(r=>r.grupos).filter(Boolean);G.err='';const keep=G.cur&&G.list.find(g=>g.id===G.cur.id);G.cur=keep||G.list[0]||null;
-if(G.list.length){await sb.from('membros').update(Object.assign(myStats(),{nome:myName()})).eq('user_id',S.user.id)}
+if(G.list.length){await sb.from('membros').update(Object.assign(myStats(),{nome:myName()})).eq('user_id',S.user.id);if(okFoto(S.perfil.foto)){try{await sb.from('membros').update({foto:S.perfil.foto}).eq('user_id',S.user.id)}catch(e){}}}
 if(G.cur)await loadMembers()}catch(e){G.err=gErr(e)}G.loaded=true;renderGrupos();renderHoje()}
-async function loadMembers(){const{data,error}=await sb.from('membros').select('user_id,nome,semana,dias_semana,meta_semana,sequencia,treinos_mes,atualizado_em').eq('grupo_id',G.cur.id);if(error)throw error;
+async function loadMembers(){const{data,error}=await sb.from('membros').select('*').eq('grupo_id',G.cur.id);if(error)throw error;
 const mon=iso(monday(new Date()));G.members=(data||[]).map(m=>Object.assign({},m,{dias_semana:m.semana===mon?m.dias_semana:0})).sort((a,b)=>b.dias_semana-a.dias_semana||b.sequencia-a.sequencia||b.treinos_mes-a.treinos_mes||String(a.nome).localeCompare(String(b.nome)))}
 function rankHTML(list,limit){return `<ol class="rank">${list.slice(0,limit||99).map((m,i)=>{const me=S.user&&m.user_id===S.user.id,pct=m.meta_semana?Math.min(100,m.dias_semana/m.meta_semana*100):0;
-return `<li class="${me?'me':''}"><span class="pos">${i+1}</span><div class="rk"><div class="rkt"><b>${esc(m.nome)}${me?' (você)':''}</b><span>${m.dias_semana} de ${m.meta_semana||'—'} nesta semana</span></div><div class="hjbar"><i style="width:${pct}%"></i></div><small>${m.sequencia} ${m.sequencia===1?'semana seguida':'semanas seguidas'} · ${m.treinos_mes} treinos em 30 dias</small></div></li>`}).join('')}</ol>`}
+return `<li class="${me?'me':''}"><span class="pos">${i+1}</span><span class="ravatar">${avatarHTML(m.foto,m.nome)}</span><div class="rk"><div class="rkt"><b>${esc(m.nome)}${me?' (você)':''}</b><span>${m.dias_semana} de ${m.meta_semana||'—'} nesta semana</span></div><div class="hjbar"><i style="width:${pct}%"></i></div><small>${m.sequencia} ${m.sequencia===1?'semana seguida':'semanas seguidas'} · ${m.treinos_mes} treinos em 30 dias</small></div></li>`}).join('')}</ol>`}
 function renderGrupos(){const box=$('grBody');if(!box)return;
 if(!S.store||S.store.kind!=='remote'){box.innerHTML='<p class="pfres">Grupos precisam de uma conta, porque o ranking é compartilhado com os seus amigos. Crie uma conta no Perfil pra usar.</p>';return}
 if(!G.loaded){box.innerHTML='<p class="msg">Carregando…</p>';return}
@@ -854,8 +854,26 @@ if(!S.store||S.store.kind!=='remote'){return}
 $('smTitle').textContent='Você foi convidado pra um grupo de treino';$('smBody').innerHTML=`<p>Código do grupo: <b>${esc(c)}</b></p><p class="msg">No grupo, os participantes veem seu primeiro nome, quantos dias você treinou na semana e sua sequência. Cargas, peso e dieta não aparecem.</p>`;
 $('smUse').textContent='Entrar no grupo';$('smUse').dataset.mode='grupo';$('shareModal').hidden=false}
 
+/* ---------- foto de perfil ---------- */
+const okFoto=f=>typeof f==='string'&&f.length<200000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(f);
+const avatarHTML=(foto,name)=>okFoto(foto)?`<img src="${foto}" alt="">`:esc(((name||'?').trim()[0]||'?').toUpperCase());
+function fileToAvatar(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),im=new Image();
+im.onload=()=>{try{const s=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+x.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,256,256);let q=.82,d=c.toDataURL('image/jpeg',q);while(d.length>110000&&q>.4){q-=.12;d=c.toDataURL('image/jpeg',q)}URL.revokeObjectURL(url);res(d)}catch(e){rej(e)}};
+im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('img'))};im.src=url})}
+function renderFoto(){const n=S.perfil.nome||(S.user&&S.user.user_metadata&&S.user.user_metadata.nome)||(S.user&&S.user.email)||'';
+$('pfFoto').innerHTML=avatarHTML(S.perfil.foto,n);$('pfFotoRm').hidden=!okFoto(S.perfil.foto);$('avatar').innerHTML=avatarHTML(S.perfil.foto,n)}
+async function saveFoto(foto){const m=$('pfFotoMsg');m.textContent='Salvando…';
+try{await S.store.savePerfil({foto});S.perfil.foto=foto;renderFoto();m.textContent=foto?'Foto salva.':'Foto removida.';
+if(S.store.kind==='remote'&&G.list.length){try{await sb.from('membros').update({foto}).eq('user_id',S.user.id);if(G.cur){await loadMembers();renderGrupos();renderHoje()}}catch(e){}}}
+catch(err){m.textContent=/foto|column|schema/i.test(String(err&&err.message))?'A foto de perfil ainda não foi ativada no banco (falta rodar o SQL da foto).':'Não deu pra salvar. Confira a internet.'}}
+for(const id of['fotoCam','fotoGal'])$(id).addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+if(!/^image\//.test(f.type)){$('pfFotoMsg').textContent='Escolha um arquivo de imagem.';return}
+$('pfFotoMsg').textContent='Preparando a foto…';try{await saveFoto(await fileToAvatar(f))}catch(err){$('pfFotoMsg').textContent='Não consegui abrir essa imagem. Tente outra.'}});
+$('pfFotoRm').addEventListener('click',()=>saveFoto(null));
+
 /* ---------- tela: perfil ---------- */
-function renderPerfil(){
+function renderPerfil(){renderFoto();
 const p=S.perfil,mt=metas(),ps=sortedPeso();
 $('pfNome').value=p.nome||'';$('pfSexo').value=p.sexo||'';$('pfIdade').value=p.idade||'';$('pfAltura').value=p.altura_cm||'';
 $('pfPeso').value=ps.length?String(ps[ps.length-1].kg).replace('.',','):(p.peso_kg?String(p.peso_kg).replace('.',','):'');
@@ -924,7 +942,7 @@ function go(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'hoje';
 for(const a of document.querySelectorAll('#nav a')){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
 window.addEventListener('hashchange',()=>{if(S.focus!=null&&location.hash!=='#treino'){S.focus=null;document.body.classList.remove('focusing');wakeOff()}go();window.scrollTo(0,0)});
 function setHello(){const n=S.perfil.nome||(S.user&&S.user.user_metadata&&S.user.user_metadata.nome)||'';
-$('hello').textContent=n?`Olá, ${n.split(' ')[0]}.`:'';$('avatar').textContent=((n||(S.user&&S.user.email)||'?').trim()[0]||'?').toUpperCase();$('who').textContent=S.store&&S.store.kind==='remote'?S.user.email:'sem conta · salvo neste aparelho'}
+$('hello').textContent=n?`Olá, ${n.split(' ')[0]}.`:'';$('avatar').innerHTML=avatarHTML(S.perfil.foto,n||(S.user&&S.user.email)||'');$('who').textContent=S.store&&S.store.kind==='remote'?S.user.email:'sem conta · salvo neste aparelho'}
 
 /* ---------- carregar ---------- */
 function renderAll(){S.plan=planOf();if(S.day==null||S.plan[S.day].rest)S.day=pickDay();renderTreino();renderProg();renderDieta();renderPerfil();renderHoje();setHello();go()}

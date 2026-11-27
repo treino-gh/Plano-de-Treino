@@ -477,6 +477,12 @@ body.focusing{padding-bottom:140px}
 .acct-t b{font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .avatar{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-weight:800;font-size:16px}
 @media(max-width:480px){.acct-t{display:none}}
+.avatar{overflow:hidden}.avatar img,.bigav img,.ravatar img{width:100%;height:100%;object-fit:cover;display:block}
+.pfphoto{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;margin-top:16px;padding:16px;border-radius:18px;background:var(--panel)}
+.bigav{width:96px;height:96px;border-radius:50%;overflow:hidden;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:40px;font-weight:850;flex:none}
+.pfpb{display:grid;gap:6px;min-width:0}.pfpb .msg{margin:0}.pfpb label.btn{display:inline-flex;align-items:center;cursor:pointer}
+.ravatar{width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;flex:none}
+.rank li{grid-template-columns:36px 40px minmax(0,1fr)}
 @media(max-width:600px){
 .week{gap:4px}.lab{font-size:13px}.lab span{display:none}
 #sheet thead{display:none}
@@ -677,6 +683,7 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 <section class="band view" data-view="perfil">
 <div class="wrap">
 <h2>Perfil</h2>
+<div class="pfphoto"><div class="bigav" id="pfFoto"></div><div class="pfpb"><b>Foto de perfil</b><span class="msg">Aparece no topo do app e no ranking do grupo.</span><div class="obrow"><label class="btn pri" for="fotoCam">Tirar foto</label><input type="file" id="fotoCam" accept="image/*" capture="user" hidden><label class="btn" for="fotoGal">Escolher da galeria</label><input type="file" id="fotoGal" accept="image/*" hidden><button type="button" class="link" id="pfFotoRm" hidden>Remover foto</button></div><span class="msg" id="pfFotoMsg" role="status"></span></div></div>
 <p class="focus">Com esses dados a ficha calcula suas calorias e proteínas e ajusta a dieta ao seu objetivo.</p>
 <form id="pform2" class="pf">
 <label class="wide">Nome<input id="pfNome" maxlength="60" autocomplete="name"></label>
@@ -712,6 +719,6 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 
 <script src="config.js?v=3.2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="app.js?v=4.2"></script>
+<script src="app.js?v=4.3"></script>
 </body>
 </html>
