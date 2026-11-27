@@ -225,6 +225,126 @@ body.authing .view,body.authing #nav,body.authing .acct{display:none!important}
 .timer button{font:inherit;font-size:15px;font-weight:700;min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer}
 body{padding-bottom:110px}
 @media(max-width:600px){.timer{grid-template-columns:minmax(0,1fr)}.timer .tb{justify-content:flex-start}.timer button{flex:1;padding:0 6px}.nav{gap:6px}.nav a{padding:0 11px;font-size:14px}.edlist li{grid-template-columns:minmax(0,1fr)}.ednum{display:none}.edf{grid-template-columns:minmax(0,1fr)}.edf input[data-f=n]{grid-row:auto}.edb{justify-content:flex-end}.acct{text-align:left}}
+
+/* ---------- v3: visual de app ---------- */
+:root{--card:light-dark(#ffffff,#17181b);--shadow:0 1px 2px rgba(16,18,22,.06),0 8px 24px rgba(16,18,22,.07)}
+:root[data-theme=dark],:root[data-theme=dark] body{--shadow:0 1px 0 rgba(255,255,255,.04)}
+body{background:light-dark(#f4f4f6,#0e0f11)}
+.appbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.ab{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:850;font-stretch:115%;font-size:20px;letter-spacing:-.01em}
+.brand svg{width:32px;height:32px}
+.appbar .acct{display:flex;flex-direction:column;align-items:flex-end;text-decoration:none;color:var(--soft);font-size:13px;line-height:1.3;max-width:55%}
+.appbar .acct b{font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.appbar .nav{margin:0 auto;max-width:1240px;padding:0 max(5vw,16px) 10px;display:flex;gap:6px}
+.nav a{gap:8px}
+.nav a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sheet,.prog,.diet,.tips,.hojev,[data-view=perfil]{border-top:0;background:transparent}
+.sheet>.wrap,.prog>.wrap,.diet>.wrap,.tips>.wrap,[data-view=perfil]>.wrap{background:var(--card);border-radius:24px;padding:clamp(18px,3vw,36px);box-shadow:var(--shadow)}
+.sheet>.wrap{border-top:8px solid var(--c)}
+.diet>.wrap{border-top:8px solid #2a9d4b}
+.exr{background:var(--card);box-shadow:var(--shadow);border-radius:20px;border-color:var(--line)}
+.exr.done{opacity:1;border-color:color-mix(in srgb,#2a9d4b 45%,var(--line))}
+.exr.done .ex{text-decoration:none}
+.exr .info{align-self:start}
+.exr .info .last{text-align:left;max-width:none;margin-top:10px;line-height:1.5}
+.exr{grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,330px);align-items:start}
+.media img,.noimg{border-radius:14px}
+.noimg{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,var(--panel)),var(--panel));color:var(--ink)}
+.side{align-items:stretch}
+.sethead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.donechip{background:color-mix(in srgb,#2a9d4b 18%,transparent);color:#1f8a3d;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sets{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.set{display:grid;grid-template-columns:24px minmax(0,1fr) auto minmax(0,1fr) auto 46px;gap:6px;align-items:center;padding:4px;border-radius:12px;transition:background .2s}
+.set.ok{background:color-mix(in srgb,#2a9d4b 13%,transparent)}
+.sn{font-weight:800;color:var(--soft);text-align:center;font-size:14px}
+.set input{font:inherit;font-size:16px;min-height:44px;padding:0 8px;border:1.5px solid var(--mute2);border-radius:10px;background:var(--bg);color:var(--ink);text-align:right;width:100%;font-variant-numeric:tabular-nums}
+.set.ok input{border-color:transparent;background:transparent;font-weight:700}
+.u{font-size:13px;color:var(--soft)}
+.chk{width:46px;height:44px;border-radius:12px;border:1.5px solid var(--mute2);background:var(--bg);color:var(--soft);display:grid;place-items:center;cursor:pointer;padding:0}
+.chk svg{width:22px;height:22px}
+.chk:hover{border-color:#2a9d4b;color:#2a9d4b}
+.set.ok .chk{background:#2a9d4b;border-color:#2a9d4b;color:#fff}
+.setfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.dayprog{margin:0 0 16px;display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--soft)}
+.hjbar{height:8px;border-radius:99px;background:var(--mute);overflow:hidden}
+.hjbar i{display:block;height:100%;background:#2a9d4b;border-radius:99px;transition:width .4s}
+.hojev .wrap{display:grid;gap:18px}
+.hjdate{margin:0;color:var(--soft);font-size:15px}
+.hjgreet{margin:-10px 0 0;font-size:clamp(30px,4.5vw,44px)}
+.hjgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+.hjcard{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--c) 70%,#fff) 0%,var(--c) 45%,color-mix(in srgb,var(--c) 70%,#000) 100%);color:var(--ct);padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;box-shadow:var(--shadow);min-height:250px}
+.hjcard::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:26px solid color-mix(in srgb,var(--ct) 14%,transparent);pointer-events:none}
+.hjcard .tag{background:color-mix(in srgb,var(--ct) 18%,transparent);color:var(--ct)}
+.hjcard h2{font-size:clamp(34px,5vw,52px);margin:2px 0 6px;color:var(--ct)}
+.hjcard p{margin:0 0 10px;opacity:.92}
+.hjcard .hjbar{background:color-mix(in srgb,var(--ct) 22%,transparent);max-width:320px}
+.hjcard .hjbar i{background:var(--ct)}
+.hjsmall{font-size:14px}
+.btn.big{min-height:52px;padding:0 24px;font-size:17px;font-weight:800;border:0;background:var(--ct);color:var(--c);border-radius:14px;margin-top:6px}
+.btn.big:hover{background:var(--ct);opacity:.92}
+.hjc-fig{position:relative;z-index:1;background:color-mix(in srgb,#fff 88%,transparent);border-radius:18px;padding:10px}
+.hjc-fig svg.body{width:150px;height:122px}
+.hjc-fig svg.body .on{fill:var(--c)}
+.hjweek{background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:22px;display:flex;gap:18px;align-items:center}
+.ring{width:96px;height:96px;flex:none}
+.hjw-t strong{display:block;font-size:30px;font-weight:850;font-stretch:115%;line-height:1.05}
+.hjw-t>span{color:var(--soft);font-size:14px}
+.wds{display:flex;gap:5px;margin-top:12px;flex-wrap:wrap}
+.wd{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;box-shadow:inset 0 0 0 2px var(--line);color:var(--soft)}
+.wd b{font-weight:700}
+.wd.on{background:var(--pc);box-shadow:none;color:#fff}
+.wd.now{outline:2px solid var(--ink);outline-offset:2px}
+.hjstats{margin:0}
+.hjstats .fg,.hojev .fg{background:var(--card);border:0;box-shadow:var(--shadow);border-radius:20px}
+.hjpeso{background:var(--card);box-shadow:var(--shadow);border-radius:20px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border-left:6px solid #f2b705}
+.hjpeso[hidden]{display:none}
+.hjpeso b{display:block}
+.hjpeso span{color:var(--soft);font-size:14px}
+.hjpf{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hjpf input{font:inherit;font-size:16px;min-height:44px;width:8em;padding:0 12px;border:1.5px solid var(--mute2);border-radius:10px;background:var(--bg);color:var(--ink)}
+.hj2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.hjbox{background:var(--card);box-shadow:var(--shadow);border-radius:20px;padding:18px 20px}
+.hjbox h3{margin:0 0 10px;font-size:18px}
+.hjbox.tip p{margin:0 0 6px}
+.prs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.prs li{display:flex;gap:12px;align-items:center}
+.prs li div{display:flex;flex-direction:column}
+.prs li span{color:var(--soft);font-size:14px}
+.prs .empty{color:var(--soft);font-size:15px}
+.medal{width:34px;height:34px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe58a,#f2b705 55%,#b8860b);box-shadow:inset 0 0 0 3px color-mix(in srgb,#fff 40%,transparent)}
+.vol{display:grid;gap:8px;margin-top:14px}
+.vrow{display:grid;grid-template-columns:4.2em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px}
+.vrow span{color:var(--soft)}
+.vrow b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vbar{height:14px;background:var(--mute);border-radius:99px;overflow:hidden}
+.vbar i{display:block;height:100%;background:var(--ink);border-radius:99px;opacity:.75}
+.vrow.cur .vbar i{background:#2a9d4b;opacity:1}
+.toast{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translate(-50%,-20px);z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:15px;max-width:min(520px,calc(100% - 24px));opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.pr{background:linear-gradient(135deg,#f2b705,#e8590c);color:#111}
+.toast.big{background:#2a9d4b;color:#fff;font-size:16px;padding:16px 20px}
+.week{margin-top:0}
+.plate.today .lab span{color:var(--ink);font-weight:700}
+@media(max-width:980px){.exr{grid-template-columns:minmax(0,260px) minmax(0,1fr)}.exr .side{grid-column:1/-1}}
+@media(max-width:760px){
+.appbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+.wd{width:27px;height:27px}.wds{gap:4px;flex-wrap:nowrap}.ring{width:80px;height:80px}.hjweek{padding:18px;gap:14px}
+.hjgrid{grid-template-columns:minmax(0,1fr)}
+.appbar .nav{position:fixed;left:0;right:0;bottom:0;z-index:35;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);justify-content:space-around;gap:0}
+.appbar .nav a{flex:1;flex-direction:column;gap:2px;min-height:54px;padding:4px 0;border:0;border-radius:12px;font-size:13px;justify-content:center}
+.appbar .nav a[aria-current=page]{background:none;color:var(--ink)}
+.appbar .nav a[aria-current=page] svg{stroke-width:2.6}
+.appbar .nav a:not([aria-current=page]){color:var(--soft)}
+body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.timer{bottom:calc(74px + env(safe-area-inset-bottom))}
+.exr{grid-template-columns:minmax(0,1fr)}
+.sheet>.wrap,.prog>.wrap,.diet>.wrap,.tips>.wrap,[data-view=perfil]>.wrap{border-radius:20px;padding:18px 14px}
+.band{padding-left:10px;padding-right:10px}
+.hjc-fig{display:none}
+.hjcard{grid-template-columns:minmax(0,1fr);min-height:0}
+}
+@media(max-width:420px){.set{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 44px}.set .u{display:none}.brand span{font-size:17px}}
 @media(max-width:600px){
 .week{gap:4px}.lab{font-size:13px}.lab span{display:none}
 #sheet thead{display:none}
@@ -240,11 +360,12 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 </head>
 <body>
 <div class="boot" id="boot" hidden><p id="bootTxt">Abrindo…</p></div>
-<header class="band">
-<div class="wrap">
-<div class="top"><div><h1>Ficha de treino</h1><p class="sub" id="hello"></p></div><div class="acct"><b id="who"></b><a href="#perfil" class="pflink">Perfil e conta</a></div></div>
-<nav class="nav" id="nav" aria-label="Telas"><a href="#treino" data-v="treino">Treino</a><a href="#progresso" data-v="progresso">Progresso</a><a href="#dieta" data-v="dieta">Dieta</a><a href="#dicas" data-v="dicas">Dicas</a></nav>
+<header class="appbar">
+<div class="wrap ab">
+<a class="brand" href="#hoje" aria-label="Ficha de treino, início"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#d62828"/><circle cx="20" cy="20" r="13.5" fill="#e23b3b"/><circle cx="20" cy="20" r="4.5" fill="var(--bg)"/></svg><span>Ficha de treino</span></a>
+<a class="acct" href="#perfil"><b id="who"></b><span id="hello"></span></a>
 </div>
+<nav class="nav" id="nav" aria-label="Telas"><a href="#hoje" data-v="hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Hoje</span></a><a href="#treino" data-v="treino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/></svg><span>Treino</span></a><a href="#progresso" data-v="progresso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 15l4-4 3 3 5-6"/></svg><span>Progresso</span></a><a href="#dieta" data-v="dieta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c2.5 1.5 3.5 4 3.5 7H16"/></svg><span>Dieta</span></a><a href="#perfil" data-v="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span>Perfil</span></a></nav>
 </header>
 <p class="netmsg" id="netMsg" hidden></p>
 
@@ -264,6 +385,23 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 </div>
 </section>
 
+<section class="band view hojev" id="hoje" data-view="hoje">
+<div class="wrap">
+<p class="hjdate" id="hjDate"></p>
+<h1 class="hjgreet" id="hjGreet"></h1>
+<div class="hjgrid">
+<div class="hjcard" id="hjCard"></div>
+<div class="hjweek" id="hjWeek"></div>
+</div>
+<div class="figs hjstats" id="hjStats"></div>
+<div class="hjpeso" id="hjPeso" hidden><div><b>Hora de se pesar</b><span>Faz 6 dias ou mais desde a última pesagem (ou você ainda não se pesou).</span></div><form id="hjPesoForm" class="hjpf"><input id="hjKg" inputmode="decimal" placeholder="Peso em kg" aria-label="Peso em kg"><button class="btn pri" type="submit">Salvar</button><span class="msg" id="hjMsg" role="status"></span></form></div>
+<div class="hj2">
+<div class="hjbox"><h3>Recordes recentes</h3><ul class="prs" id="hjPrs"></ul></div>
+<div class="hjbox tip"><h3>Dica do dia</h3><p id="hjTip"></p><a href="#dicas" class="link">Ver todas as dicas</a></div>
+</div>
+</div>
+</section>
+
 <main class="band sheet view" id="sheet" data-view="treino">
 <div class="wrap">
 <div class="week" id="week" role="group" aria-label="Dias da semana"></div>
@@ -273,10 +411,11 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 <h2 id="dname"></h2>
 <p class="focus" id="dfocus"></p>
 </div>
-<div class="bk"><button class="btn" id="editBtn" type="button">Editar treino</button><button class="btn" id="reset" type="button">Desmarcar feitos</button></div>
+<div class="bk"><button class="btn" id="editBtn" type="button">Editar treino</button></div>
 </div>
+<div class="dayprog" id="dayprog" hidden><span id="dpTxt"></span><div class="hjbar"><i id="dpBar"></i></div></div>
 <div class="exs" id="rows"></div>
-<p class="note">O boneco ao lado de cada imagem mostra os músculos trabalhados (à esquerda de frente, à direita de costas). Ao salvar uma série, o cronômetro de descanso começa sozinho.</p>
+<p class="note">Preencha carga e repetições e toque no ✓ ao terminar cada série: o cronômetro de descanso começa sozinho e, na última série, o exercício é salvo. O boneco mostra os músculos trabalhados (frente e costas).</p>
 </div>
 </main>
 
@@ -308,6 +447,11 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 <div class="meal">
 <div class="mh"><h3>Resumo de todos os exercícios</h3><p>"Subir carga": você fez o topo da faixa de repetições em todas as séries. "Travado": mesma carga nos últimos 3 registros sem chegar no topo.</p></div>
 <div class="scroll"><table class="tbl"><thead><tr><th>Exercício</th><th>Início</th><th>Atual</th><th>Ganho</th><th>Último</th><th>Status</th></tr></thead><tbody id="extab"></tbody></table></div>
+</div>
+
+<div class="meal">
+<div class="mh"><h3>Volume por semana</h3><p>Soma de carga × repetições de todas as séries. Subir aos poucos é sinal de progresso.</p></div>
+<div class="vol" id="vol"></div>
 </div>
 
 <div class="meal">
@@ -404,6 +548,7 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 </div>
 </section>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="timer" id="timer" hidden role="timer" aria-live="polite"><small id="tmLabel"></small><strong id="tmTime">0:00</strong><div class="tb"><button type="button" id="tmMinus" aria-label="Menos 15 segundos">−15</button><button type="button" id="tmPlus" aria-label="Mais 15 segundos">+15</button><button type="button" id="tmPause">Pausar</button><button type="button" id="tmClose">Fechar</button></div></div>
 
 <script src="config.js"></script>

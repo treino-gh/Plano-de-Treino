@@ -1,4 +1,4 @@
-const CACHE='ficha-v2-1';
+const CACHE='ficha-v3-1';
 const SHELL=['./','index.html','app.js','config.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','img/qua-1.webp','img/qua-2.webp','img/qua-3.webp','img/qua-4.webp','img/qua-5.webp','img/qua-6.webp','img/qui-1.webp','img/qui-2.webp','img/qui-3.webp','img/qui-4.webp','img/qui-5.webp','img/qui-6.webp','img/sab-1.webp','img/sab-2.webp','img/sab-3.webp','img/sab-4.webp','img/sab-5.webp','img/sab-6.webp','img/seg-1.webp','img/seg-2.webp','img/seg-3.webp','img/seg-4.webp','img/seg-5.webp','img/seg-6.webp','img/ter-1.webp','img/ter-2.webp','img/ter-3.webp','img/ter-4.webp','img/ter-5.webp','img/ter-6.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
