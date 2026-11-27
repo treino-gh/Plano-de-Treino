@@ -924,7 +924,7 @@ function go(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'hoje';
 for(const a of document.querySelectorAll('#nav a')){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
 window.addEventListener('hashchange',()=>{if(S.focus!=null&&location.hash!=='#treino'){S.focus=null;document.body.classList.remove('focusing');wakeOff()}go();window.scrollTo(0,0)});
 function setHello(){const n=S.perfil.nome||(S.user&&S.user.user_metadata&&S.user.user_metadata.nome)||'';
-$('hello').textContent=n?`Olá, ${n.split(' ')[0]}.`:'';$('who').textContent=S.store&&S.store.kind==='remote'?S.user.email:'sem conta · salvo neste aparelho'}
+$('hello').textContent=n?`Olá, ${n.split(' ')[0]}.`:'';$('avatar').textContent=((n||(S.user&&S.user.email)||'?').trim()[0]||'?').toUpperCase();$('who').textContent=S.store&&S.store.kind==='remote'?S.user.email:'sem conta · salvo neste aparelho'}
 
 /* ---------- carregar ---------- */
 function renderAll(){S.plan=planOf();if(S.day==null||S.plan[S.day].rest)S.day=pickDay();renderTreino();renderProg();renderDieta();renderPerfil();renderHoje();setHello();go()}
