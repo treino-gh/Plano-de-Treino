@@ -26,7 +26,7 @@ const LIB={
 'rosca-direta':['Rosca direta com barra',['bi','an'],'Cotovelos colados no corpo, sem balançar o tronco.','seg-5'],
 'triceps-testa':['Tríceps testa',['tr'],'Só o antebraço se move; desça a barra até perto da testa.','seg-6'],
 'leg-press-pesado':['Leg press (pesado)',['qu','gl'],'Pés na largura dos ombros; não tire o quadril do banco nem trave o joelho lá em cima.','ter-1'],
-'hack':['Agachamento no hack (ou no Smith)',['qu','gl'],'Desça até a coxa ficar paralela ao chão, joelhos apontando pros pés.','ter-2'],
+'hack':['Agachamento no hack',['qu','gl'],'Desça até a coxa ficar paralela ao chão, joelhos apontando pros pés.','ter-2'],
 'mesa-flexora':['Mesa flexora',['po'],'Quadril colado no banco; desça devagar.','ter-3'],
 'extensora':['Cadeira extensora',['qu'],'Segure 1 segundo com a perna esticada e controle a descida.','ter-4'],
 'panturrilha-pe':['Panturrilha em pé',['pa'],'Alongue bem embaixo e suba até a ponta do pé.','ter-5'],
@@ -48,23 +48,23 @@ const LIB={
 'cadeira-flexora':['Cadeira flexora',['po'],'Sentado; puxe bem até embaixo.','sab-4'],
 'elevacao-pelvica':['Elevação pélvica',['gl','po'],'Costas apoiadas no banco; suba o quadril e aperte o glúteo em cima.','sab-5'],
 'panturrilha-sentado':['Panturrilha sentado',['pa'],'Segure 1 segundo lá em cima.','sab-6'],
-'agachamento-livre':['Agachamento livre',['qu','gl'],'Barra apoiada no trapézio; desça com a coluna reta até a coxa ficar paralela.',null],
-'stiff':['Stiff com barra',['po','gl'],'Joelhos levemente dobrados; desça a barra rente às pernas com a coluna reta.',null],
-'terra':['Levantamento terra',['po','gl','co'],'Barra colada nas canelas; empurre o chão com os pés e mantenha a coluna neutra.',null],
-'barra-fixa':['Barra fixa',['co','bi'],'Comece com os braços esticados e suba até o queixo passar da barra.',null],
-'serrote':['Remada serrote',['co','bi'],'Um joelho e uma mão no banco; puxe o halter até a lateral do quadril.',null],
-'crucifixo':['Crucifixo com halteres',['pe'],'Cotovelos levemente dobrados; abra até sentir o peito alongar.',null],
-'supino-maquina':['Supino na máquina',['pe','tr','om'],'Ajuste o banco pra pegada ficar na altura do meio do peito.',null],
-'crossover':['Crossover na polia',['pe'],'Tronco levemente inclinado; junte as mãos à frente do corpo.',null],
-'mergulho':['Mergulho nas paralelas',['tr','pe'],'Desça até o cotovelo fazer 90° e suba sem travar.',null],
-'desenv-barra':['Desenvolvimento com barra',['om','tr'],'Em pé ou sentado; suba a barra em linha reta acima da cabeça.',null],
-'encolhimento':['Encolhimento com halteres',['tp'],'Suba os ombros em direção às orelhas e segure 1 segundo.',null],
-'rosca-scott':['Rosca Scott',['bi'],'Braço apoiado no banco; desça até quase esticar o cotovelo.',null],
-'rosca-punho':['Rosca de punho',['an'],'Antebraço apoiado; mova só o punho.',null],
-'afundo':['Afundo com halteres',['qu','gl'],'Passo largo; o joelho de trás desce quase até o chão.',null],
-'abdutora':['Cadeira abdutora',['gl'],'Abra as pernas com controle e segure 1 segundo.',null],
-'abdominal-infra':['Abdominal infra',['ab'],'Deitado; suba as pernas sem tirar a lombar do chão.',null],
-'abdominal-supra':['Abdominal supra',['ab'],'Suba só até tirar as escápulas do chão.',null]
+'agachamento-livre':['Agachamento livre',['qu','gl'],'Barra apoiada no trapézio; desça com a coluna reta até a coxa ficar paralela.','agachamento-livre'],
+'stiff':['Stiff com barra',['po','gl'],'Joelhos levemente dobrados; desça a barra rente às pernas com a coluna reta.','stiff'],
+'terra':['Levantamento terra',['po','gl','co'],'Barra colada nas canelas; empurre o chão com os pés e mantenha a coluna neutra.','terra'],
+'barra-fixa':['Barra fixa',['co','bi'],'Comece com os braços esticados e suba até o queixo passar da barra.','barra-fixa'],
+'serrote':['Remada serrote',['co','bi'],'Um joelho e uma mão no banco; puxe o halter até a lateral do quadril.','serrote'],
+'crucifixo':['Crucifixo com halteres',['pe'],'Cotovelos levemente dobrados; abra até sentir o peito alongar.','crucifixo'],
+'supino-maquina':['Supino na máquina',['pe','tr','om'],'Ajuste o banco pra pegada ficar na altura do meio do peito.','supino-maquina'],
+'crossover':['Crossover na polia',['pe'],'Tronco levemente inclinado; junte as mãos à frente do corpo.','crossover'],
+'mergulho':['Mergulho nas paralelas',['tr','pe'],'Desça até o cotovelo fazer 90° e suba sem travar.','mergulho'],
+'desenv-barra':['Desenvolvimento com barra',['om','tr'],'Em pé ou sentado; suba a barra em linha reta acima da cabeça.','desenv-barra'],
+'encolhimento':['Encolhimento com halteres',['tp'],'Suba os ombros em direção às orelhas e segure 1 segundo.','encolhimento'],
+'rosca-scott':['Rosca Scott',['bi'],'Braço apoiado no banco; desça até quase esticar o cotovelo.','rosca-scott'],
+'rosca-punho':['Rosca de punho',['an'],'Antebraço apoiado; mova só o punho.','rosca-punho'],
+'afundo':['Afundo com halteres',['qu','gl'],'Passo largo; o joelho de trás desce quase até o chão.','afundo'],
+'abdutora':['Cadeira abdutora',['gl'],'Abra as pernas com controle e segure 1 segundo.','abdutora'],
+'abdominal-infra':['Abdominal infra',['ab'],'Deitado; suba as pernas sem tirar a lombar do chão.','abdominal-infra'],
+'abdominal-supra':['Abdominal supra',['ab'],'Suba só até tirar as escápulas do chão.','abdominal-supra']
 };
 const exInfo=it=>{const l=LIB[it.id];return l?{id:it.id,name:l[0],m:l[1],tip:it.t||l[2],img:l[3]}:{id:it.id,name:it.n||'Exercício',m:[],tip:it.t||'',img:null}};
 const rangeOf=s=>{const m=String(s).match(/x\s*(\d+)(?:\s*[–-]\s*(\d+))?/i);return{top:m?+(m[2]||m[1]):0,sets:+(String(s).match(/^\s*(\d+)/)||[0,0])[1]}};
@@ -90,10 +90,23 @@ return out;
 
 /* ---------- gerador de treino ---------- */
 Object.assign(LIB,{
-'flexao':['Flexão de braço',['pe','tr','om'],'Corpo reto; se ficar pesado, apoie os joelhos no chão ou as mãos num banco.',null],
-'agachamento-goblet':['Agachamento com halter (goblet)',['qu','gl'],'Segure o halter junto ao peito e desça com a coluna reta até onde for confortável.',null],
-'cardio':['Cardio leve (esteira inclinada, bike ou caminhada)',[],'Ritmo em que dá pra conversar com algum esforço. Prefira sem impacto se tiver sobrepeso ou dor no joelho.',null]});
-const COMPOUND=new Set(['supino-reto','supino-inclinado','supino-maquina','remada-curvada','leg-press-pesado','leg-press','hack','agachamento-livre','terra','barra-fixa','puxada-frontal','puxada-triangulo','remada-baixa','desenv-halteres','desenv-maquina','desenv-barra','bulgaro','agachamento-goblet','flexao','serrote','afundo','stiff','elevacao-pelvica','mergulho']);
+'flexao':['Flexão de braço',['pe','tr','om'],'Corpo reto; se ficar pesado, apoie os joelhos no chão ou as mãos num banco.','flexao'],
+'agachamento-goblet':['Agachamento com halter (goblet)',['qu','gl'],'Segure o halter junto ao peito e desça com a coluna reta até onde for confortável.','agachamento-goblet'],
+'cardio':['Cardio leve (esteira inclinada, bike ou caminhada)',[],'Ritmo em que dá pra conversar com algum esforço. Prefira sem impacto se tiver sobrepeso ou dor no joelho.','cardio']});
+
+Object.assign(LIB,{
+'supino-halteres':['Supino reto com halteres',['pe','tr','om'],'Halteres na linha do peito; desça controlando e suba aproximando um pouco as mãos.','supino-halteres'],
+'supino-inclinado-barra':['Supino inclinado com barra',['pe','om','tr'],'Banco a uns 30°; desça a barra até a parte de cima do peito.','supino-inclinado-barra'],
+'remada-halteres':['Remada curvada com halteres',['co','tp','bi'],'Tronco inclinado e coluna reta; puxe os halteres até a lateral do abdômen.','remada-halteres'],
+'rosca-scott-halter':['Rosca Scott com halter',['bi'],'Um braço de cada vez apoiado no banco; desça até quase esticar o cotovelo.','rosca-scott-halter'],
+'stiff-halteres':['Stiff com halteres',['po','gl'],'Joelhos levemente dobrados; desça os halteres rente às pernas com a coluna reta.','stiff-halteres'],
+'agachamento-smith':['Agachamento no Smith',['qu','gl'],'Barra guiada apoiada no trapézio; pés um pouco à frente e desça até a coxa ficar paralela.','agachamento-smith'],
+'agachamento-corpo':['Agachamento sem peso',['qu','gl'],'Braços à frente pra equilibrar; quadril pra trás e coluna reta.','agachamento-corpo'],
+'afundo-livre':['Afundo sem peso',['qu','gl'],'Mãos na cintura; passo largo e o joelho de trás desce quase até o chão.','afundo-livre'],
+'flexao-joelhos':['Flexão com apoio dos joelhos',['pe','tr','om'],'Joelhos no chão e corpo reto dos joelhos à cabeça. Ótima pra começar.','flexao-joelhos']});
+const VARS=[['supino-reto','supino-halteres','supino-maquina'],['supino-inclinado','supino-inclinado-barra'],['remada-curvada','remada-halteres'],['rosca-scott','rosca-scott-halter'],['stiff','stiff-halteres'],['hack','agachamento-smith','agachamento-livre'],['flexao','flexao-joelhos'],['afundo','afundo-livre','bulgaro'],['agachamento-goblet','agachamento-corpo'],['crucifixo','peck-deck','crossover'],['barra-fixa','puxada-frontal'],['desenv-halteres','desenv-barra','desenv-maquina'],['mergulho','triceps-frances']];
+const variantsOf=id=>{const g=VARS.find(v=>v.includes(id));return g?g.filter(x=>x!==id):[]};
+const COMPOUND=new Set(['supino-halteres','supino-inclinado-barra','remada-halteres','stiff-halteres','agachamento-smith','agachamento-corpo','afundo-livre','flexao-joelhos','supino-reto','supino-inclinado','supino-maquina','remada-curvada','leg-press-pesado','leg-press','hack','agachamento-livre','terra','barra-fixa','puxada-frontal','puxada-triangulo','remada-baixa','desenv-halteres','desenv-maquina','desenv-barra','bulgaro','agachamento-goblet','flexao','serrote','afundo','stiff','elevacao-pelvica','mergulho']);
 const TPL={
 fbA:['Corpo todo A','O corpo inteiro num treino só: ótimo pra começar e pra quem treina poucos dias.',['leg-press','supino-inclinado','puxada-frontal','desenv-maquina','mesa-flexora','prancha','rosca-alternada']],
 fbB:['Corpo todo B','Variação do corpo todo, com outros exercícios pros mesmos músculos.',['hack','supino-reto','remada-baixa','elevacao-lateral','cadeira-flexora','triceps-corda','abdominal-infra']],
@@ -120,7 +133,7 @@ lombar:{'remada-curvada':'remada-baixa',terra:'elevacao-pelvica',stiff:'mesa-fle
 ombro:{'desenv-halteres':'face-pull','desenv-maquina':'face-pull','desenv-barra':'face-pull',mergulho:'triceps-corda','triceps-frances':'triceps-corda','supino-reto':'supino-maquina','triceps-testa':'triceps-corda','barra-fixa':'puxada-triangulo'},
 peso:{'agachamento-livre':'leg-press',bulgaro:'elevacao-pelvica','barra-fixa':'puxada-frontal',mergulho:'triceps-corda',afundo:'elevacao-pelvica'}};
 function schemeFor(id,obj,nivel,idx,local){
-if(id==='flexao')return '3 x 8–15';
+if(id==='flexao'||id==='flexao-joelhos')return '3 x 8–15';
 if(local==='casa'&&COMPOUND.has(id)&&obj!=='perder')return '3 x 10–15';
 if(id==='prancha')return nivel==='ini'?'3 x 20–30 s':'3 x 30–60 s';
 if(id==='cardio')return '1 x '+(obj==='perder'?(nivel==='ini'?'20':'25–30'):'15')+' min';
@@ -138,6 +151,7 @@ const split=SPLIT(dias,nivel,a.local),slots=SLOTS[dias],cores=['r','b','y','g','
 const plan=Array.from({length:7},()=>({rest:true}));
 split.forEach((key,i)=>{const t=TPL[key];let ids=t[2].slice();
 for(const l of lim){const m=SWAP[l];if(m)ids=ids.map(x=>m[x]||x)}
+if(a.local==='casa'&&(nivel==='ini'||imc>=30))ids=ids.map(x=>({flexao:'flexao-joelhos',afundo:'afundo-livre'})[x]||x);
 ids=[...new Set(ids)].slice(0,n);
 if(obj==='perder'||imc>=30)ids.push('cardio');
 const f=t[1]+(obj==='perder'?' Descanso curto (45–60 s) e cardio no final.':obj==='ganhar'?' Foque em subir a carga aos poucos.':'');
@@ -355,7 +369,7 @@ const sets=d.ex.reduce((a,it)=>a+(rangeOf(it.s).sets||3),0);
 $('dname').textContent='Treino '+d.n;$('dfocus').textContent=(d.f?d.f+' ':'')+`${sets} séries · uns ${Math.round(sets*2.4/5)*5} min.`;
 rows.innerHTML=d.ex.map((it,i)=>{const e=exInfo(it),q=encodeURIComponent(e.name.replace(/\(.*?\)/g,'')+' execução'),done=todayRegs(e.id).length>0;
 const img=e.img?`<img src="img/${e.img}.webp" alt="Execução: ${esc(e.name)}" loading="lazy" width="240" height="180">`:`<div class="noimg"><span>${esc(e.name)}</span></div>`;
-return `<article class="exr${done?' done':''}" data-id="${esc(e.id)}"><div class="media">${img}<div class="mus" title="Músculos trabalhados">${body(e.m)}</div></div><div class="info"><span class="num">Exercício ${i+1} de ${d.ex.length}</span><div class="ex">${esc(e.name)}</div><p class="tip">${esc(e.tip)}</p><a class="yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Ver vídeo no YouTube</a><p class="last" id="last-${i}"></p></div><div class="side"><div class="sethead"><span class="sr">${esc(it.s)}</span>${done?'<span class="donechip">Feito hoje</span>':''}</div><ol class="sets" id="sets-${i}">${setRows(i,it)}</ol><div class="setfoot"><button type="button" class="link" data-addset="${i}">+ série</button><button class="btn sm" type="button" data-save="${i}">${done?'Registrar de novo':'Salvar exercício'}</button></div></div></article>`}).join('');
+return `<article class="exr${done?' done':''}" data-id="${esc(e.id)}"><div class="media">${img}<div class="mus" title="Músculos trabalhados">${body(e.m)}</div></div><div class="info"><span class="num">Exercício ${i+1} de ${d.ex.length}</span><div class="ex">${esc(e.name)}</div><p class="tip">${esc(e.tip)}</p><a class="yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Ver vídeo no YouTube</a>${variantsOf(e.id).length?`<div class="vars"><span>Trocar por:</span>${variantsOf(e.id).map(v=>`<button type="button" class="vchip" data-swap="${i}:${v}">${esc(LIB[v][0])}</button>`).join('')}</div>`:''}<p class="last" id="last-${i}"></p></div><div class="side"><div class="sethead"><span class="sr">${esc(it.s)}</span>${done?'<span class="donechip">Feito hoje</span>':''}</div><ol class="sets" id="sets-${i}">${setRows(i,it)}</ol><div class="setfoot"><button type="button" class="link" data-addset="${i}">+ série</button><button class="btn sm" type="button" data-save="${i}">${done?'Registrar de novo':'Salvar exercício'}</button></div></div></article>`}).join('');
 fillLast();dayProgress();
 }
 function fillLast(){
@@ -416,6 +430,8 @@ $('editBtn').addEventListener('click',()=>{S.editing=true;S.draft=JSON.parse(JSO
 week.addEventListener('click',e=>{const b=e.target.closest('.plate');if(!b)return;S.day=+b.dataset.wd;LSset('ficha-dia',S.day);renderTreino()});
 rows.addEventListener('click',async e=>{
 const ab=e.target.closest('[data-act]');if(ab&&S.editing){editAct(ab.dataset.act,+ab.dataset.ei);return}
+const sw=e.target.closest('[data-swap]');if(sw){const[i,v]=sw.dataset.swap.split(':');const day=S.plan[S.day],it=day.ex[+i],old=exInfo(it).name;const np=JSON.parse(JSON.stringify(S.plan));np[S.day].ex[+i]={id:v,s:it.s};
+try{await S.store.savePerfil({plano:np});S.perfil.plano=np;S.plan=np;renderTreino();renderHoje();renderProg();toast(`Trocado: ${esc(old)} → ${esc(LIB[v][0])}`)}catch(err){toast('Não deu pra trocar agora.')}return}
 const add=e.target.closest('[data-addset]');if(add){const i=+add.dataset.addset,it=S.plan[S.day].ex[i],id=exInfo(it).id,sv=ses();const cur=readSets(i);cur.push({kg:cur.length?cur[cur.length-1].kg:null,reps:null,ok:false});sv.ex[id]=cur;sesSave(sv);$('sets-'+i).innerHTML=setRows(i,it);return}
 const ck=e.target.closest('[data-set]');if(ck){const[i,k]=ck.dataset.set.split(':').map(Number),it=S.plan[S.day].ex[i],info=exInfo(it),sv=ses();const cur=readSets(i);const s=cur[k];
 if(s.ok){s.ok=false;sv.ex[info.id]=cur;sesSave(sv);$('sets-'+i).innerHTML=setRows(i,it);return}

@@ -393,6 +393,9 @@ svg.body .on{fill:var(--mus);stroke:var(--card);stroke-width:1.2;stroke-linejoin
 .di{position:absolute;top:50%;left:50%;width:40%;height:40%;transform:translate(-50%,-38%);fill:none;stroke:var(--pt);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rest .di{stroke:var(--soft)}
 @media(max-width:600px){.media svg.body{width:92px;height:98px}.di{width:46%;height:46%;transform:translate(-50%,-30%)}.disc b{display:none}}
+.vars{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:var(--soft)}
+.vchip{font:inherit;font-size:13px;font-weight:600;min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--mute2);background:var(--bg);color:var(--ink);cursor:pointer}
+.vchip:hover{border-color:var(--ink)}
 @media(max-width:600px){
 .week{gap:4px}.lab{font-size:13px}.lab span{display:none}
 #sheet thead{display:none}
@@ -611,6 +614,6 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 
 <script src="config.js?v=3.2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="app.js?v=3.6"></script>
+<script src="app.js?v=3.7"></script>
 </body>
 </html>
