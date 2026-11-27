@@ -366,7 +366,7 @@ function renderTreino(){
 renderWeek();const d=(S.editing?S.draft:S.plan)[S.day];const sheet=$('sheet');
 const c=d.rest?['#8a8f98','#fff']:PL[d.p];sheet.style.setProperty('--c',c[0]);sheet.style.setProperty('--ct',c[1]);
 $('dtag').textContent=WD[S.day]+(S.day===(new Date().getDay()+6)%7?' · hoje':'');
-$('editBtn').hidden=S.editing;
+$('editBtn').hidden=S.editing;$('shareBtn').hidden=S.editing;
 if(S.editing){$('dname').textContent='Editando o treino';$('dfocus').textContent='Troque, adicione, remova ou reordene os exercícios de cada dia. Toque num dia acima pra editar outro.';rows.innerHTML=editorHTML(d);dayProgress();return}
 if(d.rest){$('dname').textContent='Dia de descanso';$('dfocus').textContent='Recuperar também faz o músculo crescer: coma bem, beba água e durma 7–9 h.';rows.innerHTML='';dayProgress();return}
 const sets=d.ex.reduce((a,it)=>a+(rangeOf(it.s).sets||3),0);
@@ -730,12 +730,39 @@ try{await S.store.savePerfil(perfil);
 if(!S.peso.length){try{const p=await S.store.addPeso({data:today(),kg:a.peso});S.peso.push(p)}catch(e){}}
 LSset('ficha-ob-respostas',a);S.day=pickDay();
 box.innerHTML='<div class="obrow"><button type="button" class="btn pri big2" id="obGo">Ver meu treino</button></div>';
-$('obGo').addEventListener('click',()=>{document.body.classList.remove('onboarding');renderAll();location.hash='#hoje';window.scrollTo(0,0)})}
+$('obGo').addEventListener('click',()=>{document.body.classList.remove('onboarding');renderAll();location.hash='#hoje';window.scrollTo(0,0);checkShared()})}
 catch(err){S.perfil=old;box.innerHTML='<p class="msg">Não deu pra salvar. Confira a internet.</p><div class="obrow"><button type="button" class="btn pri" id="obRetry">Tentar de novo</button></div>';$('obRetry').addEventListener('click',obFinish)}}
 function startOnboarding(){document.body.classList.add('onboarding');$('obChat').innerHTML='';
 OB.step=0;OB.a={nome:S.perfil.nome||(S.user&&S.user.user_metadata&&S.user.user_metadata.nome)||''};window.scrollTo(0,0);obAsk()}
-$('obSkip').addEventListener('click',()=>{document.body.classList.remove('onboarding');LSset('ficha-ob-pulou',true);renderAll()});
+$('obSkip').addEventListener('click',()=>{document.body.classList.remove('onboarding');LSset('ficha-ob-pulou',true);renderAll();checkShared()});
 $('obRedo').addEventListener('click',()=>startOnboarding());
+
+/* ---------- compartilhar treino ---------- */
+const b64u={enc:s=>{const b=new TextEncoder().encode(s);let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
+dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s);return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}};
+function shareLink(){const compact=S.plan.map(d=>d.rest?0:[d.n,d.p,d.ex.map(e=>e.n?[e.id,e.s,e.n]:[e.id,e.s])]);
+const nome=(S.perfil.nome||(S.user&&S.user.user_metadata&&S.user.user_metadata.nome)||'').split(' ')[0].slice(0,20);
+return location.origin+location.pathname+'?t='+b64u.enc(JSON.stringify({v:1,de:nome,p:compact}))}
+function readShared(raw){try{if(!raw||raw.length>8000)return null;const o=JSON.parse(b64u.dec(raw));if(!o||!Array.isArray(o.p)||o.p.length!==7)return null;
+const plan=validPlan(o.p.map(d=>!Array.isArray(d)?{rest:true}:{n:d[0],p:d[1],f:'',ex:(Array.isArray(d[2])?d[2]:[]).map(e=>Array.isArray(e)?{id:String(e[0]),s:String(e[1]||''),n:e[2]}:null).filter(Boolean)}));
+if(!plan||!trainDays(plan))return null;return{de:typeof o.de==='string'?o.de.slice(0,20):'',plan}}catch(e){return null}}
+{const u=new URL(location.href),t=u.searchParams.get('t');if(t){LSset('ficha-compartilhado',t);u.searchParams.delete('t');history.replaceState(null,'',u.pathname+u.search+u.hash)}}
+function checkShared(){if(document.body.classList.contains('onboarding')||document.body.classList.contains('authing'))return;
+const raw=LSget('ficha-compartilhado',null);if(!raw)return;const sh=readShared(raw);if(!sh){LSset('ficha-compartilhado',null);return}
+const m=$('shareModal');const dias=sh.plan.map((d,i)=>d.rest?null:`<li><span class="sdot" style="background:${PL[d.p][0]}"></span><b>${WD[i]}</b> · ${esc(d.n)} <span>(${d.ex.length} exercícios)</span></li>`).filter(Boolean).join('');
+$('smTitle').textContent=sh.de?`${sh.de} compartilhou um treino com você`:'Treino compartilhado com você';
+$('smBody').innerHTML=`<ul class="smdays">${dias}</ul><p class="msg">Se você usar este treino, ele substitui o seu treino atual. Seus registros de carga e de peso continuam salvos.</p>`;
+m.hidden=false;$('smUse').focus()}
+$('smUse').addEventListener('click',async()=>{const sh=readShared(LSget('ficha-compartilhado',null));if(!sh){$('shareModal').hidden=true;return}
+$('smUse').disabled=true;$('smMsg').textContent='Salvando…';
+try{await S.store.savePerfil({plano:sh.plan});S.perfil.plano=sh.plan;S.plan=sh.plan;LSset('ficha-compartilhado',null);$('shareModal').hidden=true;S.day=pickDay();renderAll();toast('Treino adicionado à sua ficha.')}
+catch(e){$('smMsg').textContent='Não deu pra salvar. Confira a internet e tente de novo.'}$('smUse').disabled=false});
+$('smNo').addEventListener('click',()=>{LSset('ficha-compartilhado',null);$('shareModal').hidden=true});
+$('shareBtn').addEventListener('click',()=>{const p=$('sharePanel');if(!p.hidden){p.hidden=true;return}const link=shareLink();$('shareUrl').value=link;
+const txt='Olha o meu treino na Ficha de treino: '+link;$('shareWa').href='https://wa.me/?text='+encodeURIComponent(txt);$('shareNative').hidden=!navigator.share;$('shareMsg').textContent='';p.hidden=false});
+$('shareCopy').addEventListener('click',async()=>{const v=$('shareUrl').value;try{await navigator.clipboard.writeText(v);$('shareMsg').textContent='Link copiado.'}catch(e){$('shareUrl').select();$('shareMsg').textContent='Selecione o link e copie.'}});
+$('shareNative').addEventListener('click',async()=>{try{await navigator.share({title:'Meu treino',text:'Olha o meu treino na Ficha de treino',url:$('shareUrl').value})}catch(e){}});
+$('shareClose').addEventListener('click',()=>{$('sharePanel').hidden=true});
 
 /* ---------- tela: perfil ---------- */
 function renderPerfil(){
@@ -814,7 +841,7 @@ function renderAll(){S.plan=planOf();if(S.day==null||S.plan[S.day].rest)S.day=pi
 async function reload(){const d=await S.store.load();S.regs=d.regs;S.peso=d.peso;S.perfil=d.perfil||{};renderAll()}
 function setLoading(t){$('boot').hidden=!t;if(t)$('bootTxt').textContent=t}
 async function startLocal(){S.store=LocalStore();S.user=null;document.body.classList.remove('authing');await reload();setLoading('');maybeOnboard()}
-function maybeOnboard(){if(obNeeded()&&!LSget('ficha-ob-pulou',false))startOnboarding()}
+function maybeOnboard(){if(obNeeded()&&!LSget('ficha-ob-pulou',false))startOnboarding();else checkShared()}
 async function startRemote(user){if(S.user&&S.user.id===user.id&&S.store)return;S.user=user;S.store=RemoteStore(user.id);document.body.classList.remove('authing');setLoading('Carregando seus dados…');
 const tm=setTimeout(()=>setLoading('A conexão está lenta… continue esperando ou confira a internet.'),10000);
 try{await S.store.flush();await reload();

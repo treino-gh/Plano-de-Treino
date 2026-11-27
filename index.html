@@ -402,6 +402,17 @@ svg.body .on{fill:var(--mus);stroke:var(--card);stroke-width:1.2;stroke-linejoin
 .dq{border:0;margin:0;padding:0;display:grid;gap:8px}
 .dq legend{font-weight:700;font-size:16px;padding:0;margin-bottom:6px}
 .dq .msg{margin:0}
+.sharep{margin:0 0 18px;padding:16px;border-radius:16px;border:1.5px solid var(--line);display:grid;gap:10px;background:var(--panel)}
+.sharep[hidden]{display:none}
+.sharep input{flex:1;min-width:0;font:inherit;font-size:15px;min-height:44px;padding:0 12px;border:1.5px solid var(--mute2);border-radius:10px;background:var(--bg);color:var(--ink)}
+.btn.wa{display:inline-flex;align-items:center;text-decoration:none;background:#25d366;border-color:#25d366;color:#08311a;font-weight:700}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(10,12,16,.55);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mcard{background:var(--card);border-radius:22px;padding:22px;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35);display:grid;gap:12px}
+.mcard h3{margin:0;font-size:22px}
+.smdays{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.smdays li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.smdays li span:last-child{color:var(--soft)}
+.sdot{width:14px;height:14px;border-radius:50%;flex:none}
 @media(max-width:600px){
 .week{gap:4px}.lab{font-size:13px}.lab span{display:none}
 #sheet thead{display:none}
@@ -477,8 +488,9 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 <h2 id="dname"></h2>
 <p class="focus" id="dfocus"></p>
 </div>
-<div class="bk"><button class="btn" id="editBtn" type="button">Editar treino</button></div>
+<div class="bk"><button class="btn" id="shareBtn" type="button">Compartilhar treino</button><button class="btn" id="editBtn" type="button">Editar treino</button></div>
 </div>
+<div class="sharep" id="sharePanel" hidden><b>Mande este link pra um amigo</b><span class="msg">Quem abrir vê seu treino e pode usar na própria conta. Seus registros e seu peso não vão junto.</span><div class="obrow"><input id="shareUrl" readonly aria-label="Link do treino"><button class="btn pri" type="button" id="shareCopy">Copiar link</button></div><div class="obrow"><a class="btn wa" id="shareWa" target="_blank" rel="noopener" href="#">Enviar no WhatsApp</a><button class="btn" type="button" id="shareNative" hidden>Compartilhar…</button><button class="link" type="button" id="shareClose">Fechar</button><span class="msg" id="shareMsg" role="status"></span></div></div>
 <div class="dayprog" id="dayprog" hidden><span id="dpTxt"></span><div class="hjbar"><i id="dpBar"></i></div></div>
 <div class="exs" id="rows"></div>
 <p class="note">Preencha carga e repetições e toque no ✓ ao terminar cada série: o cronômetro de descanso começa sozinho e, na última série, o exercício é salvo. O boneco mostra os músculos trabalhados (frente e costas).</p>
@@ -618,11 +630,12 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 </div>
 </section>
 
+<div class="modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="smTitle"><div class="mcard"><h3 id="smTitle"></h3><div id="smBody"></div><div class="obrow"><button class="btn pri" type="button" id="smUse">Usar este treino</button><button class="btn" type="button" id="smNo">Agora não</button><span class="msg" id="smMsg" role="status"></span></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="timer" id="timer" hidden role="timer" aria-live="polite"><small id="tmLabel"></small><strong id="tmTime">0:00</strong><div class="tb"><button type="button" id="tmMinus" aria-label="Menos 15 segundos">−15</button><button type="button" id="tmPlus" aria-label="Mais 15 segundos">+15</button><button type="button" id="tmPause">Pausar</button><button type="button" id="tmClose">Fechar</button></div></div>
 
 <script src="config.js?v=3.2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="app.js?v=3.9"></script>
+<script src="app.js?v=4.0"></script>
 </body>
 </html>
