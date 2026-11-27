@@ -216,20 +216,13 @@ return{ok:true,obj,peso,imc,tdee:Math.round(tdee/50)*50,kcal:Math.max(piso,Math.
 const RATE={ganhar:[0.2,0.6,'+0,25 a 0,5 kg por semana','+0,25–0,5 kg'],manter:[-0.25,0.25,'peso estável (±0,25 kg por semana)','±0,25 kg'],perder:[-0.8,-0.2,'−0,25 a −0,75 kg por semana','−0,25–0,75 kg']};
 
 /* ---------- desenho dos músculos ---------- */
+const BASE_HALF='<path class="n" d="M-6 24Q-20 25-30 33Q-38 39-37 54L-29 58Q-27 80-22 97Q-27 104-26 112L0 115V24Z"/><path class="n" d="M-36 42Q-43 60-40 80Q-45 94-44 108L-35 109Q-31 93-29 80Q-26 66-28 55Z"/><path class="n" d="M-26 110Q-31 140-24 166Q-28 184-23 203L-11 203Q-8 184-9 168Q-3 140-1 114Z"/><ellipse class="n" cx="-40" cy="114" rx="4.5" ry="6.5"/><ellipse class="n" cx="-17" cy="206" rx="7" ry="3.5"/>';
+const MUS_FRONT=[['tp','M-6 25Q-14 27-22 31L-8 32Z'],['om','M-22 31Q-35 31-37 44Q-37 52-33 56Q-28 46-22 42Z'],['pe','M-2 34L-21 33Q-31 40-29 51Q-18 58-2 54Z'],['bi','M-33 57Q-38 66-37 76Q-33 80-29 77Q-27 66-29 57Z'],['an','M-37 80Q-42 92-42 104Q-39 107-35 104Q-31 92-29 80Z'],['ab','M-2 58L-13 58Q-15 78-12 96L-2 98Z'],['ab','M-15 58Q-24 61-24 74Q-22 88-14 95Q-17 78-15 58Z'],['qu','M-3 113Q-22 106-26 113Q-29 140-22 160Q-14 165-8 159Q-3 137-3 113Z'],['pa','M-21 172Q-25 186-20 199L-14 199Q-10 186-10 172Z']];
+const MUS_BACK=[['tp','M0 23L-6 23Q-14 27-22 31Q-12 40 0 55Z'],['om','M-22 31Q-35 31-37 44Q-37 52-33 56Q-28 46-22 42Z'],['co','M-3 52Q-18 42-27 46Q-29 66-15 88L-3 90Z'],['tr','M-33 57Q-39 66-37 78Q-33 80-29 77Q-27 66-29 57Z'],['an','M-37 80Q-42 92-42 104Q-39 107-35 104Q-31 92-29 80Z'],['co','M-3 91L-14 89Q-17 96-17 100L-3 102Z'],['gl','M-1 102Q-20 98-25 110Q-25 124-13 127Q-3 125-1 114Z'],['po','M-3 129Q-22 124-25 132Q-27 150-21 162Q-13 165-7 160Q-3 144-3 129Z'],['pa','M-21 170Q-27 181-22 195Q-16 199-12 193Q-9 181-10 170Z']];
 function body(ms){
-const k=x=>ms.includes(x)?'on':'m';
-const fig=(c,back)=>{
-let s=`<circle class="n" cx="${c}" cy="9" r="6"/><rect class="n" x="${c-2.5}" y="13" width="5" height="6"/><rect class="n" x="${c-11}" y="18" width="22" height="30" rx="7"/><rect class="n" x="${c-10}" y="45" width="20" height="10" rx="4"/>`;
-if(back)s+=`<ellipse class="${k('tp')}" cx="${c}" cy="20.5" rx="8" ry="3.6"/>`;
-for(const d of[-1,1]){
-s+=`<ellipse class="${k('om')}" cx="${c+d*12.5}" cy="22.5" rx="5" ry="4.5"/>`;
-if(back){s+=`<ellipse class="${k('co')}" cx="${c+d*5.8}" cy="32" rx="5.6" ry="9"/><ellipse class="${k('tr')}" cx="${c+d*15.5}" cy="31.5" rx="3.4" ry="7"/><ellipse class="${k('gl')}" cx="${c+d*5}" cy="51" rx="5" ry="4.8"/><ellipse class="${k('po')}" cx="${c+d*5}" cy="65" rx="4.8" ry="10"/><ellipse class="${k('pa')}" cx="${c+d*5}" cy="85" rx="3.6" ry="8.5"/>`}
-else{s+=`<ellipse class="${k('pe')}" cx="${c+d*5.5}" cy="26" rx="5.6" ry="4.6"/><ellipse class="${k('bi')}" cx="${c+d*15.5}" cy="31.5" rx="3.4" ry="7"/><ellipse class="${k('qu')}" cx="${c+d*5}" cy="65" rx="4.8" ry="10.5"/><ellipse class="n" cx="${c+d*5}" cy="85" rx="3.2" ry="8.5"/>`}
-s+=`<ellipse class="${k('an')}" cx="${c+d*17.5}" cy="45" rx="2.7" ry="6.5"/>`;
-}
-if(!back)s+=`<rect class="${k('ab')}" x="${c-4.5}" y="31.5" width="9" height="13.5" rx="3"/>`;
-return s};
-return `<svg class="body" viewBox="0 0 120 98" role="img" aria-label="Músculos trabalhados">${fig(30,0)}${fig(90,1)}</svg>`;
+const half=list=>BASE_HALF+list.map(([g,d])=>`<path class="${ms.includes(g)?'on':'m'}" d="${d}"/>`).join('');
+const fig=(cx,list)=>`<g transform="translate(${cx} 0)"><circle class="n" cx="0" cy="12" r="10"/><rect class="n" x="-5" y="19" width="10" height="7" rx="2"/>${half(list)}<g transform="scale(-1 1)">${half(list)}</g></g>`;
+return `<svg class="body" viewBox="0 0 200 212" role="img" aria-label="Músculos trabalhados: frente e costas">${fig(50,MUS_FRONT)}${fig(150,MUS_BACK)}</svg>`;
 }
 
 function chart(box,pts,unit,emptyTxt){
@@ -323,11 +316,24 @@ const bestE1=rs=>rs.reduce((b,r)=>Math.max(b,...(r.reps||[0]).map(x=>e1rm(r.kg,x
 let toastT=0;
 function toast(html,kind){const t=$('toast');t.innerHTML=html;t.className='toast show'+(kind?' '+kind:'');clearTimeout(toastT);toastT=setTimeout(()=>{t.className='toast'},kind==='big'?7000:3800)}
 
+
+const DAYICON={
+moon:'<path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z"/>',
+torso:'<path d="M8 4l4 2.5L16 4l4 3.5-2.5 3V20h-11v-9.5L4 7.5z"/>',
+leg:'<path d="M9 3c-.6 3.5-.4 6.5 1 9.5l-1.5 6.5H15M14.5 3c.6 3.2.2 6.3-1.2 9.2l-.8 6.8"/><path d="M9.3 12.2h4.2"/>',
+push:'<path d="M4 19h16M12 16V5M7.5 9.5L12 5l4.5 4.5"/>',
+pull:'<path d="M4 5h16M12 8v11M7.5 14.5L12 19l4.5-4.5"/>',
+body:'<circle cx="12" cy="5" r="2.2"/><path d="M12 8v6M6.5 10.5l5.5 1 5.5-1M9 21l3-7 3 7"/>',
+house:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+bell:'<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>'};
+function dayIcon(d){if(!d||d.rest)return DAYICON.moon;const n=slug(d.n);
+if(/casa/.test(n))return DAYICON.house;if(/corpo|full/.test(n))return DAYICON.body;if(/push|peito/.test(n))return DAYICON.push;if(/pull|costa/.test(n))return DAYICON.pull;
+if(/inferior|perna|leg|gluteo/.test(n))return DAYICON.leg;if(/superior|upper|braco|ombro/.test(n))return DAYICON.torso;return DAYICON.bell}
 /* ---------- tela: treino ---------- */
 const week=$('week'),rows=$('rows');
 function renderWeek(){const p=S.editing?S.draft:S.plan,tw=(new Date().getDay()+6)%7;
 week.innerHTML=p.map((d,i)=>{const c=d.rest?['transparent','#000']:PL[d.p];const short=d.rest?'Folga':esc(d.n.length>6?d.n.slice(0,5)+'.':d.n);
-return `<button class="plate${d.rest?' rest':''}${i===tw?' today':''}" type="button" data-wd="${i}" style="--pc:${c[0]};--pt:${c[1]}" aria-pressed="${i===S.day}"><span class="disc"><b>${WD[i].slice(0,3)}</b></span><span class="lab"><i class="lg">${d.rest?'Descanso':esc(d.n)}</i><i class="sh">${short}</i><span>${i===tw?'hoje':d.rest?'recuperar':d.ex.length+' exercícios'}</span></span></button>`}).join('')}
+return `<button class="plate${d.rest?' rest':''}${i===tw?' today':''}" type="button" data-wd="${i}" style="--pc:${c[0]};--pt:${c[1]}" aria-pressed="${i===S.day}"><span class="disc"><b>${WD[i].slice(0,3)}</b><svg class="di" viewBox="0 0 24 24" aria-hidden="true">${dayIcon(d)}</svg></span><span class="lab"><i class="lg">${d.rest?'Descanso':esc(d.n)}</i><i class="sh">${WD[i].slice(0,3)}</i><span>${i===tw?'hoje':d.rest?'recuperar':d.ex.length+' exercícios'}</span></span></button>`}).join('')}
 function setRows(i,it){
 const info=exInfo(it),sv=ses(),cur=sv.ex[info.id]||[],rs=recsOf(info.id),last=rs[rs.length-1],r=rangeOf(it.s);
 if(info.id==='cardio'){const c=cur[0]||{};return `<li class="set cardio${c.ok?' ok':''}"><span class="sn">1</span><input type="hidden" class="skg" id="skg-${i}-0" value="0"><input class="srp" id="srp-${i}-0" inputmode="numeric" value="${c.reps!=null?esc(c.reps):''}" placeholder="${esc(r.top||20)}" aria-label="Minutos de cardio"><span class="u">min</span><button type="button" class="chk" data-set="${i}:0" aria-label="Concluir cardio" aria-pressed="${!!c.ok}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>`}

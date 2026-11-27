@@ -379,6 +379,20 @@ body.onboarding .view,body.onboarding #nav,body.onboarding .appbar .acct,body.on
 .set.cardio{grid-template-columns:24px minmax(0,1fr) auto 46px}
 @media(max-width:760px){.obcard{height:calc(100svh - 80px - env(safe-area-inset-top));border-radius:18px}.obv{padding:8px}}
 @media(prefers-reduced-motion:reduce){.msgb{animation:none}.msgb.typing i{animation:none}}
+
+/* ---------- corpo e ícones v3.5 ---------- */
+svg.body .n{fill:light-dark(#d5d8dd,#3b3f46)}
+svg.body .m{fill:light-dark(#c3c7ce,#50555e);stroke:var(--card);stroke-width:1.2;stroke-linejoin:round}
+svg.body .on{fill:var(--mus);stroke:var(--card);stroke-width:1.2;stroke-linejoin:round}
+.media .mus{padding:6px 4px;background:var(--panel)}
+.media svg.body{width:112px;height:119px}
+.hjc-fig svg.body{width:170px;height:180px}
+.hjc-fig svg.body .m{fill:#c9cdd3;stroke:#fff}.hjc-fig svg.body .n{fill:#e1e4e8}.hjc-fig svg.body .on{fill:#e5383b;stroke:#fff}
+.disc::after{display:none}
+.disc b{top:13%}
+.di{position:absolute;top:50%;left:50%;width:40%;height:40%;transform:translate(-50%,-38%);fill:none;stroke:var(--pt);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rest .di{stroke:var(--soft)}
+@media(max-width:600px){.media svg.body{width:92px;height:98px}.di{width:46%;height:46%;transform:translate(-50%,-30%)}.disc b{display:none}}
 @media(max-width:600px){
 .week{gap:4px}.lab{font-size:13px}.lab span{display:none}
 #sheet thead{display:none}
@@ -597,6 +611,6 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 
 <script src="config.js?v=3.2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="app.js?v=3.4"></script>
+<script src="app.js?v=3.5"></script>
 </body>
 </html>
