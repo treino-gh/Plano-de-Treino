@@ -112,7 +112,7 @@ casaA:['Casa A','Treino em casa com halteres e o peso do corpo.',['agachamento-g
 casaB:['Casa B','Variação em casa: pernas unilaterais, ombros e braços.',['afundo','flexao','serrote','elevacao-lateral','triceps-frances','abdominal-supra','rosca-martelo']]};
 const SLOTS={2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,3,5],6:[0,1,2,3,4,5]};
 const SPLIT=(dias,nivel,local)=>{if(local==='casa')return Array.from({length:dias},(_,i)=>i%2?'casaB':'casaA');
-if(dias<=2)return['fbA','fbB'];if(dias===3)return nivel==='ini'?['fbA','fbB','fbC']:['push','pull','legs'];
+if(dias<=2)return['fbA','fbB'];if(dias===3)return['fbA','fbB','fbC'];
 if(dias===4)return['supA','infA','supB','infB'];if(dias===5)return['supA','infA','push','pull','legs'];return['push','pull','legs','pushB','pullB','legsB']};
 const SWAP={
 joelho:{bulgaro:'elevacao-pelvica',hack:'leg-press',afundo:'elevacao-pelvica','agachamento-goblet':'elevacao-pelvica','agachamento-livre':'leg-press'},
