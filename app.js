@@ -76,7 +76,7 @@ const DEFAULT_PLAN=[
 {n:'Push',p:'y',f:'Peito, ombro e tríceps com mais volume: repetições de 8 a 15 e descanso de 1–1,5 min nos isoladores.',ex:[['supino-inclinado','4 x 8–10'],['peck-deck','3 x 10–12'],['desenv-maquina','3 x 10–12'],['elevacao-lateral','4 x 12–15'],['triceps-corda','3 x 10–12'],['triceps-frances','3 x 8–12']]},
 {n:'Pull',p:'g',f:'Costas e bíceps com mais volume. Puxe com as costas, não com os braços.',ex:[['puxada-triangulo','4 x 8–10'],['remada-baixa','4 x 8–12'],['pulldown','3 x 12'],['face-pull','3 x 12–15'],['rosca-alternada','3 x 10–12'],['rosca-martelo','3 x 10–12']]},
 {rest:true},
-{n:'Pernas',p:'k',f:'Pernas com mais repetições e unilateral. Leg press mais leve que no dia pesado.',ex:[['leg-press','4 x 10–12'],['bulgaro','3 x 10 cada perna'],['extensora','3 x 12–15'],['cadeira-flexora','3 x 10–12'],['elevacao-pelvica','3 x 10–12'],['panturrilha-sentado','4 x 12–15']]},
+{n:'Pernas',p:'o',f:'Pernas com mais repetições e unilateral. Leg press mais leve que no dia pesado.',ex:[['leg-press','4 x 10–12'],['bulgaro','3 x 10 cada perna'],['extensora','3 x 12–15'],['cadeira-flexora','3 x 10–12'],['elevacao-pelvica','3 x 10–12'],['panturrilha-sentado','4 x 12–15']]},
 {rest:true}].map(d=>d.rest?{rest:true}:Object.assign({},d,{ex:d.ex.map(([id,s])=>({id,s}))}));
 const OLD_IDS={seg:0,ter:1,qua:2,qui:3,sab:5};
 const oldToNew=old=>{const m=String(old).match(/^(seg|ter|qua|qui|sab)-(\d)$/);if(!m)return null;const d=DEFAULT_PLAN[OLD_IDS[m[1]]];const it=d&&d.ex[+m[2]];return it?it.id:null};
@@ -84,7 +84,7 @@ function validPlan(p){
 if(!Array.isArray(p)||p.length!==7)return null;
 const out=p.map(d=>{if(!d||d.rest)return{rest:true};
 const ex=(Array.isArray(d.ex)?d.ex:[]).slice(0,15).map(it=>it&&typeof it.id==='string'?{id:it.id.slice(0,48),s:String(it.s||'3 x 10–12').slice(0,30),n:it.n?String(it.n).slice(0,60):undefined,t:it.t?String(it.t).slice(0,200):undefined}:null).filter(Boolean);
-return{n:String(d.n||'Treino').slice(0,30),p:PL[d.p]?d.p:'r',f:String(d.f||'').slice(0,200),ex}});
+return{n:String(d.n||'Treino').slice(0,30),p:d.p==='k'?'o':PL[d.p]?d.p:'r',f:String(d.f||'').slice(0,200),ex}});
 return out;
 }
 
@@ -134,7 +134,7 @@ return comp?'3 x 8–10':(nivel==='ava'?'3 x 12–15':'3 x 10–12')}
 function generatePlan(a){
 const imc=a.peso/((a.altura/100)**2),dias=Math.min(6,Math.max(2,+a.dias||3)),nivel=a.nivel||'ini',obj=a.objetivo||'ganhar';
 const n=nivel==='ini'?5:nivel==='int'?6:7;const lim=new Set(a.limites||[]);if(imc>=30)lim.add('peso');
-const split=SPLIT(dias,nivel,a.local),slots=SLOTS[dias],cores=['r','b','y','g','k','o'];
+const split=SPLIT(dias,nivel,a.local),slots=SLOTS[dias],cores=['r','b','y','g','o','v'];
 const plan=Array.from({length:7},()=>({rest:true}));
 split.forEach((key,i)=>{const t=TPL[key];let ids=t[2].slice();
 for(const l of lim){const m=SWAP[l];if(m)ids=ids.map(x=>m[x]||x)}
@@ -390,12 +390,12 @@ toast(`<b>Treino concluído!</b> ${series} séries · ${fmtInt(vol)} kg levantad
 const libOptions=sel=>{const w=[],wo=[];for(const k in LIB)(LIB[k][3]?w:wo).push(`<option value="${k}"${k===sel?' selected':''}>${esc(LIB[k][0])}</option>`);
 return `<optgroup label="Com imagem">${w.join('')}</optgroup><optgroup label="Sem imagem">${wo.join('')}</optgroup><option value="__custom"${sel&&!LIB[sel]?' selected':''}>Outro (digitar o nome)</option>`};
 function editorHTML(d){
-const head=`<div class="edhead"><label class="chk"><input type="checkbox" id="edRest" ${d.rest?'checked':''}> Dia de descanso</label>${d.rest?'':`<label>Nome do treino<input id="edName" maxlength="30" value="${esc(d.n)}"></label><label>Cor<select id="edColor">${Object.keys(PL).map(k=>`<option value="${k}"${k===d.p?' selected':''}>${{r:'Vermelho',b:'Azul',y:'Amarelo',g:'Verde',k:'Preto',o:'Laranja',v:'Roxo'}[k]}</option>`).join('')}</select></label><label class="wide">Descrição<input id="edFocus" maxlength="200" value="${esc(d.f)}"></label>`}</div>`;
+const head=`<div class="edhead"><label class="chk"><input type="checkbox" id="edRest" ${d.rest?'checked':''}> Dia de descanso</label>${d.rest?'':`<label>Nome do treino<input id="edName" maxlength="30" value="${esc(d.n)}"></label><label>Cor<select id="edColor">${Object.keys(PL).filter(k=>k!=='k').map(k=>`<option value="${k}"${k===d.p?' selected':''}>${{r:'Vermelho',b:'Azul',y:'Amarelo',g:'Verde',k:'Preto',o:'Laranja',v:'Roxo'}[k]}</option>`).join('')}</select></label><label class="wide">Descrição<input id="edFocus" maxlength="200" value="${esc(d.f)}"></label>`}</div>`;
 const list=d.rest?'':`<ol class="edlist">${d.ex.map((it,i)=>{const custom=!LIB[it.id];return `<li><span class="ednum">${i+1}</span><div class="edf"><select data-ei="${i}" data-f="id" aria-label="Exercício ${i+1}">${libOptions(it.id)}</select>${custom?`<input data-ei="${i}" data-f="n" maxlength="60" placeholder="Nome do exercício" value="${esc(it.n||'')}" aria-label="Nome do exercício">`:''}<input data-ei="${i}" data-f="s" maxlength="30" value="${esc(it.s)}" aria-label="Séries e repetições" class="eds"></div><div class="edb"><button type="button" class="del" data-act="up" data-ei="${i}" aria-label="Subir">↑</button><button type="button" class="del" data-act="down" data-ei="${i}" aria-label="Descer">↓</button><button type="button" class="del" data-act="rm" data-ei="${i}">Remover</button></div></li>`}).join('')}</ol><button type="button" class="btn" data-act="add">+ Adicionar exercício</button>`;
 return head+list+`<div class="edfoot"><button type="button" class="btn pri" data-act="save">Salvar treino</button><button type="button" class="btn" data-act="cancel">Cancelar</button><button type="button" class="del" data-act="default">Restaurar treino padrão</button><span class="msg" id="edMsg" role="status"></span></div>`;
 }
 rows.addEventListener('change',e=>{if(!S.editing)return;const t=e.target,d=S.draft[S.day];
-if(t.id==='edRest'){if(t.checked)S.draft[S.day]={rest:true};else{const used=S.draft.filter(x=>!x.rest).map(x=>x.p);const p=Object.keys(PL).find(k=>!used.includes(k))||'r';S.draft[S.day]={n:'Treino',p,f:'',ex:[{id:'supino-reto',s:'3 x 8–12'}]}}renderTreino();return}
+if(t.id==='edRest'){if(t.checked)S.draft[S.day]={rest:true};else{const used=S.draft.filter(x=>!x.rest).map(x=>x.p);const p=Object.keys(PL).filter(k=>k!=='k').find(k=>!used.includes(k))||'r';S.draft[S.day]={n:'Treino',p,f:'',ex:[{id:'supino-reto',s:'3 x 8–12'}]}}renderTreino();return}
 if(t.id==='edColor'){d.p=t.value;renderWeek();return}
 if(t.dataset.f==='id'){const it=d.ex[+t.dataset.ei];if(t.value==='__custom'){it.id='c-'+Date.now().toString(36);it.n=''}else{it.id=t.value;delete it.n}renderTreino()}});
 rows.addEventListener('input',e=>{if(!S.editing)return;const t=e.target,d=S.draft[S.day];if(d.rest)return;
