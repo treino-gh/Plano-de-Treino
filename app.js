@@ -441,6 +441,7 @@ go.disabled=true;msg.textContent='Aguarde…';const redirect=location.origin+loc
 try{
 if(AUTH==='entrar'){const{error}=await sb.auth.signInWithPassword({email,password:pass});if(error)throw error;msg.textContent=''}
 else if(AUTH==='criar'){if(pass.length<6)throw{message:'6 characters'};const nome=$('auNome').value.trim().slice(0,60);const{data,error}=await sb.auth.signUp({email,password:pass,options:{data:{nome},emailRedirectTo:redirect}});if(error)throw error;
+if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){msg.textContent='Esse e-mail já tem conta. Entre com a sua senha ou use "Esqueci minha senha".';go.disabled=false;return}
 if(data.session){if(nome)LSset('ficha-nome-pendente',nome);msg.textContent=''}else{if(nome)LSset('ficha-nome-pendente',nome);msg.textContent='Conta criada! Abra o link que mandamos pro seu e-mail pra confirmar e depois entre aqui.';showAuthKeep()}}
 else if(AUTH==='esqueci'){const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:redirect});if(error)throw error;msg.textContent='Se esse e-mail tiver conta, o link chega em alguns minutos. Veja também o spam.'}
 else if(AUTH==='nova'){if(pass.length<6)throw{message:'6 characters'};const{error}=await sb.auth.updateUser({password:pass});if(error)throw error;S.recovering=false;msg.textContent='Senha alterada.';const{data}=await sb.auth.getSession();if(data.session)startRemote(data.session.user)}
