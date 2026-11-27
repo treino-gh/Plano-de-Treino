@@ -486,6 +486,8 @@ body.focusing{padding-bottom:140px}
 .pfpb{display:grid;gap:6px;min-width:0}.pfpb .msg{margin:0}.pfpb label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .ravatar{width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;flex:none}
 .rank li{grid-template-columns:36px 40px minmax(0,1fr)}
+.di.di2{stroke-width:3;width:52%;height:52%;transform:translate(-50%,-40%)}
+@media(max-width:600px){.di.di2{width:60%;height:60%;transform:translate(-50%,-48%)}}
 @media(max-width:600px){
 .week{gap:4px}.lab{font-size:13px}.lab span{display:none}
 #sheet thead{display:none}
@@ -700,6 +702,7 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 <p class="pfres" id="pfResumo"></p>
 <div class="pfredo"><div><b>Montar um treino novo pra mim</b><span>Responda algumas perguntas e o assistente cria um plano pelo seu peso, altura, idade e meta. O treino atual é substituído.</span></div><button class="btn pri" type="button" id="obRedo">Abrir assistente</button></div>
 
+<div class="pfredo"><div><b>Ícones dos dias de treino</b><span>Escolha o estilo dos ícones que aparecem nas anilhas da semana.</span></div><div class="chips"><button type="button" class="chip" data-icset="novos" aria-pressed="true">Novos</button><button type="button" class="chip" data-icset="classicos" aria-pressed="false">Clássicos</button></div></div>
 <div class="pfredo"><div><b>Grupo de treino</b><span>Crie um grupo ou entre no dos seus amigos e veja o ranking de frequência.</span></div><a class="btn" href="#grupos">Abrir grupos</a></div>
 
 <div class="meal">
@@ -722,6 +725,6 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 
 <script src="config.js?v=3.2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="app.js?v=4.3"></script>
+<script src="app.js?v=4.4"></script>
 </body>
 </html>
