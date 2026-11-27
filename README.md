@@ -4,6 +4,9 @@ Ficha de treino com contas de usuário: cada pessoa entra com e-mail e senha e v
 
 **Acesse:** https://treino-gh.github.io/Plano-de-Treino/
 
+## Assistente de treino
+Depois de criar a conta (com confirmação de senha), um assistente em formato de chat pergunta sexo, idade, altura, peso, meta, experiência, dias por semana, local (academia ou casa) e limitações (joelho, lombar, ombro). Com isso ele calcula o IMC e as metas de calorias e proteína e monta o treino por regras: divisão por número de dias, séries e repetições por objetivo e nível, cardio pra quem quer emagrecer, troca de exercícios de impacto pra quem tem obesidade ou dor. Dá pra refazer pelo Perfil.
+
 ## Telas
 - **Hoje**: treino do dia com botão de começar, anel da semana, sequência, peso, volume semanal, recordes recentes e dica do dia.
 - **Treino**: semana em "anilhas", imagem de execução, músculos trabalhados, registro série por série (carga e repetições, ✓ inicia o descanso e a última série salva o exercício), recorde pessoal e 1RM estimado, cronômetro de descanso automático e editor de treino (trocar, adicionar, remover e reordenar exercícios; escolher dias de descanso).
