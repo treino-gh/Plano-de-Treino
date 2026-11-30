@@ -668,6 +668,7 @@ input,textarea,select{font-size:max(16px,1em)}
 .agwarn{display:block;margin-top:4px;color:light-dark(#1d4ed8,#93c5fd)!important;font-weight:600}
 .agact{margin-top:10px}.chip.sm{min-height:38px;font-size:14px;padding:0 14px}
 .agwhy{margin-top:12px;font-size:14px}.agwhy summary{cursor:pointer;font-weight:700;color:var(--soft)}.agwhy p{margin:8px 0 4px}.agwhy ul{margin:4px 0 0;padding-left:18px;color:var(--soft)}.agwhy li{margin:3px 0}
+.hjpeso.install{border-left-color:#d62828}
 </style>
 </head>
 <body>
@@ -717,6 +718,7 @@ input,textarea,select{font-size:max(16px,1em)}
 </div>
 <div class="figs hjstats" id="hjStats"></div>
 <div class="hjpeso" id="hjPeso" hidden><div><b>Pesagem de hoje</b><span>De manhã, em jejum. O app usa a média da semana, então pesar quase todo dia deixa a meta mais precisa.</span></div><form id="hjPesoForm" class="hjpf"><input id="hjKg" inputmode="decimal" placeholder="Peso em kg" aria-label="Peso em kg"><button class="btn pri" type="submit">Salvar</button><span class="msg" id="hjMsg" role="status"></span></form></div>
+<div class="hjpeso install" id="hjInstall" hidden></div>
 <div class="hjpeso leve" id="hjLeve" hidden></div>
 <div class="hjpeso cardio" id="hjCardio" hidden></div>
 <div class="hjpeso aguah" id="hjAgua"></div>
@@ -917,6 +919,7 @@ input,textarea,select{font-size:max(16px,1em)}
 <div class="pfredo"><div><b>Ícones dos dias de treino</b><span>Escolha o estilo dos ícones que aparecem nas anilhas da semana.</span></div><div class="chips"><button type="button" class="chip" data-icset="novos" aria-pressed="true">Novos</button><button type="button" class="chip" data-icset="classicos" aria-pressed="false">Clássicos</button></div></div>
 <div class="pfredo"><div><b>Grupo de treino</b><span>Crie um grupo ou entre no dos seus amigos e veja o ranking de frequência.</span></div><a class="btn" href="#grupos">Abrir grupos</a></div>
 
+<div class="pfredo" id="pfInstall" hidden><div><b>Instalar o app</b><span id="pfInstTxt"></span></div><button class="btn pri" type="button" id="pfInstBtn">Instalar app</button></div>
 <div class="meal">
 <div class="mh"><h3>Avisos</h3></div>
 <div class="pfredo"><div><b>Aviso do descanso</b><span id="pfNotTxt"></span></div><button class="btn" type="button" id="pfNot">Ativar notificações</button></div>
@@ -960,6 +963,6 @@ input,textarea,select{font-size:max(16px,1em)}
 
 <script src="config.js?v=3.2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="app.js?v=7.3"></script>
+<script src="app.js?v=7.4"></script>
 </body>
 </html>

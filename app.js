@@ -1364,6 +1364,21 @@ if(v==='treino'&&!document.body.classList.contains('authing')){const d=S.plan&&S
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 window.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0','Add','Subtract'].includes(e.key))e.preventDefault()});
+/* ---------- instalar o app ---------- */
+let INST=null;const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ua=navigator.userAgent,isAndroid=/Android/i.test(ua),isIOS=/iPhone|iPad|iPod/i.test(ua),inApp=/GSA\/|FBAN|FBAV|Instagram|Line\/|; wv\)|WhatsApp/i.test(ua);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;renderInstall()});
+window.addEventListener('appinstalled',()=>{INST=null;LSset('ficha-instalado',true);renderInstall();toast('<b>Overload instalado!</b> Agora abra pelo ícone na tela inicial.','pr')});
+function installHelp(){if(inApp)return'Você abriu dentro de outro app (Google, Instagram ou WhatsApp), e por aí não dá pra instalar. Toque nos 3 pontinhos e escolha "Abrir no Chrome" (ou copie o link e cole no Chrome).';
+if(isIOS)return'No iPhone: abra no Safari, toque em Compartilhar (quadrado com seta) e escolha "Adicionar à Tela de Início".';
+if(isAndroid)return'No Chrome: toque nos 3 pontinhos e escolha "Instalar app". Se aparecer a opção "Criar atalho", escolha "Instalar", porque o atalho abre no navegador.';
+return'No Chrome ou no Edge: clique no ícone de instalar na barra de endereço, ou nos 3 pontinhos → "Instalar Overload".'}
+function renderInstall(){const box=$('hjInstall'),pf=$('pfInstall');const show=!isStandalone();
+if(box){const hide=!show||LSget('ficha-inst-fechado','')>=today();box.hidden=hide;if(!hide)box.innerHTML=`<div><b>Instale o Overload</b><span>${INST?'Fica na tela inicial, abre em tela cheia e funciona offline, igual a um app.':esc(installHelp())}</span></div><div class="obrow">${INST?'<button class="btn pri" type="button" data-install="1">Instalar app</button>':''}<button class="btn" type="button" data-install="later">Agora não</button></div>`}
+if(pf){pf.hidden=!show;$('pfInstTxt').textContent=INST?'Instale pra ter o ícone na tela inicial e abrir em tela cheia.':installHelp();$('pfInstBtn').hidden=!INST}}
+async function doInstall(){if(!INST){toast(esc(installHelp()));return}INST.prompt();try{const r=await INST.userChoice;if(r.outcome==='accepted')INST=null}catch(e){}renderInstall()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-install]');if(!b)return;if(b.dataset.install==='later'){const d=new Date();d.setDate(d.getDate()+7);LSset('ficha-inst-fechado',iso(d));renderInstall();return}doInstall()});
+$('pfInstBtn').addEventListener('click',doInstall);
 /* ---------- animações ---------- */
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 // barra colorida embaixo da anilha escolhida: escorrega até o dia novo, esticando e trocando de cor
@@ -1399,7 +1414,7 @@ function renderAll(){S.plan=planOf();if(S.day==null||S.plan[S.day].rest)S.day=pi
 async function reload(){const d=await S.store.load();S.regs=d.regs;S.peso=d.peso;S.perfil=d.perfil||{};renderAll()}
 function setLoading(t){$('boot').hidden=!t;if(t)$('bootTxt').textContent=t}
 async function startLocal(){S.store=LocalStore();S.user=null;document.body.classList.remove('authing');await reload();setLoading('');maybeOnboard();G.loaded=true;renderGrupos()}
-function maybeOnboard(){scheduleAgua();if(obNeeded()&&!LSget('ficha-ob-pulou',false))startOnboarding();else afterReady();syncDevicePrefs()}
+function maybeOnboard(){scheduleAgua();renderInstall();if(obNeeded()&&!LSget('ficha-ob-pulou',false))startOnboarding();else afterReady();syncDevicePrefs()}
 // preferências que antes ficavam só no aparelho passam a ir pra conta (e voltam ao entrar em outro aparelho)
 function syncDevicePrefs(){if(!S.store)return;const aj=ajustes(),r=S.perfil.ajustes&&typeof S.perfil.ajustes==='object'?S.perfil.ajustes:{},patch={};
 const ob=LSget('ficha-ob-respostas',null);if(ob&&!r.local){patch.local=ob.local||'academia';patch.limites=ob.limites||[]}
