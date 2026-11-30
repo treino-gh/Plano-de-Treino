@@ -614,6 +614,9 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 .btn.big.ghost{background:transparent;color:var(--ct);box-shadow:inset 0 0 0 2px var(--ct)}
 .ctip text{font-size:13px}
 /* v6.1: animações */
+html,body{overflow-x:clip;max-width:100%}
+@supports not (overflow:clip){body{overflow-x:hidden}}
+.view.enter{overflow-x:clip}
 @property --c{syntax:'<color>';inherits:true;initial-value:#d62828}
 @property --ct{syntax:'<color>';inherits:true;initial-value:#fff}
 #sheet,.hjcard{transition:--c .5s ease,--ct .5s ease}
@@ -629,8 +632,8 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 .nav a[aria-current=page]{background:transparent!important;border-color:transparent;color:var(--bg)}
 .view.enter.from-r{animation:fromr .3s cubic-bezier(.2,.8,.2,1)}
 .view.enter.from-l{animation:froml .3s cubic-bezier(.2,.8,.2,1)}
-@keyframes fromr{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
-@keyframes froml{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes fromr{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes froml{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
 @keyframes cardin{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 .exs.stagger .exr{animation:cardin .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*60ms)}
 @keyframes grow{from{transform:scaleX(0)}}
