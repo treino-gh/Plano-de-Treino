@@ -499,6 +499,50 @@ td.okc{display:flex;align-items:center;gap:8px}
 td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 }
 @media(prefers-reduced-motion:reduce){.disc{transition:none}}
+/* v5: reps na reserva, dificuldade, volume por músculo, ajustes de treino */
+.set{grid-template-columns:24px minmax(0,1fr) auto minmax(0,1fr) auto 44px 46px}
+.set.cardio{grid-template-columns:24px minmax(0,1fr) auto 46px}
+.rir{height:44px;border-radius:12px;border:1.5px dashed var(--mute2);background:var(--bg);color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1;cursor:pointer;padding:0;font:inherit}
+.rir small{font-size:10px;font-weight:600;letter-spacing:.02em}
+.rir b{font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
+.rir.v{border-style:solid;border-color:var(--ink)}.rir.v b{color:var(--ink)}
+.set.ok .rir{border-color:transparent;background:transparent}
+.difb{display:inline-block;margin-left:8px;vertical-align:2px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--panel);color:var(--soft);white-space:nowrap}
+.difb.d1{color:light-dark(#1f7a37,#6fd38c);background:color-mix(in srgb,#2a9d4b 15%,transparent)}
+.difb.d3{color:light-dark(#8a4b00,#f5c451);background:color-mix(in srgb,#f2b705 22%,transparent)}
+.evt{font-size:14px;line-height:1.45;margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--panel);color:var(--ink)}
+.evt.warnb{background:color-mix(in srgb,#f2b705 18%,transparent)}
+.vchip small.vd{margin-left:6px;font-size:11px;font-weight:600;color:var(--soft)}
+.vchip small.vd.d3{color:light-dark(#8a4b00,#f5c451)}.vchip small.vd.d1{color:light-dark(#1f7a37,#6fd38c)}
+.sugl{display:inline-block;margin-top:2px}
+.volchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 16px}
+.volchips .vct{font-size:13px;font-weight:700;color:var(--soft);margin-right:4px}
+.vc{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--panel)}
+.vc b{font-variant-numeric:tabular-nums}
+.vc.lo,.vc.hi{background:color-mix(in srgb,#f2b705 24%,transparent);color:light-dark(#7a4300,#f5c451)}
+.mv{display:grid;gap:10px;margin-top:16px}
+.mvrow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:12px;align-items:center;font-size:14px}
+.mvrow>span{color:var(--soft)}
+.mvrow>b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mvrow>b small{font-weight:500;color:var(--soft)}
+.mvrow.lo>span,.mvrow.hi>span{color:light-dark(#8a4b00,#f5c451);font-weight:700}
+.mvt{position:relative;height:14px;background:var(--mute);border-radius:99px;overflow:hidden}
+.mvt i{position:absolute;top:0;bottom:0;display:block}
+.mvt .band{background:color-mix(in srgb,#2a9d4b 35%,transparent)}
+.mvt .fill{left:0;background:var(--ink);opacity:.82;border-radius:99px}
+.mvt .plan{width:3px;background:#2a9d4b;border-radius:2px}
+.mvtxt{margin-top:14px}
+.pfopts{display:grid;gap:22px;margin-top:18px}
+.chip.lv{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:58px;padding:6px 18px;border-radius:16px;line-height:1.25;text-align:left}
+.chip.lv small{font-size:13px;font-weight:500;opacity:.75}
+.pfact{margin-top:20px}
+.hjpeso.leve{border-left-color:#7048e8}
+.hjpeso.cardio{border-left-color:#e8590c}
+.hjct{display:grid;gap:6px;min-width:min(100%,260px);flex:1}
+.hjct span{color:var(--soft);font-size:14px}
+.hjct .hjbar i{background:#e8590c}
+@media(max-width:620px){.mvrow{grid-template-columns:7em minmax(0,1fr) 5.2em;gap:8px;font-size:13px}}
+@media(max-width:420px){.set{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 40px 44px}.set.cardio{grid-template-columns:20px minmax(0,1fr) 44px}.rir small{font-size:9px}}
 </style>
 </head>
 <body>
@@ -546,7 +590,9 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 <div class="hjweek" id="hjWeek"></div>
 </div>
 <div class="figs hjstats" id="hjStats"></div>
-<div class="hjpeso" id="hjPeso" hidden><div><b>Hora de se pesar</b><span>Faz 6 dias ou mais desde a última pesagem (ou você ainda não se pesou).</span></div><form id="hjPesoForm" class="hjpf"><input id="hjKg" inputmode="decimal" placeholder="Peso em kg" aria-label="Peso em kg"><button class="btn pri" type="submit">Salvar</button><span class="msg" id="hjMsg" role="status"></span></form></div>
+<div class="hjpeso" id="hjPeso" hidden><div><b>Pesagem de hoje</b><span>De manhã, em jejum. O app usa a média da semana, então pesar quase todo dia deixa a meta mais precisa.</span></div><form id="hjPesoForm" class="hjpf"><input id="hjKg" inputmode="decimal" placeholder="Peso em kg" aria-label="Peso em kg"><button class="btn pri" type="submit">Salvar</button><span class="msg" id="hjMsg" role="status"></span></form></div>
+<div class="hjpeso leve" id="hjLeve" hidden></div>
+<div class="hjpeso cardio" id="hjCardio" hidden></div>
 <div class="hjbox grbox" id="hjGroup" hidden></div>
 <div class="hj2">
 <div class="hjbox"><h3>Recordes recentes</h3><ul class="prs" id="hjPrs"></ul></div>
@@ -582,15 +628,22 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 <div class="figs" id="kpis"></div>
 
 <div class="meal">
-<div class="mh"><h3>Peso corporal</h3><span id="pesoMeta"></span><p>Pese 1x por semana, mesmo dia, de manhã e em jejum.</p></div>
+<div class="mh"><h3>Peso corporal</h3><span id="pesoMeta"></span><p>Pese-se de manhã, em jejum, de preferência todo dia ou quase. O peso do dia varia 1–2 kg com água e comida; o que vale é a média da semana.</p></div>
 <form class="pform" id="pform"><label>Data<input type="date" id="pdata" required></label><label>Peso (kg)<input id="pkg" inputmode="decimal" placeholder="56,0" required></label><button class="btn" type="submit">Salvar peso</button><span class="msg" id="pmsg" role="status"></span></form>
 <div class="chartbox" id="pchart"><svg aria-label="Gráfico do peso corporal"></svg></div>
+<p class="msg" id="pchartNote"></p>
 <ul class="hist" id="plist"></ul>
 </div>
 
 <div class="meal">
 <div class="mh"><h3>Frequência</h3><span id="freqTxt"></span><p>Cada quadrado é um dia em que você registrou algum exercício (meta: <span id="freqMeta">5</span> por semana). Toque num dia pra ver o que fez.</p></div>
 <div class="calwrap"><div class="scroll"><div class="cal" id="cal"></div></div><div class="dayd" id="dayDetail"></div></div>
+</div>
+
+<div class="meal">
+<div class="mh"><h3>Séries por músculo</h3><span id="musMeta"></span><p>Quantas séries cada músculo recebe na semana. Exercício principal conta 1 série; músculo que só ajuda conta meia. A faixa verde é a recomendada pro seu nível; a barra preta é o que você já fez desde segunda e o traço verde é o que o seu treino prevê.</p></div>
+<div class="mv" id="musVol"></div>
+<p class="msg mvtxt" id="musTxt"></p>
 </div>
 
 <div class="meal">
@@ -601,7 +654,7 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 </div>
 
 <div class="meal">
-<div class="mh"><h3>Resumo de todos os exercícios</h3><p>"Subir carga": você fez o topo da faixa de repetições em todas as séries. "Travado": mesma carga nos últimos 3 registros sem chegar no topo.</p></div>
+<div class="mh"><h3>Resumo de todos os exercícios</h3><p>"Subir carga": você fez o topo da faixa de repetições em todas as séries. "Travado": mesma carga nos últimos 3 registros, em 10 dias ou mais, sem ganhar repetições.</p></div>
 <div class="scroll"><table class="tbl"><thead><tr><th>Exercício</th><th>Início</th><th>Atual</th><th>Ganho</th><th>Último</th><th>Status</th></tr></thead><tbody id="extab"></tbody></table></div>
 </div>
 
@@ -639,7 +692,7 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 <div class="grid">
 <div class="card"><h3>Balança de cozinha</h3><p>Uma digital custa uns R$ 20–30. Pese as porções na primeira semana; depois você aprende no olho e só confere de vez em quando.</p></div>
 <div class="card"><h3>Medidas caseiras</h3><ul><li>1 colher de servir de arroz ≈ 45 g</li><li>1 concha de feijão ≈ 140 g</li><li>1 colher de sopa de pasta de amendoim ≈ 15 g</li><li>1 colher de sopa de aveia ≈ 10 g</li></ul></div>
-<div class="card"><h3>Pesagem do corpo</h3><p>1x por semana, mesmo dia, de manhã, em jejum e depois de ir ao banheiro. Se em 2 semanas o peso não andar na direção do seu objetivo, ajuste ~300 kcal por dia (mais ou menos carboidrato, pasta de amendoim ou a ceia).</p></div>
+<div class="card"><h3>Pesagem do corpo</h3><p>De manhã, em jejum e depois de ir ao banheiro, de preferência quase todo dia. Compare a média de uma semana com a outra. Se em 2–3 semanas a média não andar no ritmo da meta, ajuste ~200 kcal por dia (mais ou menos carboidrato, pasta de amendoim ou a ceia).</p></div>
 </div>
 </div>
 
@@ -657,8 +710,8 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 <div class="wrap">
 <h2>Como progredir</h2>
 <div class="rule">
-<div class="step"><strong>1–2 reps</strong>Termine cada série com 1 ou 2 repetições sobrando. Falha total só de vez em quando.</div>
-<div class="step"><strong>Topo da faixa</strong>Fez o máximo de reps em todas as séries? Na próxima, suba a carga.</div>
+<div class="step"><strong>1–3 reps</strong>Termine cada série com 1 a 3 repetições sobrando e marque no campo "sobra". Ir até a falha não é necessário.</div>
+<div class="step"><strong>Topo da faixa</strong>Fez o máximo de reps em todas as séries? Na próxima, suba a carga. O app sugere quanto.</div>
 <div class="step"><strong>+2 a 5 kg</strong>Aumente pouco: 1–2 kg nos halteres, 2–5 kg na barra, 5–10 kg no leg press.</div>
 <div class="step"><strong>Volta ao início</strong>Com a carga nova, volte pro começo da faixa (ex.: de 4x8 pra 4x6) e suba de novo.</div>
 </div>
@@ -667,10 +720,13 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 <div class="grid">
 <div class="card"><h3>Aquecimento</h3><p>5 min de esteira ou bike leve e 1–2 séries leves do primeiro exercício antes das séries de verdade. Evita lesão e melhora a força.</p></div>
 <div class="card"><h3>Técnica antes de carga</h3><p>Amplitude completa e movimento controlado: desça em 2–3 segundos e suba firme. Carga roubada com balanço não constrói músculo.</p></div>
-<div class="card"><h3>Descanso entre séries</h3><ul><li>Exercícios pesados (supino, remada, leg press pesado): 2–3 min</li><li>Máquinas e isoladores: 1–1,5 min</li></ul></div>
+<div class="card"><h3>Descanso entre séries</h3><ul><li>Exercícios pesados (supino, remada, leg press pesado): 2–3 min</li><li>Máquinas e isoladores: 1,5 min</li><li>Menos de 1 min atrapalha o ganho de músculo, inclusive pra quem quer emagrecer</li></ul></div>
+<div class="card"><h3>Quantas séries por músculo</h3><ul><li>10 a 20 séries por semana, divididas em pelo menos 2 treinos</li><li>Iniciante: perto de 10 já dá ótimo resultado</li><li>Mais de ~11 séries do mesmo músculo num treino só rende pouco</li></ul></div>
+<div class="card"><h3>Amplitude completa</h3><p>Desça até o fim do movimento, devagar. A parte em que o músculo está alongado (peito no fundo do supino, coxa no fundo do agachamento) é a que mais faz crescer.</p></div>
+<div class="card"><h3>Emagrecer sem perder músculo</h3><ul><li>Mesmo treino pesado de quem quer crescer</li><li>Déficit de até ~500 kcal por dia</li><li>Proteína alta (o app calcula)</li><li>150 a 250 min de cardio por semana, de preferência em outro horário ou depois da musculação</li></ul></div>
 <div class="card"><h3>Anote tudo</h3><p>Use o campo de carga desta ficha ou um caderno. Sem anotar, é difícil saber se você está progredindo.</p></div>
 <div class="card"><h3>Dor certa e dor errada</h3><p>Ardência e cansaço no músculo é normal. Dor pontuda em articulação (joelho, ombro, cotovelo) não é: pare o exercício e peça pro professor ver a execução ou trocar.</p></div>
-<div class="card"><h3>Semana leve</h3><p>A cada 6–8 semanas, faça uma semana com metade das séries e carga um pouco menor. O corpo recupera e você volta mais forte.</p></div>
+<div class="card"><h3>Semana leve</h3><p>Não precisa ser em data fixa. Quando várias cargas travarem por 2 semanas ou o cansaço acumular, faça uma semana com metade das séries. O app avisa na tela Hoje.</p></div>
 <div class="card"><h3>Fora da academia</h3><ul><li>Comer em superávit: o músculo cresce com comida</li><li>Whey + creatina (3–5 g) todo dia</li><li>Dormir 7–9 h e evitar pré-treino forte muito perto de dormir</li></ul></div>
 <div class="card"><h3>Faltou um dia?</h3><p>Não tente compensar fazendo dois treinos juntos. Siga a sequência de onde parou na próxima vez que for.</p></div>
 </div>
@@ -700,6 +756,19 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 <div class="wide bk"><button class="btn pri" type="submit">Salvar perfil</button><span class="msg" id="pfMsg" role="status"></span></div>
 </form>
 <p class="pfres" id="pfResumo"></p>
+<div class="meal" id="pfTreino">
+<div class="mh"><h3>Seu treino</h3><p>Essas escolhas mudam os exercícios sugeridos, quantas séries cada músculo recebe e as suas metas.</p></div>
+<div class="pfopts">
+<fieldset class="dq"><legend>Tempo de academia</legend><div class="chips" data-aj="nivel"><button type="button" class="chip lv" data-v="ini"><b>Iniciante</b><small>menos de 6 meses</small></button><button type="button" class="chip lv" data-v="int"><b>Intermediário</b><small>6 meses a 2 anos</small></button><button type="button" class="chip lv" data-v="ava"><b>Avançado</b><small>mais de 2 anos</small></button></div><p class="msg" id="pfNivelTxt"></p></fieldset>
+<fieldset class="dq"><legend>Tempo por treino</legend><div class="chips" data-aj="tempo"><button type="button" class="chip" data-v="30">30 min</button><button type="button" class="chip" data-v="45">45 min</button><button type="button" class="chip" data-v="60">1 hora</button><button type="button" class="chip" data-v="90">1h30</button></div></fieldset>
+<fieldset class="dq"><legend>Ênfase</legend><div class="chips" data-aj="foco"><button type="button" class="chip" data-v="hipertrofia">Músculo</button><button type="button" class="chip" data-v="forca">Força</button><button type="button" class="chip" data-v="atleta">Atleta</button></div><p class="msg" id="pfFocoTxt"></p></fieldset>
+<fieldset class="dq"><legend>Meta de cardio por semana</legend><div class="chips" data-aj="cardio"><button type="button" class="chip" data-v="0">Nenhuma</button><button type="button" class="chip" data-v="90">90 min</button><button type="button" class="chip" data-v="150">150 min</button><button type="button" class="chip" data-v="200">200 min</button><button type="button" class="chip" data-v="250">250 min</button></div><p class="msg" id="pfCardioTxt"></p></fieldset>
+</div>
+<div class="obrow pfact"><button class="btn pri" type="button" id="pfAdapt">Adaptar exercícios ao nível</button><button class="btn" type="button" id="pfGen">Gerar treino novo com essas escolhas</button><button class="link" type="button" id="pfUndo" hidden>Voltar ao treino anterior</button></div>
+<p class="msg" id="pfAjMsg" role="status"></p>
+<div class="pfredo"><div><b>Modo manutenção</b><span id="pfManTxt">Sem tempo por uma fase? 2 treinos por semana, poucas séries e carga alta mantêm músculo e força por meses.</span></div><button class="btn" type="button" id="pfManut">Ativar</button></div>
+<div class="pfredo"><div><b>Semana leve</b><span id="pfLeveTxt"></span></div><button class="btn" type="button" id="pfLeve"></button></div>
+</div>
 <div class="pfredo"><div><b>Montar um treino novo pra mim</b><span>Responda algumas perguntas e o assistente cria um plano pelo seu peso, altura, idade e meta. O treino atual é substituído.</span></div><button class="btn pri" type="button" id="obRedo">Abrir assistente</button></div>
 
 <div class="pfredo"><div><b>Ícones dos dias de treino</b><span>Escolha o estilo dos ícones que aparecem nas anilhas da semana.</span></div><div class="chips"><button type="button" class="chip" data-icset="novos" aria-pressed="true">Novos</button><button type="button" class="chip" data-icset="classicos" aria-pressed="false">Clássicos</button></div></div>
@@ -725,6 +794,6 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 
 <script src="config.js?v=3.2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="app.js?v=4.4"></script>
+<script src="app.js?v=5.0"></script>
 </body>
 </html>
