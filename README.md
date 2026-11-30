@@ -1,6 +1,6 @@
 # Plano de Treino
 
-Ficha de treino com contas de usuário: cada pessoa entra com e-mail e senha e vê o próprio treino, cargas, progresso e dieta, de qualquer aparelho.
+Overload (antigo Ficha de treino): app de treino com contas de usuário: cada pessoa entra com e-mail e senha e vê o próprio treino, cargas, progresso e dieta, de qualquer aparelho.
 
 **Acesse:** https://treino-gh.github.io/Plano-de-Treino/
 

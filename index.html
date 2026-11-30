@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Ficha de treino</title>
-<meta name="description" content="Ficha de treino com registro de cargas, progresso, dieta e dicas.">
+<title>Overload</title>
+<meta name="description" content="Overload: treino com registro de cargas, progresso, dieta e dicas.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#111214">
 <link rel="manifest" href="manifest.webmanifest">
@@ -662,13 +662,15 @@ body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
 button,a,.nav,.plate,.chip,.vchip,.chk,.rir,.cup,.mchk,.btn,.tag,.disc,label,.timer,img,svg{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 img{-webkit-user-drag:none}
 input,textarea,select{font-size:max(16px,1em)}
+.splashname{display:block;margin-top:10px;font-size:22px;font-weight:850;font-stretch:115%;color:var(--ink);letter-spacing:-.01em}
+.splash{display:grid;justify-items:center}
 </style>
 </head>
 <body>
-<div class="boot" id="boot" hidden><div class="skel" aria-hidden="true"><div class="splash"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#d62828"/><circle cx="32" cy="32" r="21" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2.5"/><circle cx="32" cy="32" r="7" fill="var(--bg)"/></svg></div><div class="sk sk-t"></div><div class="sk sk-s"></div><div class="sk sk-card"></div><div class="skrow"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div><p id="bootTxt">Abrindo…</p></div>
+<div class="boot" id="boot" hidden><div class="skel" aria-hidden="true"><div class="splash"><svg viewBox="15 15 120 120"><circle cx="75" cy="75" r="58" fill="#a51d1d"/><circle cx="75" cy="75" r="52" fill="#d62828"/><circle cx="75" cy="75" r="40" fill="none" stroke="#ef5350" stroke-width="2"/><circle cx="75" cy="75" r="22" fill="#8e1818"/><circle cx="75" cy="75" r="15" fill="#c9ccd1"/><circle cx="75" cy="75" r="10" fill="#111214"/><path d="M38 52a44 44 0 0 1 30-23" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/></svg><b class="splashname">Overload</b></div><div class="sk sk-t"></div><div class="sk sk-s"></div><div class="sk sk-card"></div><div class="skrow"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div><p id="bootTxt">Abrindo…</p></div>
 <header class="appbar">
 <div class="wrap ab">
-<a class="brand" href="#hoje" aria-label="Ficha de treino, início"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#d62828"/><circle cx="20" cy="20" r="13.5" fill="#e23b3b"/><circle cx="20" cy="20" r="4.5" fill="var(--bg)"/></svg><span>Ficha de treino</span></a>
+<a class="brand" href="#hoje" aria-label="Overload, início"><svg viewBox="15 15 120 120" aria-hidden="true"><circle cx="75" cy="75" r="58" fill="#a51d1d"/><circle cx="75" cy="75" r="52" fill="#d62828"/><circle cx="75" cy="75" r="40" fill="none" stroke="#ef5350" stroke-width="2"/><circle cx="75" cy="75" r="22" fill="#8e1818"/><circle cx="75" cy="75" r="15" fill="#c9ccd1"/><circle cx="75" cy="75" r="10" fill="#111214"/><path d="M38 52a44 44 0 0 1 30-23" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/></svg><span>Overload</span></a>
 <a class="acct" href="#perfil" aria-label="Perfil e conta"><span class="acct-t"><b id="who"></b><span id="hello"></span></span><span class="avatar" id="avatar" aria-hidden="true"></span></a>
 </div>
 <nav class="nav" id="nav" aria-label="Telas"><span class="navpill" aria-hidden="true"></span><a href="#hoje" data-v="hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Hoje</span></a><a href="#treino" data-v="treino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/></svg><span>Treino</span></a><a href="#progresso" data-v="progresso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 15l4-4 3 3 5-6"/></svg><span>Progresso</span></a><a href="#dieta" data-v="dieta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c2.5 1.5 3.5 4 3.5 7H16"/></svg><span>Dieta</span></a><a href="#grupos" data-v="grupos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 19.5a6.2 6.2 0 0 1 12.4 0"/><circle cx="16.8" cy="9" r="2.6"/><path d="M15.6 13.6a5.2 5.2 0 0 1 5.6 5.9"/></svg><span>Grupo</span></a></nav>
@@ -695,7 +697,7 @@ input,textarea,select{font-size:max(16px,1em)}
 
 <section class="band obv" aria-label="Assistente">
 <div class="obcard">
-<div class="obhead"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#d62828"/><circle cx="20" cy="20" r="13.5" fill="#e23b3b"/><circle cx="20" cy="20" r="4.5" fill="#fff"/></svg><div><b>Assistente da ficha</b><span>Monta seu treino e sua dieta</span></div><button type="button" class="link" id="obSkip">Pular por agora</button></div>
+<div class="obhead"><svg viewBox="15 15 120 120" aria-hidden="true"><circle cx="75" cy="75" r="58" fill="#a51d1d"/><circle cx="75" cy="75" r="52" fill="#d62828"/><circle cx="75" cy="75" r="40" fill="none" stroke="#ef5350" stroke-width="2"/><circle cx="75" cy="75" r="22" fill="#8e1818"/><circle cx="75" cy="75" r="15" fill="#c9ccd1"/><circle cx="75" cy="75" r="10" fill="#111214"/><path d="M38 52a44 44 0 0 1 30-23" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/></svg><div><b>Assistente Overload</b><span>Monta seu treino e sua dieta</span></div><button type="button" class="link" id="obSkip">Pular por agora</button></div>
 <div class="obchat" id="obChat" aria-live="polite"></div>
 <div class="obinput" id="obInput"></div>
 </div>
@@ -860,7 +862,7 @@ input,textarea,select{font-size:max(16px,1em)}
 <div class="card"><h3>Quantas séries por músculo</h3><ul><li>10 a 20 séries por semana, divididas em pelo menos 2 treinos</li><li>Iniciante: perto de 10 já dá ótimo resultado</li><li>Mais de ~11 séries do mesmo músculo num treino só rende pouco</li></ul></div>
 <div class="card"><h3>Amplitude completa</h3><p>Desça até o fim do movimento, devagar. A parte em que o músculo está alongado (peito no fundo do supino, coxa no fundo do agachamento) é a que mais faz crescer.</p></div>
 <div class="card"><h3>Emagrecer sem perder músculo</h3><ul><li>Mesmo treino pesado de quem quer crescer</li><li>Déficit de até ~500 kcal por dia</li><li>Proteína alta (o app calcula)</li><li>150 a 250 min de cardio por semana, de preferência em outro horário ou depois da musculação</li></ul></div>
-<div class="card"><h3>Anote tudo</h3><p>Use o campo de carga desta ficha ou um caderno. Sem anotar, é difícil saber se você está progredindo.</p></div>
+<div class="card"><h3>Anote tudo</h3><p>Use o campo de carga do app ou um caderno. Sem anotar, é difícil saber se você está progredindo.</p></div>
 <div class="card"><h3>Dor certa e dor errada</h3><p>Ardência e cansaço no músculo é normal. Dor pontuda em articulação (joelho, ombro, cotovelo) não é: pare o exercício e peça pro professor ver a execução ou trocar.</p></div>
 <div class="card"><h3>Semana leve</h3><p>Não precisa ser em data fixa. Quando várias cargas travarem por 2 semanas ou o cansaço acumular, faça uma semana com metade das séries. O app avisa na tela Hoje.</p></div>
 <div class="card"><h3>Fora da academia</h3><ul><li>Comer em superávit: o músculo cresce com comida</li><li>Whey + creatina (3–5 g) todo dia</li><li>Dormir 7–9 h e evitar pré-treino forte muito perto de dormir</li></ul></div>
@@ -881,7 +883,7 @@ input,textarea,select{font-size:max(16px,1em)}
 <div class="wrap">
 <h2>Perfil</h2>
 <div class="pfphoto"><div class="bigav" id="pfFoto"></div><div class="pfpb"><b>Foto de perfil</b><span class="msg">Aparece no topo do app e no ranking do grupo.</span><div class="obrow"><label class="btn pri" for="fotoCam">Tirar foto</label><input type="file" id="fotoCam" accept="image/*" capture="user" hidden><label class="btn" for="fotoGal">Escolher da galeria</label><input type="file" id="fotoGal" accept="image/*" hidden><button type="button" class="link" id="pfFotoRm" hidden>Remover foto</button></div><span class="msg" id="pfFotoMsg" role="status"></span></div></div>
-<p class="focus">Com esses dados a ficha calcula suas calorias e proteínas e ajusta a dieta ao seu objetivo.</p>
+<p class="focus">Com esses dados o app calcula suas calorias e proteínas e ajusta a dieta ao seu objetivo.</p>
 <form id="pform2" class="pf">
 <label class="wide">Nome<input id="pfNome" maxlength="60" autocomplete="name"></label>
 <label>Sexo<select id="pfSexo"><option value="">Escolha</option><option value="m">Masculino</option><option value="f">Feminino</option></select></label>
@@ -952,6 +954,6 @@ input,textarea,select{font-size:max(16px,1em)}
 
 <script src="config.js?v=3.2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="app.js?v=6.3"></script>
+<script src="app.js?v=7.0"></script>
 </body>
 </html>

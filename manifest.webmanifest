@@ -1,7 +1,7 @@
 {
-  "name": "Ficha de Treino",
-  "short_name": "Treino",
-  "description": "Ficha de treino com registro de cargas, progresso, dieta e dicas.",
+  "name": "Overload",
+  "short_name": "Overload",
+  "description": "Overload: treino com registro de cargas, progresso, dieta e dicas.",
   "start_url": "./#treino",
   "scope": "./",
   "display": "standalone",

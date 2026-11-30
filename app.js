@@ -959,9 +959,9 @@ try{await S.store.savePerfil({plano:sh.plan});S.perfil.plano=sh.plan;S.plan=sh.p
 catch(e){$('smMsg').textContent='Não deu pra salvar. Confira a internet e tente de novo.'}$('smUse').disabled=false});
 $('smNo').addEventListener('click',()=>{if($('smUse').dataset.mode==='grupo'){LSset('ficha-convite',null);$('smUse').dataset.mode='';$('smUse').textContent='Usar este treino';$('shareModal').hidden=true;return}LSset('ficha-compartilhado',null);$('shareModal').hidden=true;checkInvite()});
 $('shareBtn').addEventListener('click',()=>{const p=$('sharePanel');if(!p.hidden){p.hidden=true;return}const link=shareLink();$('shareUrl').value=link;
-const txt='Olha o meu treino na Ficha de treino: '+link;$('shareWa').href='https://wa.me/?text='+encodeURIComponent(txt);$('shareNative').hidden=!navigator.share;$('shareMsg').textContent='';p.hidden=false});
+const txt='Olha o meu treino no Overload: '+link;$('shareWa').href='https://wa.me/?text='+encodeURIComponent(txt);$('shareNative').hidden=!navigator.share;$('shareMsg').textContent='';p.hidden=false});
 $('shareCopy').addEventListener('click',async()=>{const v=$('shareUrl').value;try{await navigator.clipboard.writeText(v);$('shareMsg').textContent='Link copiado.'}catch(e){$('shareUrl').select();$('shareMsg').textContent='Selecione o link e copie.'}});
-$('shareNative').addEventListener('click',async()=>{try{await navigator.share({title:'Meu treino',text:'Olha o meu treino na Ficha de treino',url:$('shareUrl').value})}catch(e){}});
+$('shareNative').addEventListener('click',async()=>{try{await navigator.share({title:'Meu treino',text:'Olha o meu treino no Overload',url:$('shareUrl').value})}catch(e){}});
 $('shareClose').addEventListener('click',()=>{$('sharePanel').hidden=true});
 
 /* ---------- modo treino (tela cheia) ---------- */
@@ -1170,9 +1170,9 @@ async function notify(title,body,tag){try{if(!canNotify()||Notification.permissi
 async function askNotify(){if(!canNotify())return'nao';if(Notification.permission!=='default')return Notification.permission;try{return await Notification.requestPermission()}catch(e){return'nao'}}
 const ICSDAY=['MO','TU','WE','TH','FR','SA','SU'];
 function icsFile(hora){const[h,m]=hora.split(':').map(Number),now=new Date(),stamp=now.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',url=location.origin+location.pathname;
-const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ficha de treino//PT-BR','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Overload//PT-BR','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
 S.plan.forEach((d,i)=>{if(d.rest)return;const dt=new Date(now);dt.setDate(dt.getDate()+((i-(now.getDay()+6)%7+7)%7));const ymd=iso(dt).replace(/-/g,''),t=pad(h)+pad(m)+'00',e=new Date(dt);e.setHours(h+1,m);
-L.push('BEGIN:VEVENT','UID:ficha-'+ICSDAY[i]+'-'+stamp+'@ficha-treino','DTSTAMP:'+stamp,'DTSTART:'+ymd+'T'+t,'DTEND:'+ymd+'T'+pad(e.getHours())+pad(e.getMinutes())+'00','RRULE:FREQ=WEEKLY;BYDAY='+ICSDAY[i],'SUMMARY:Treino '+d.n.replace(/[,;\\]/g,' '),'DESCRIPTION:Abra a ficha: '+url,'URL:'+url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Hora do treino '+d.n.replace(/[,;\\]/g,' '),'TRIGGER:-PT15M','END:VALARM','END:VEVENT')});
+L.push('BEGIN:VEVENT','UID:ficha-'+ICSDAY[i]+'-'+stamp+'@overload-treino','DTSTAMP:'+stamp,'DTSTART:'+ymd+'T'+t,'DTEND:'+ymd+'T'+pad(e.getHours())+pad(e.getMinutes())+'00','RRULE:FREQ=WEEKLY;BYDAY='+ICSDAY[i],'SUMMARY:Treino '+d.n.replace(/[,;\\]/g,' '),'DESCRIPTION:Abra a ficha: '+url,'URL:'+url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Hora do treino '+d.n.replace(/[,;\\]/g,' '),'TRIGGER:-PT15M','END:VALARM','END:VEVENT')});
 L.push('END:VCALENDAR');return L.join('\r\n')}
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 function renderAvisos(){const st=canNotify()?Notification.permission:'nao';
@@ -1277,7 +1277,7 @@ const d=S.plan[dayIdx]&&!S.plan[dayIdx].rest?S.plan[dayIdx]:{n:'Treino',p:'r'},c
 x.fillStyle='#111214';x.fillRect(0,0,W,H);
 const g=x.createRadialGradient(W*.85,H*.12,40,W*.85,H*.12,W*.9);g.addColorStop(0,col[0]);g.addColorStop(1,'rgba(17,18,20,0)');x.globalAlpha=.55;x.fillStyle=g;x.fillRect(0,0,W,H);x.globalAlpha=1;
 // anilha
-const cx=W-210,cy=230;x.fillStyle=col[0];x.beginPath();x.arc(cx,cy,150,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=6;x.beginPath();x.arc(cx,cy,118,0,7);x.stroke();x.fillStyle='#111214';x.beginPath();x.arc(cx,cy,34,0,7);x.fill();
+const cx=W-210,cy=230;x.fillStyle=col[0];x.beginPath();x.arc(cx,cy,150,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=6;x.beginPath();x.arc(cx,cy,118,0,7);x.stroke();x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.arc(cx,cy,58,0,7);x.fill();x.fillStyle='#c9ccd1';x.beginPath();x.arc(cx,cy,40,0,7);x.fill();x.fillStyle='#111214';x.beginPath();x.arc(cx,cy,26,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=12;x.lineCap='round';x.beginPath();x.arc(cx,cy,128,Math.PI*1.12,Math.PI*1.4);x.stroke();
 const F=(w,s)=>`${w} ${s}px Archivo, system-ui, sans-serif`;
 x.fillStyle='rgba(255,255,255,.7)';x.font=F(600,34);const dt=new Date(date+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});x.fillText(dt.charAt(0).toUpperCase()+dt.slice(1),80,140);
 x.fillStyle='#fff';x.font=F(850,108);x.fillText('Treino',80,270);x.fillStyle=col[0]==='#f2b705'?'#f2b705':'#fff';
@@ -1287,7 +1287,7 @@ const st=[[R.min?R.min+' min':'—','duração'],[String(R.series),'séries'],[f
 st.forEach(([v,l],i)=>{const X=80+(i%2)*470,Y=520+Math.floor(i/2)*190;x.fillStyle='rgba(255,255,255,.07)';rr(x,X,Y,450,165,28);x.fill();x.fillStyle=i===3&&R.prs.length?'#f2b705':'#fff';x.font=F(850,70);x.fillText(v,X+34,Y+92);x.fillStyle='rgba(255,255,255,.6)';x.font=F(500,32);x.fillText(l,X+36,Y+138)});
 let Y=960;x.font=F(700,34);const list=R.regs.filter(r=>r.ex!=='cardio').slice(0,5);
 list.forEach(r=>{const pr=R.prs.some(p=>p.id===r.id);x.fillStyle=pr?'#f2b705':'#fff';let n=r.nome;x.font=F(700,34);while(x.measureText(n).width>620&&n.length>4)n=n.slice(0,-2);if(n!==r.nome)n+='…';x.fillText((pr?'★ ':'')+n,80,Y);x.fillStyle='rgba(255,255,255,.65)';x.font=F(500,32);const t=kgf(r.kg)+' × '+(r.reps||[]).join(', ');x.fillText(t,W-80-x.measureText(t).width,Y);Y+=58});
-x.fillStyle='rgba(255,255,255,.18)';x.fillRect(80,H-130,W-160,2);x.fillStyle='rgba(255,255,255,.75)';x.font=F(800,34);x.fillText('Ficha de treino',80,H-72);
+x.fillStyle='rgba(255,255,255,.18)';x.fillRect(80,H-130,W-160,2);x.fillStyle='rgba(255,255,255,.75)';x.font=F(800,34);x.fillText('Overload',80,H-72);
 const nome=(S.perfil.nome||'').split(' ')[0];if(nome){x.font=F(500,32);x.fillStyle='rgba(255,255,255,.55)';x.fillText(nome,W-80-x.measureText(nome).width,H-72)}
 return c}
 async function openDone(date,dayIdx){const m=$('doneModal'),R=dayResult(date);$('dnTitle').textContent='Treino concluído!';
