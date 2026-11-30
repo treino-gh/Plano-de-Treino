@@ -1388,5 +1388,7 @@ showAuth('entrar');
 })();
 
 /* ---------- app instalável ---------- */
-if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(S.focus==null&&!document.querySelector('.set.ok'))location.reload();else toast('Versão nova do app pronta: ela entra quando você abrir de novo.')});
+window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{}))}
 }
