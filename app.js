@@ -490,7 +490,7 @@ body:'<circle cx="12" cy="5" r="2.2"/><path d="M12 8v6M6.5 10.5l5.5 1 5.5-1M9 21
 house:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
 bell:'<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>'};
 const DAYICON2={"abdomen": "<path d=\"M20 10l1 9-3 13c-1 8 0 15 3 21l11 3 11-3c3-6 4-13 3-21l-3-13 1-9M24 17l8 3 8-3M32 20v28\"/> <path d=\"M23 27q4 3 9 2 5 1 9-2M22 36q4 3 10 2 6 1 10-2M24 45q4 2 8 2 4 0 8-2\"/>", "braco": "<path d=\"M13 52c-3-4-4-8-3-13l4-18 5-8c1-2 4-3 6-2l7 3c3 2 2 6-1 7l-7-1-1 7 3 10c3-6 8-10 14-10 9 0 15 6 15 14 0 7-5 12-12 12H21c-3 0-6 0-8-1z\"/> <path d=\"M26 37c2 4 5 6 9 7\"/>", "cardio": "<path d=\"M32 53C26 49 9 37 8 25 7 17 12 11 19 11c6 0 10 3 13 8 3-5 7-8 13-8 7 0 12 6 11 14-1 12-18 24-24 28z\"/> <path d=\"M11 32h10l4-7 6 13 6-10 3 4h13\"/>", "casa": "<path d=\"M7 29 32 9l25 20M13 25v28h38V25\"/> <path d=\"M21 33h5v12h-5zM38 33h5v12h-5zM26 38h12m-12 2h12M18 37v4m28-4v4\"/>", "corpo-todo": "<path d=\"M32 7a6 6 0 1 1 0 12 6 6 0 0 1 0-12z\"/> <path d=\"M23 23h18l14 9-3 5-11-5-2 11 5 13h-7l-5-10-5 10h-7l5-13-2-11-11 5-3-5z\"/>", "costas": "<path d=\"M25 10c-1 4-4 5-10 6-6 1-9 6-9 13l5 8 7-5c2 6 5 11 7 16l1 6h12l1-6c2-5 5-10 7-16l7 5 5-8c0-7-3-12-9-13-6-1-9-2-10-6\"/> <path d=\"M32 18v28M16 25c6 0 10 4 11 9M48 25c-6 0-10 4-11 9M19 38c4 2 7 4 9 8M45 38c-4 2-7 4-9 8\"/>", "descanso": "<path d=\"M32 9c-8 8-10 21-2 30 7 7 17 8 25 3-5 9-13 13-22 13C20 55 9 45 9 32 9 20 18 10 32 9z\"/>", "gluteo": "<path d=\"M19 9h26m-26 0c-1 7-6 11-7 18-1 6 0 10 3 15l5 13m25-46c1 7 6 11 7 18 1 6 0 10-3 15l-5 13\"/> <path d=\"M32 16v13c-2 6-9 9-15 6m15-6c2 6 9 9 15 6M32 29l-1 12-4 14m4-14 6 14M21 41l4 9m18-9-4 9\"/>", "mobilidade": "<path d=\"M26 9a5 5 0 1 1 0 10 5 5 0 0 1 0-10z\"/> <path d=\"M22 21c-4 1-7 5-9 8L8 39l4 3 8-10 5 10-8 6-9 4 2 4 14-3 8-6 12 3 10 6 3-4-10-9-12-6-4-13 10-8 11-2-1-5-14 1-8 7\"/>", "ombro": "<path d=\"M25 11c0 4-3 5-9 7-6 2-9 7-9 13v11l7 4 5-7 3 13m17-41c0 4 3 5 9 7 6 2 9 7 9 13v11l-7 4-5-7-3 13\"/> <path d=\"M8 27c4-3 10-2 13 2 1 4 0 7-2 10m37-12c-4-3-10-2-13 2-1 4 0 7 2 10M23 21l9 4 9-4\"/>", "peito": "<path d=\"M24 13c2 3 5 5 8 5s6-2 8-5l8 3c5 2 8 7 9 12l-5 9c-2 5-4 10-5 15M24 13l-8 3c-5 2-8 7-9 12l5 9c2 5 4 10 5 15\"/> <path d=\"M14 27c5-3 12-3 18 2 6-5 13-5 18-2l-2 10c-4 5-12 5-16 1-4 4-12 4-16-1zM32 29v9\"/>", "pernas": "<path d=\"M15 8h20c1 6 6 9 9 15 2 3 3 7 1 10l-9 15c-1 2 0 3 2 4l10 2c3 1 2 5-1 5H26c-3 0-5-2-5-5l1-9c0-6 3-12 7-16-8-5-13-12-14-21z\"/> <path d=\"M28 14c1 5 4 9 8 12m-4 8c-3 4-4 8-4 12\"/>", "quadriceps": "<path d=\"M19 9h26m-26 0c-5 9-6 18-4 27 1 5 5 8 6 13 1 4 6 7 11 7s10-3 11-7c1-5 5-8 6-13 2-9 1-18-4-27\"/> <path d=\"M32 11c-8 9-10 17-7 25l7 12 7-12c3-8 1-16-7-25zM16 27c0 8 4 13 9 16M48 27c0 8-4 13-9 16\"/>", "superior": "<path d=\"M32 7a6 6 0 1 1 0 12 6 6 0 0 1 0-12z\"/> <path d=\"M23 21c-3 2-7 2-11 5-3 2-4 5-4 9L6 49l6 2 7-13 3 10-1 7h22l-1-7 3-10 7 13 6-2-2-14c0-4-1-7-4-9-4-3-8-3-11-5\"/> <path d=\"M24 29q8 6 16 0M25 42h14\"/>", "treino": "<path d=\"M11 19h8a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3V22a3 3 0 0 1 3-3zM45 19h8a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3V22a3 3 0 0 1 3-3zM22 29h20m-20 6h20M8 27H5v10h3m48-10h3v10h-3\"/>"};
-const iconSet=()=>LSget('ficha-icones','novos');
+const iconSet=()=>{const v=S.perfil&&S.perfil.ajustes&&S.perfil.ajustes.icones;return v==='classicos'||v==='novos'?v:LSget('ficha-icones','novos')};
 function dayType(d){if(!d||d.rest)return'descanso';const n=slug(d.n);
 if(/casa/.test(n))return'casa';if(/corpo|full/.test(n))return'corpo-todo';if(/cardio|hiit|aerob|corrida/.test(n))return'cardio';if(/mobilid|along|yoga/.test(n))return'mobilidade';
 if(/peito|push|chest/.test(n))return'peito';if(/costa|pull|dorsal|back/.test(n))return'costas';if(/ombro|trapezio|shoulder/.test(n))return'ombro';if(/abd|core/.test(n))return'abdomen';
@@ -884,7 +884,7 @@ $('dietEdit').addEventListener('click',()=>{$('dietBody').hidden=true;$('dietQ')
 
 /* ---------- assistente (chat) ---------- */
 const OB={step:0,a:{}};
-const obNeeded=()=>!(S.perfil.sexo&&+S.perfil.idade&&+S.perfil.altura_cm);
+const obNeeded=()=>{const p=S.perfil,aj=p.ajustes&&typeof p.ajustes==='object'?p.ajustes:{};if(aj.ob)return false;if(p.sexo&&+p.idade&&+p.altura_cm)return false;if(validPlan(p.plano)||S.regs.length||S.peso.length)return false;return true};
 const imcTxt=v=>v<18.5?'abaixo do peso':v<25?'peso normal':v<30?'sobrepeso':'obesidade';
 const OBSTEPS=[
 {k:'sexo',q:a=>`Oi${a.nome?', '+esc(a.nome.split(' ')[0]):''}! Eu vou montar um treino e uma meta de calorias pensados pra você. São só algumas perguntas rápidas.<br><br>Primeiro: qual é o seu sexo? (Isso muda o cálculo do seu gasto de energia.)`,t:'chips',o:[['m','Masculino'],['f','Feminino']]},
@@ -915,7 +915,7 @@ $('obInput').addEventListener('submit',e=>{e.preventDefault();const st=OBSTEPS[O
 if(!(v>=st.min&&v<=st.max)){$('obErr').textContent=`Digite um valor entre ${st.min} e ${st.max} ${st.unit}.`;return}
 obAnswer(v,String(v).replace('.',',')+' '+st.unit)});
 async function obFinish(){const a=OB.a,box=$('obInput');box.innerHTML='';
-const plan=generatePlan(a);const aj0=ajustes(),aj=Object.assign({},aj0,{nivel:a.nivel,tempo:a.tempo,foco:a.foco,modo:'',leveAte:null,cardio:a.objetivo==='perder'?Math.max(150,+aj0.cardio||0):(S.perfil.objetivo==='perder'?0:+aj0.cardio||0)});LSset(AJKEY(),aj);
+const plan=generatePlan(a);const aj0=ajustes(),aj=Object.assign({},aj0,{ob:'feito',local:a.local||'academia',limites:a.limites||[],nivel:a.nivel,tempo:a.tempo,foco:a.foco,modo:'',leveAte:null,cardio:a.objetivo==='perder'?Math.max(150,+aj0.cardio||0):(S.perfil.objetivo==='perder'?0:+aj0.cardio||0)});LSset(AJKEY(),aj);
 const perfil={sexo:a.sexo,idade:a.idade,altura_cm:a.altura,peso_kg:a.peso,objetivo:a.objetivo,plano:plan,ajustes:aj};
 if(a.nome&&!S.perfil.nome)perfil.nome=a.nome;
 const old=Object.assign({},S.perfil);Object.assign(S.perfil,perfil);S.plan=plan;const mt=metas();
@@ -933,7 +933,7 @@ $('obGo').addEventListener('click',()=>{document.body.classList.remove('onboardi
 catch(err){S.perfil=old;box.innerHTML='<p class="msg">Não deu pra salvar. Confira a internet.</p><div class="obrow"><button type="button" class="btn pri" id="obRetry">Tentar de novo</button></div>';$('obRetry').addEventListener('click',obFinish)}}
 function startOnboarding(){document.body.classList.add('onboarding');$('obChat').innerHTML='';
 OB.step=0;OB.a={nome:S.perfil.nome||(S.user&&S.user.user_metadata&&S.user.user_metadata.nome)||''};window.scrollTo(0,0);obAsk()}
-$('obSkip').addEventListener('click',()=>{document.body.classList.remove('onboarding');LSset('ficha-ob-pulou',true);renderAll();afterReady()});
+$('obSkip').addEventListener('click',()=>{document.body.classList.remove('onboarding');LSset('ficha-ob-pulou',true);saveAjustes({ob:'pulou'}).catch(()=>{});renderAll();afterReady()});
 $('obRedo').addEventListener('click',()=>startOnboarding());
 
 /* ---------- compartilhar treino ---------- */
@@ -1071,7 +1071,7 @@ $('pfFotoMsg').textContent='Preparando a foto…';try{await saveFoto(await fileT
 $('pfFotoRm').addEventListener('click',()=>saveFoto(null));
 
 /* ---------- tela: perfil ---------- */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-icset]');if(!b)return;LSset('ficha-icones',b.dataset.icset);renderWeek();renderPerfil();toast(b.dataset.icset==='novos'?'Usando os ícones novos.':'Usando os ícones clássicos.')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-icset]');if(!b)return;LSset('ficha-icones',b.dataset.icset);if(S.perfil.ajustes)S.perfil.ajustes.icones=b.dataset.icset;saveAjustes({icones:b.dataset.icset}).catch(()=>{});renderWeek();renderPerfil();toast(b.dataset.icset==='novos'?'Usando os ícones novos.':'Usando os ícones clássicos.')});
 function renderPerfil(){renderFoto();{const v=iconSet();document.querySelectorAll('[data-icset]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.icset===v)))}
 const p=S.perfil,mt=metas(),ps=sortedPeso();
 $('pfNome').value=p.nome||'';$('pfSexo').value=p.sexo||'';$('pfIdade').value=p.idade||'';$('pfAltura').value=p.altura_cm||'';
@@ -1098,7 +1098,7 @@ $('pfCardioTxt').textContent=+a.cardio?'Aparece na tela Hoje pra você registrar
 const bk=LSget(BKKEY(),null);$('pfUndo').hidden=!bk;
 const man=a.modo==='manutencao';$('pfManut').textContent=man?'Voltar ao treino normal':'Ativar';$('pfManTxt').textContent=man?'Ativo: 2 treinos por semana com poucas séries e carga alta.':'Sem tempo por uma fase? 2 treinos por semana, poucas séries e carga alta mantêm músculo e força por meses.';
 const lv=leveOn();$('pfLeveTxt').textContent=lv?`Ativa até ${dm(a.leveAte)}: metade das séries, mesma carga.`:'Está cansado ou com várias cargas travadas? Uma semana com metade das séries ajuda a recuperar. O app avisa quando parece a hora.';$('pfLeve').textContent=lv?'Encerrar':'Fazer semana leve'}
-function profileAnswers(extra){const p=S.perfil,mt=metas(),ob=LSget('ficha-ob-respostas',{})||{},a=ajustes();
+function profileAnswers(extra){const p=S.perfil,mt=metas(),a=ajustes(),ob=Object.assign({},LSget('ficha-ob-respostas',{})||{},a.local?{local:a.local,limites:a.limites||[]}:{});
 return Object.assign({peso:mt.peso||+p.peso_kg||70,altura:+p.altura_cm||170,dias:trainDays(S.plan)||3,objetivo:p.objetivo||'ganhar',nivel:a.nivel,tempo:a.tempo,foco:a.foco,local:ob.local||'academia',limites:ob.limites||[]},extra||{})}
 async function replacePlan(np,msg,patch){const m=$('pfAjMsg');m.textContent='Salvando…';
 try{LSset(BKKEY(),S.plan);await S.store.savePerfil({plano:np});S.perfil.plano=np;S.plan=np;if(patch)await saveAjustes(patch);S.day=pickDay();renderAll();$('pfAjMsg').textContent=msg;toast(msg)}catch(e){m.textContent='Não deu pra salvar. Confira a internet.'}}
@@ -1177,9 +1177,9 @@ L.push('END:VCALENDAR');return L.join('\r\n')}
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 function renderAvisos(){const st=canNotify()?Notification.permission:'nao';
 $('pfNotTxt').textContent=st==='granted'?'Ativadas: o app avisa quando o descanso acaba, mesmo com ele em segundo plano.':st==='denied'?'Bloqueadas no navegador. Libere nas configurações do site pra receber o aviso do descanso.':st==='nao'?'Este navegador não permite notificações. No iPhone, instale o app na tela inicial primeiro.':'Receba um aviso quando o descanso acabar, mesmo com o app em segundo plano.';
-$('pfNot').hidden=st!=='default';$('pfHora').value=LSget('ficha-hora','18:00')}
+$('pfNot').hidden=st!=='default';$('pfHora').value=ajustes().hora||LSget('ficha-hora','18:00')}
 $('pfNot').addEventListener('click',async()=>{const r=await askNotify();renderAvisos();if(r==='granted'){notify('Notificações ativadas','Você vai ser avisado quando o descanso acabar.','teste')}});
-$('pfIcs').addEventListener('click',()=>{const h=$('pfHora').value||'18:00';LSset('ficha-hora',h);if(!trainDays(S.plan)){toast('Seu treino não tem dias de treino.');return}
+$('pfIcs').addEventListener('click',()=>{const h=$('pfHora').value||'18:00';LSset('ficha-hora',h);saveAjustes({hora:h}).catch(()=>{});if(!trainDays(S.plan)){toast('Seu treino não tem dias de treino.');return}
 download(new Blob([icsFile(h)],{type:'text/calendar;charset=utf-8'}),'lembretes-treino.ics');$('pfIcsMsg').textContent='Arquivo baixado. Abra ele pra adicionar os lembretes ao calendário do celular (avisa 15 min antes).'});
 // privacidade e exclusão de conta
 $('privOpen').addEventListener('click',()=>{$('privModal').hidden=false;$('privClose').focus()});
@@ -1367,7 +1367,13 @@ function renderAll(){S.plan=planOf();if(S.day==null||S.plan[S.day].rest)S.day=pi
 async function reload(){const d=await S.store.load();S.regs=d.regs;S.peso=d.peso;S.perfil=d.perfil||{};renderAll()}
 function setLoading(t){$('boot').hidden=!t;if(t)$('bootTxt').textContent=t}
 async function startLocal(){S.store=LocalStore();S.user=null;document.body.classList.remove('authing');await reload();setLoading('');maybeOnboard();G.loaded=true;renderGrupos()}
-function maybeOnboard(){if(obNeeded()&&!LSget('ficha-ob-pulou',false))startOnboarding();else afterReady()}
+function maybeOnboard(){if(obNeeded()&&!LSget('ficha-ob-pulou',false))startOnboarding();else afterReady();syncDevicePrefs()}
+// preferências que antes ficavam só no aparelho passam a ir pra conta (e voltam ao entrar em outro aparelho)
+function syncDevicePrefs(){if(!S.store)return;const aj=ajustes(),r=S.perfil.ajustes&&typeof S.perfil.ajustes==='object'?S.perfil.ajustes:{},patch={};
+const ob=LSget('ficha-ob-respostas',null);if(ob&&!r.local){patch.local=ob.local||'academia';patch.limites=ob.limites||[]}
+if(!r.ob&&(LSget('ficha-ob-pulou',false)||ob||(S.perfil.sexo&&+S.perfil.idade)))patch.ob=ob?'feito':'pulou';
+const ic=LSget('ficha-icones',null);if(ic&&!r.icones)patch.icones=ic;const hr=LSget('ficha-hora',null);if(hr&&!r.hora)patch.hora=hr;
+if(Object.keys(patch).length)saveAjustes(patch).catch(()=>{});void aj}
 function afterReady(){checkShared();if($('shareModal').hidden)checkInvite()}
 async function startRemote(user){if(S.user&&S.user.id===user.id&&S.store)return;S.user=user;LSset('ficha-sem-rir',false);LSset('ficha-sem-ajustes',false);S.store=RemoteStore(user.id);document.body.classList.remove('authing');setLoading('Carregando seus dados…');
 const tm=setTimeout(()=>setLoading('A conexão está lenta… continue esperando ou confira a internet.'),10000);
