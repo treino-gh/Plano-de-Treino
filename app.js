@@ -1375,6 +1375,9 @@ try{await S.store.flush();await reload();
 const pend=LSget('ficha-nome-pendente',null);if(pend&&!S.perfil.nome){try{await S.store.savePerfil({nome:pend});S.perfil.nome=pend;setHello();renderPerfil()}catch(e){}}LSset('ficha-nome-pendente',null);
 clearTimeout(tm);setLoading('');maybeOnboard();loadGroups()}catch(err){clearTimeout(tm);setLoading('');$('netMsg').hidden=false;$('netMsg').textContent='Não deu pra carregar seus dados agora. Confira a internet e recarregue a página.'}}
 window.addEventListener('online',async()=>{if(S.store&&S.store.kind==='remote'&&S.store.pending()){const n=await S.store.flush();if(n)await reload()}});
+// app instalado antigo abre em #treino: ao abrir o app do zero, começa sempre na tela Hoje
+{const nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone&&(!nav||nav.type==='navigate')&&location.hash==='#treino')history.replaceState(null,'',location.pathname+location.search+'#hoje')}
 S.day=LSget('ficha-dia',null);S.focus=null;
 (async function boot(){
 if(!HAS_SB){await startLocal();return}

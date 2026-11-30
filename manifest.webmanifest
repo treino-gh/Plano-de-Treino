@@ -2,7 +2,7 @@
   "name": "Overload",
   "short_name": "Overload",
   "description": "Overload: treino com registro de cargas, progresso, dieta e dicas.",
-  "start_url": "./#treino",
+  "start_url": "./#hoje",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
