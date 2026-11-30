@@ -543,10 +543,80 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 .hjct .hjbar i{background:#e8590c}
 @media(max-width:620px){.mvrow{grid-template-columns:7em minmax(0,1fr) 5.2em;gap:8px;font-size:13px}}
 @media(max-width:420px){.set{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 40px 44px}.set.cardio{grid-template-columns:20px minmax(0,1fr) 44px}.rir small{font-size:9px}}
+/* v6: acabamento e recursos */
+@keyframes pop{0%{transform:scale(.6)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes rowflash{0%{background:color-mix(in srgb,#2a9d4b 32%,transparent)}100%{background:color-mix(in srgb,#2a9d4b 13%,transparent)}}
+.set.pop{animation:rowflash .7s ease-out}.set.pop .chk{animation:pop .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ringin{from{stroke-dasharray:0 999}}
+.ringv{animation:ringin .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes viewin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view.enter{animation:viewin .26s ease-out}
+@media(prefers-reduced-motion:reduce){.view.enter,.ringv,.set.pop,.set.pop .chk,.sk::after,.splash svg{animation:none!important}}
+.confetti{position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none}
+.notebtn{appearance:none;background:none;border:0;padding:6px 0;margin-top:6px;font:inherit;font-size:13px;color:var(--soft);cursor:pointer;text-align:left;display:inline-flex;gap:6px;align-items:center;min-height:32px}
+.notebtn:hover{color:var(--ink)}.notebtn.has{color:var(--ink);font-weight:600}
+.notebtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
+.noteed{display:flex;gap:6px;margin-top:8px}
+.noteed input{flex:1;min-width:0;font:inherit;font-size:15px;min-height:40px;padding:0 10px;border:1.5px solid var(--mute2);border-radius:10px;background:var(--bg);color:var(--ink)}
+.warm{font-size:13px;margin:0 0 8px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#f2b705 14%,transparent);line-height:1.45}
+.warm span{color:var(--soft)}
+.sparkw{float:right;margin:0 0 4px 10px;color:var(--soft)}
+.spark{width:90px;height:26px;display:block}
+.emptyart{display:grid;justify-items:center;gap:6px;text-align:center;color:var(--soft);padding:8px}
+.emptyart svg{width:64px;height:64px;color:var(--mute2)}
+.emptyart p{margin:0;font-size:14px;max-width:34ch}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.bdg{display:grid;justify-items:center;text-align:center;gap:4px;padding:16px 10px;border-radius:16px;border:1.5px dashed var(--mute2);color:var(--soft)}
+.bdg .bi{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--mute);margin-bottom:4px}
+.bdg .bi svg{width:26px;height:26px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bdg b{font-size:14px;color:var(--soft);line-height:1.25}.bdg small{font-size:12px}
+.bdg.on{border-style:solid;border-color:transparent;background:var(--card);box-shadow:var(--shadow);color:var(--ink)}
+.bdg.on b{color:var(--ink)}.bdg.on small{color:#1f8a3d;font-weight:700}
+.bdg.on .bi{background:linear-gradient(135deg,#f2b705,#e8590c)}.bdg.on .bi svg{stroke:#fff}
+.bdg.on .bi-plate{background:linear-gradient(135deg,#ef4444,#b91c1c)}.bdg.on .bi-heart{background:linear-gradient(135deg,#fb7185,#e11d48)}.bdg.on .bi-scale{background:linear-gradient(135deg,#60a5fa,#1f4fd1)}.bdg.on .bi-bar{background:linear-gradient(135deg,#4ade80,#2a9d4b)}
+.resumo{border-left:6px solid #2a9d4b}
+.rsh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.rsh h3{margin:6px 0 0}.rsh .tag{background:#2a9d4b}
+.rsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0 8px}
+.rsg div{background:var(--panel);border-radius:14px;padding:12px 14px}
+.rsg b{display:block;font-size:24px;font-weight:850;font-stretch:112%;font-variant-numeric:tabular-nums}.rsg b small{font-size:14px;font-weight:600;color:var(--soft)}
+.rsg span{font-size:13px;color:var(--soft)}
+.agua{margin-top:22px;padding:16px 18px;border-radius:18px;background:color-mix(in srgb,#1f4fd1 8%,var(--card));border:1.5px solid color-mix(in srgb,#1f4fd1 22%,transparent)}
+.agh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}.agh span{color:var(--soft);font-size:14px}
+.cups{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cup{appearance:none;width:40px;height:44px;border:0;border-radius:10px;background:transparent;cursor:pointer;padding:0;display:grid;place-items:center}
+.cup svg{width:30px;height:30px}.cup path{fill:none;stroke:var(--mute2);stroke-width:1.6;stroke-linejoin:round}.cup .w{fill:transparent;stroke:none;transition:fill .2s}
+.cup.on path{stroke:#1f4fd1}.cup.on .w{fill:#3b82f6}
+.mealprog{margin:14px 0 0;font-weight:600}
+.mchk{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:700;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mute2);background:var(--bg);color:var(--soft);cursor:pointer}
+.mchk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.mchk[aria-pressed=true]{background:#2a9d4b;border-color:#2a9d4b;color:#fff}
+.meal.eaten .opts{opacity:.55}
+.mh .mchk{order:1}.mh:has(.mchk)>span{order:3;flex-basis:100%;white-space:normal}.mh:has(.mchk)>p{order:4}
+.skel{width:min(560px,100%);display:grid;gap:14px;justify-items:stretch}
+.splash{display:grid;place-items:center;margin-bottom:10px}.splash svg{width:76px;height:76px;animation:spin 1.6s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sk{position:relative;overflow:hidden;background:var(--mute);border-radius:14px;height:16px}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--bg) 55%,transparent),transparent);transform:translateX(-100%);animation:shimmer 1.2s infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+.sk-t{height:30px;width:60%}.sk-s{width:40%}.sk-card{height:170px;border-radius:22px}
+.skrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.skrow .sk{height:86px;border-radius:18px}
+.btn.danger{border-color:#c62828;color:#c62828}.btn.danger.pri{background:#c62828;color:#fff}
+.delbox{margin-top:14px;padding:16px;border-radius:16px;border:1.5px solid #c62828;display:grid;gap:12px}
+.delbox p{margin:0}.delbox label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.delbox input{font:inherit;font-size:16px;min-height:46px;padding:0 12px;border:1.5px solid var(--mute2);border-radius:10px;background:var(--bg);color:var(--ink);max-width:260px}
+.donecard{max-width:420px}.donecard img{width:100%;height:auto;border-radius:16px;background:#111214;aspect-ratio:4/5}
+.privcard{max-width:560px;max-height:calc(100vh - 32px);overflow:auto}.privcard h4{margin:8px 0 0;font-size:16px}.privcard p,.privcard ul{margin:0;font-size:15px;line-height:1.5}
+.mform{flex-wrap:wrap}.mform label{min-width:0}.mform input{width:6.5em}
+.medsum{margin-top:16px}.medsum small{display:block;font-size:13px}
+.hora{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.hora input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1.5px solid var(--mute2);border-radius:10px;background:var(--bg);color:var(--ink)}
+.btn.big.ghost{background:transparent;color:var(--ct);box-shadow:inset 0 0 0 2px var(--ct)}
+.ctip text{font-size:13px}
 </style>
 </head>
 <body>
-<div class="boot" id="boot" hidden><p id="bootTxt">Abrindo…</p></div>
+<div class="boot" id="boot" hidden><div class="skel" aria-hidden="true"><div class="splash"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#d62828"/><circle cx="32" cy="32" r="21" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2.5"/><circle cx="32" cy="32" r="7" fill="var(--bg)"/></svg></div><div class="sk sk-t"></div><div class="sk sk-s"></div><div class="sk sk-card"></div><div class="skrow"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div><p id="bootTxt">Abrindo…</p></div>
 <header class="appbar">
 <div class="wrap ab">
 <a class="brand" href="#hoje" aria-label="Ficha de treino, início"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#d62828"/><circle cx="20" cy="20" r="13.5" fill="#e23b3b"/><circle cx="20" cy="20" r="4.5" fill="var(--bg)"/></svg><span>Ficha de treino</span></a>
@@ -570,6 +640,7 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 </form>
 <div class="aulinks" id="auLinks"></div>
 <div class="ausep">Prefere não criar conta? <button type="button" class="link" id="auLocal">Usar sem conta</button> (os dados ficam só neste aparelho)</div>
+<p class="ausep"><button type="button" class="link" id="auPriv">Como seus dados são usados</button></p>
 </div>
 </section>
 
@@ -593,6 +664,7 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 <div class="hjpeso" id="hjPeso" hidden><div><b>Pesagem de hoje</b><span>De manhã, em jejum. O app usa a média da semana, então pesar quase todo dia deixa a meta mais precisa.</span></div><form id="hjPesoForm" class="hjpf"><input id="hjKg" inputmode="decimal" placeholder="Peso em kg" aria-label="Peso em kg"><button class="btn pri" type="submit">Salvar</button><span class="msg" id="hjMsg" role="status"></span></form></div>
 <div class="hjpeso leve" id="hjLeve" hidden></div>
 <div class="hjpeso cardio" id="hjCardio" hidden></div>
+<div class="hjbox resumo" id="hjResumo" hidden></div>
 <div class="hjbox grbox" id="hjGroup" hidden></div>
 <div class="hj2">
 <div class="hjbox"><h3>Recordes recentes</h3><ul class="prs" id="hjPrs"></ul></div>
@@ -664,6 +736,19 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 </div>
 
 <div class="meal">
+<div class="mh"><h3>Medidas</h3><span>em centímetros</span><p>Meça a cada 2–4 semanas, de manhã, relaxado e sempre no mesmo ponto: braço (maior parte, contraído), peito (linha dos mamilos), cintura (linha do umbigo), quadril (maior parte do glúteo) e coxa (meio da coxa).</p></div>
+<form class="pform mform" id="mform"><label>Data<input type="date" id="mdata" required></label><label>Braço<input id="m_braco" inputmode="decimal" placeholder="32"></label><label>Peito<input id="m_peito" inputmode="decimal" placeholder="92"></label><label>Cintura<input id="m_cintura" inputmode="decimal" placeholder="74"></label><label>Quadril<input id="m_quadril" inputmode="decimal" placeholder="90"></label><label>Coxa<input id="m_coxa" inputmode="decimal" placeholder="52"></label><button class="btn" type="submit">Salvar medidas</button><span class="msg" id="mmsg" role="status"></span></form>
+<div class="exsum medsum" id="medSum"></div>
+<p class="msg" id="medTxt"></p>
+<div id="medTab"></div>
+</div>
+
+<div class="meal">
+<div class="mh"><h3>Conquistas</h3><span id="bdgMeta"></span><p>Marcos que você desbloqueia treinando. Toque e segure (ou passe o mouse) pra ver o que falta.</p></div>
+<div class="badges" id="badges"></div>
+</div>
+
+<div class="meal">
 <div class="mh"><h3>Últimos registros</h3></div>
 <ul class="hist" id="rlist"></ul>
 </div>
@@ -677,6 +762,8 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 <div class="figs" id="dietFigs"></div>
 <div id="dietQ" hidden></div>
 <div id="dietBody">
+<div class="agua" id="agua"></div>
+<p class="msg mealprog" id="mealProg"></p>
 <div id="meals"></div>
 
 <div class="meal">
@@ -775,6 +862,12 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 <div class="pfredo"><div><b>Grupo de treino</b><span>Crie um grupo ou entre no dos seus amigos e veja o ranking de frequência.</span></div><a class="btn" href="#grupos">Abrir grupos</a></div>
 
 <div class="meal">
+<div class="mh"><h3>Avisos</h3></div>
+<div class="pfredo"><div><b>Aviso do descanso</b><span id="pfNotTxt"></span></div><button class="btn" type="button" id="pfNot">Ativar notificações</button></div>
+<div class="pfredo"><div><b>Lembretes de treino</b><span>Cria lembretes no calendário do seu celular nos seus dias de treino, 15 min antes do horário. Funciona até com o app fechado.</span><span class="msg" id="pfIcsMsg" role="status"></span></div><div class="obrow"><label class="hora">Horário<input type="time" id="pfHora" value="18:00"></label><button class="btn pri" type="button" id="pfIcs">Adicionar ao calendário</button></div></div>
+</div>
+
+<div class="meal">
 <div class="mh"><h3>Conta</h3></div>
 <p id="acctTxt"></p>
 <div class="bk"><button class="btn pri" type="button" id="acctLogin">Criar conta ou entrar</button><button class="btn" type="button" id="acctOut">Sair da conta</button></div>
@@ -785,15 +878,31 @@ td.okc::after{content:"Feito";font-size:14px;color:var(--soft)}
 <div class="mh"><h3>Backup</h3><p>Baixe uma cópia dos seus registros. Sem conta, use também pra restaurar num aparelho novo.</p></div>
 <div class="bk"><button class="btn" type="button" id="bkOut">Baixar backup</button><label class="btn" for="bkIn" id="bkInL">Restaurar backup</label><input type="file" id="bkIn" accept="application/json,.json" hidden><span class="msg" id="bkMsg" role="status"></span></div>
 </div>
+
+<div class="meal">
+<div class="mh"><h3>Privacidade e dados</h3><p>Seus dados são seus. Veja o que guardamos e apague tudo quando quiser.</p></div>
+<div class="bk"><button class="btn" type="button" id="privOpen">Ver política de privacidade</button><button class="btn danger" type="button" id="delOpen">Excluir minha conta</button></div>
+<div class="delbox" id="delBox" hidden><p id="delTxt"></p><label>Digite <b>EXCLUIR</b> pra confirmar<input id="delIn" autocomplete="off" autocapitalize="characters"></label><div class="obrow"><button class="btn danger pri" type="button" id="delGo">Excluir para sempre</button><button class="btn" type="button" id="delCancel">Cancelar</button><span class="msg" id="delMsg" role="status"></span></div></div>
+</div>
 </div>
 </section>
 
 <div class="modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="smTitle"><div class="mcard"><h3 id="smTitle"></h3><div id="smBody"></div><div class="obrow"><button class="btn pri" type="button" id="smUse">Usar este treino</button><button class="btn" type="button" id="smNo">Agora não</button><span class="msg" id="smMsg" role="status"></span></div></div></div>
+<div class="modal" id="doneModal" hidden role="dialog" aria-modal="true" aria-labelledby="dnTitle"><div class="mcard donecard"><h3 id="dnTitle"></h3><p class="msg" id="dnSub"></p><img id="dnImg" alt="Cartão do treino concluído" width="1080" height="1350"><div class="obrow"><button class="btn pri" type="button" id="dnShare">Compartilhar imagem</button><button class="btn" type="button" id="dnSave">Baixar</button><button class="link" type="button" id="dnClose">Fechar</button></div></div></div>
+<div class="modal" id="privModal" hidden role="dialog" aria-modal="true" aria-labelledby="pvTitle"><div class="mcard privcard"><h3 id="pvTitle">Política de privacidade</h3>
+<p class="msg">Última atualização: novembro de 2026.</p>
+<h4>O que guardamos</h4><ul><li>E-mail e senha (a senha é guardada criptografada pelo Supabase; ninguém consegue ler).</li><li>Nome, sexo, idade, altura e objetivo, pra calcular calorias e montar o treino.</li><li>Treinos, cargas, repetições, pesagens, medidas, preferências da dieta e foto de perfil, se você colocar.</li></ul>
+<h4>Pra que usamos</h4><p>Só pra o app funcionar pra você: mostrar seu treino, seu progresso e sua dieta em qualquer aparelho. Não vendemos, não mostramos anúncios e não compartilhamos seus dados com empresas.</p>
+<h4>Quem vê</h4><p>Só você. Nos grupos, os participantes veem apenas seu primeiro nome, foto, dias treinados na semana e sequência. Cargas, peso, medidas e dieta nunca aparecem. O link de compartilhar treino leva só a lista de exercícios.</p>
+<h4>Onde fica</h4><p>Num banco de dados Supabase, com acesso protegido por regras que só deixam cada pessoa ler os próprios dados. Sem conta, tudo fica só no seu aparelho.</p>
+<h4>Seus direitos (LGPD)</h4><p>Você pode baixar uma cópia dos seus dados (Perfil → Backup), corrigir qualquer informação e excluir a conta com tudo dentro (Perfil → Excluir minha conta). A exclusão é imediata e definitiva.</p>
+<h4>Saúde</h4><p>As sugestões de treino e dieta são educativas e não substituem um profissional. Em caso de dor, lesão ou condição de saúde, procure um médico ou nutricionista.</p>
+<div class="obrow"><button class="btn pri" type="button" id="privClose">Entendi</button></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="timer" id="timer" hidden role="timer" aria-live="polite"><small id="tmLabel"></small><strong id="tmTime">0:00</strong><div class="tb"><button type="button" id="tmMinus" aria-label="Menos 15 segundos">−15</button><button type="button" id="tmPlus" aria-label="Mais 15 segundos">+15</button><button type="button" id="tmPause">Pausar</button><button type="button" id="tmClose">Fechar</button></div></div>
 
 <script src="config.js?v=3.2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="app.js?v=5.0"></script>
+<script src="app.js?v=6.0"></script>
 </body>
 </html>

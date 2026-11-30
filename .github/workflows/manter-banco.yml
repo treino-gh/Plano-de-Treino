@@ -1,0 +1,17 @@
+name: Manter banco ativo
+# O Supabase gratuito pausa o projeto depois de 7 dias sem uso. Esta tarefa faz uma consulta leve a cada 3 dias.
+on:
+  schedule:
+    - cron: '17 12 */3 * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consulta leve no Supabase
+        run: |
+          code=$(curl -sS -o /dev/null -w "%{http_code}" \
+            "https://swwfdunvthjekhwbjjhe.supabase.co/rest/v1/perfis?select=user_id&limit=1" \
+            -H "apikey: sb_publishable_doC-cp5tKggNzo7FeknEqw_hFECipqR")
+          echo "Resposta do Supabase: $code"
+          test "$code" -lt 500
