@@ -714,7 +714,7 @@ if(leveOn()){box.hidden=false;box.innerHTML=`<div><b>Semana leve até ${dm(aj.le
 else if(st.length>=3&&!(LSget('ficha-leve-adiar','')>=today())){box.hidden=false;box.innerHTML=`<div><b>Hora de uma semana leve?</b><span>${st.length} exercícios estão travados há 2 semanas ou mais (${esc(st.slice(0,3).map(id=>exInfo({id}).name).join(', '))}${st.length>3?'…':''}). Uma semana com metade das séries ajuda a recuperar e destravar.</span></div><div class="obrow"><button class="btn pri" type="button" data-leve="on">Fazer semana leve</button><button class="btn" type="button" data-leve="later">Agora não</button></div>`}
 else box.hidden=true}
 // recordes recentes
-const rec=prEvents().slice(-3).reverse();renderResumo();$('hjPrs').innerHTML=rec.length?rec.map(r=>`<li><span class="medal" aria-hidden="true"></span><div><b>${esc(r.nome)}</b><span>${esc(kgf(r.kg))} × ${esc((r.reps||[]).join(', '))} · ${dm(r.data)}</span></div></li>`).join(''):`<li class="empty">${emptyArt('medal','Seus recordes vão aparecer aqui quando você superar uma carga.')}</li>`;
+const rec=prEvents().slice(-3).reverse();renderResumo();renderHojeAgua();$('hjPrs').innerHTML=rec.length?rec.map(r=>`<li><span class="medal" aria-hidden="true"></span><div><b>${esc(r.nome)}</b><span>${esc(kgf(r.kg))} × ${esc((r.reps||[]).join(', '))} · ${dm(r.data)}</span></div></li>`).join(''):`<li class="empty">${emptyArt('medal','Seus recordes vão aparecer aqui quando você superar uma carga.')}</li>`;
 // dica
 {const gb=$('hjGroup');if(S.store&&S.store.kind==='remote'&&G.cur&&G.members.length){gb.hidden=false;gb.innerHTML=`<div class="hjgh"><h3>${esc(G.cur.nome)}</h3><a href="#grupos" class="link">Ver grupo</a></div>${rankHTML(G.members,3)}`}else{gb.hidden=false;gb.innerHTML=`<div class="hjgh"><h3>Treine com seus amigos</h3><a href="#grupos" class="link">${S.store&&S.store.kind==='remote'?'Criar ou entrar num grupo':'Saiba mais'}</a></div><p class="msg">Monte um grupo e acompanhe quem está mantendo a frequência. Ninguém vê suas cargas nem seu peso.</p>`}}
 const doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5),tp=TIPS[doy%TIPS.length];$('hjTip').innerHTML=`<b>${tp[0]}</b> ${tp[1]}`;
@@ -1177,8 +1177,10 @@ L.push('END:VCALENDAR');return L.join('\r\n')}
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 function renderAvisos(){const st=canNotify()?Notification.permission:'nao';
 $('pfNotTxt').textContent=st==='granted'?'Ativadas: o app avisa quando o descanso acaba, mesmo com ele em segundo plano.':st==='denied'?'Bloqueadas no navegador. Libere nas configurações do site pra receber o aviso do descanso.':st==='nao'?'Este navegador não permite notificações. No iPhone, instale o app na tela inicial primeiro.':'Receba um aviso quando o descanso acabar, mesmo com o app em segundo plano.';
-$('pfNot').hidden=st!=='default';$('pfHora').value=ajustes().hora||LSget('ficha-hora','18:00')}
+$('pfNot').hidden=st!=='default';{const hs=aguaHoras();$('pfAg1').value=hs[0];$('pfAg2').value=hs[1]}$('pfHora').value=ajustes().hora||LSget('ficha-hora','18:00')}
 $('pfNot').addEventListener('click',async()=>{const r=await askNotify();renderAvisos();if(r==='granted'){notify('Notificações ativadas','Você vai ser avisado quando o descanso acabar.','teste')}});
+$('pfAgIcs').addEventListener('click',()=>{const hs=[$('pfAg1').value||'10:00',$('pfAg2').value||'16:00'];saveAjustes({aguaHoras:hs}).then(scheduleAgua).catch(()=>{});download(new Blob([icsAgua(hs)],{type:'text/calendar;charset=utf-8'}),'lembretes-agua.ics');$('pfAgMsg').textContent='Arquivo baixado. Abra ele pra criar os 2 lembretes diários de água no calendário do celular.'});
+['pfAg1','pfAg2'].forEach(id=>$(id).addEventListener('change',()=>{saveAjustes({aguaHoras:[$('pfAg1').value||'10:00',$('pfAg2').value||'16:00']}).then(scheduleAgua).catch(()=>{})}));
 $('pfIcs').addEventListener('click',()=>{const h=$('pfHora').value||'18:00';LSset('ficha-hora',h);saveAjustes({hora:h}).catch(()=>{});if(!trainDays(S.plan)){toast('Seu treino não tem dias de treino.');return}
 download(new Blob([icsFile(h)],{type:'text/calendar;charset=utf-8'}),'lembretes-treino.ics');$('pfIcsMsg').textContent='Arquivo baixado. Abra ele pra adicionar os lembretes ao calendário do celular (avisa 15 min antes).'});
 // privacidade e exclusão de conta
@@ -1312,13 +1314,43 @@ box.hidden=false;box.innerHTML=`<div class="rsh"><div><span class="tag">${w?'Sem
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rsok]');if(b){LSset(b.dataset.rsok,true);$('hjResumo').hidden=true}});
 
 /* ---------- check-in da dieta ---------- */
-function checkin(){const c=ajustes().checkin;return c&&c.data===today()?{data:c.data,r:Array.isArray(c.r)?c.r:[],agua:+c.agua||0}:{data:today(),r:[],agua:0}}
+function checkin(){const c=ajustes().checkin;return c&&c.data===today()?{data:c.data,r:Array.isArray(c.r)?c.r:[],agua:+c.agua||0,calor:!!c.calor}:{data:today(),r:[],agua:0,calor:false}}
 let ckT=0;function saveCheckin(c){S.perfil.ajustes=Object.assign(ajustes(),{checkin:c});LSset(AJKEY(),S.perfil.ajustes);clearTimeout(ckT);ckT=setTimeout(()=>{saveAjustes({checkin:c}).catch(()=>{})},900)}
-function aguaMeta(){const mt=metas(),p=mt.peso||+S.perfil.peso_kg||70;return Math.max(6,Math.round(p*35/250))}
-function renderAgua(){const c=checkin(),n=aguaMeta(),box=$('agua');if(!box)return;
-box.innerHTML=`<div class="agh"><b>Água hoje</b><span>${c.agua} de ${n} copos (250 ml) · ${String(Math.round(c.agua*.25*10)/10).replace('.',',')} de ${String(Math.round(n*.25*10)/10).replace('.',',')} L</span></div><div class="cups">${Array.from({length:n},(_,i)=>`<button type="button" class="cup${i<c.agua?' on':''}" data-cup="${i+1}" aria-label="${i+1} ${i?'copos':'copo'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l-1.6 15.2a2 2 0 0 1-2 1.8H9.6a2 2 0 0 1-2-1.8z"/><path class="w" d="M7.2 10h9.6l-1 9.2a1 1 0 0 1-1 .8H9.2a1 1 0 0 1-1-.8z"/></svg></button>`).join('')}</div>`}
-document.addEventListener('click',e=>{const cp=e.target.closest('[data-cup]');if(cp){const c=checkin(),v=+cp.dataset.cup;c.agua=c.agua===v?v-1:v;saveCheckin(c);renderAgua();if(c.agua===aguaMeta())toast('Meta de água batida hoje!');return}
+/* meta de água (só bebidas; a comida traz ~20% a mais):
+   base = maior valor entre a ingestão adequada por sexo e idade (NASEM/IOM 2004: 3,0 L homens e 2,2 L mulheres a partir de 19 anos; 2,6 e 1,8 L de 14 a 18)
+   e 35 ml por kg de peso; + ~0,5 L por hora de treino no dia (ACSM 2007: suor de 0,4 a 1,8 L/h);
+   + 0,5 L pra quem quer emagrecer (500 ml antes das refeições: Dennis 2010, Parretti 2015); + 0,5 L em dia quente */
+function aguaInfo(){const p=S.perfil,mt=metas(),peso=mt.peso||+p.peso_kg||70,f=p.sexo==='f',idade=+p.idade||25,aj=ajustes(),c=checkin();
+const ai=idade<19?(f?1.8:2.6):(f?2.2:3.0),porKg=peso*.035,base=Math.max(ai,porKg);
+const tw=(new Date().getDay()+6)%7,d=S.plan[tw],treino=d&&!d.rest?Math.round((aj.tempo||60)/60*.5*4)/4+(d.ex.some(x=>x.id==='cardio')?.25:0):0;
+const emag=p.objetivo==='perder'?.5:0,calor=c.calor?.5:0,L=Math.min(6,base+treino+emag+calor),cups=Math.round(L/.25);
+const parts=[`${fmtL(base)} de base (${porKg>ai?`35 ml por kg, ${fmtInt(peso)} kg`:`${f?'mulher':'homem'}${idade<19?' de 14 a 18 anos':' adulto'}`})`];
+if(treino)parts.push(`${fmtL(treino)} do treino de hoje`);if(emag)parts.push(`${fmtL(emag)} pra emagrecer (500 ml antes das refeições)`);if(calor)parts.push(`${fmtL(calor)} do dia quente`);
+return{L:cups*.25,cups,parts,treino}}
+const fmtL=v=>String(Math.round(v*100)/100).replace('.',',')+' L';
+const aguaMeta=()=>aguaInfo().cups;
+function addAgua(n){const c=checkin(),meta=aguaMeta(),antes=c.agua;c.agua=Math.max(0,Math.min(40,c.agua+n));saveCheckin(c);renderAgua();renderHojeAgua();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}if(antes<meta&&c.agua>=meta){toast('<b>Meta de água batida hoje!</b> Seu corpo agradece.','pr');confetti()}}
+function aguaEsperado(){const h=new Date(),hr=h.getHours()+h.getMinutes()/60;return Math.max(0,Math.min(1,(hr-7)/(21-7)))}
+function renderAgua(){const c=checkin(),inf=aguaInfo(),n=inf.cups,box=$('agua');if(!box)return;
+box.innerHTML=`<div class="agh"><b>Água hoje</b><span>${c.agua} de ${n} copos (250 ml) · ${fmtL(c.agua*.25)} de ${fmtL(inf.L)}</span></div><div class="cups">${Array.from({length:Math.max(n,c.agua)},(_,i)=>`<button type="button" class="cup${i<c.agua?' on':''}" data-cup="${i+1}" aria-label="${i+1} ${i?'copos':'copo'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l-1.6 15.2a2 2 0 0 1-2 1.8H9.6a2 2 0 0 1-2-1.8z"/><path class="w" d="M7.2 10h9.6l-1 9.2a1 1 0 0 1-1 .8H9.2a1 1 0 0 1-1-.8z"/></svg></button>`).join('')}</div>
+<div class="obrow agact"><button type="button" class="btn sm" data-agua="2">+ Garrafinha (500 ml)</button><button type="button" class="chip sm${c.calor?'':''}" data-calor="1" aria-pressed="${c.calor}">Dia quente (+0,5 L)</button></div>
+<details class="agwhy"><summary>Como a meta é calculada</summary><p>${esc(inf.parts.join(' + '))} = <b>${fmtL(inf.L)}</b> de bebidas. A comida traz uns 20% a mais de água.</p><ul><li>Ficar 2% desidratado (1 kg pra quem pesa 56 kg) já tira força e repetições no treino.</li><li>Creatina não desidrata nem dá câimbra; basta manter a meta do dia.</li><li>Pra emagrecer, 500 ml de água 30 min antes das refeições ajuda a comer um pouco menos.</li><li>Urina clara ou amarelo-claro é o melhor sinal de que está bem hidratado.</li><li>Não precisa passar muito da meta: água demais de uma vez também faz mal.</li></ul></details>`}
+// água na tela Hoje, com aviso se estiver atrasado pro horário
+function renderHojeAgua(){const box=$('hjAgua');if(!box)return;const c=checkin(),inf=aguaInfo(),n=inf.cups,esp=Math.floor(n*aguaEsperado()),falta=esp-c.agua,pct=Math.min(100,c.agua/n*100);
+box.innerHTML=`<div class="hjct"><b>Água hoje</b><span>${c.agua} de ${n} copos · ${fmtL(c.agua*.25)} de ${fmtL(inf.L)}${c.agua>=n?' · meta batida!':''}</span><div class="hjbar"><i style="width:${pct}%"></i></div>${falta>=2&&c.agua<n?`<span class="agwarn">Você se lembrou de beber água? Pelo horário, o ideal era ter uns ${esp} copos. Bebe ${falta>=4?'2 copos':'1 copo'} agora.</span>`:''}</div><div class="obrow"><button class="btn pri" type="button" data-agua="1">+1 copo</button><button class="btn" type="button" data-agua="2">+500 ml</button></div>`}
+document.addEventListener('click',e=>{const cp=e.target.closest('[data-cup]');if(cp){const c=checkin(),v=+cp.dataset.cup;addAgua((c.agua===v?v-1:v)-c.agua);return}
+const ag=e.target.closest('[data-agua]');if(ag){addAgua(+ag.dataset.agua);return}
+const cl=e.target.closest('[data-calor]');if(cl){const c=checkin();c.calor=!c.calor;saveCheckin(c);renderAgua();renderHojeAgua();return}
 const mk=e.target.closest('[data-mchk]');if(mk){const c=checkin(),i=+mk.dataset.mchk;c.r=c.r.includes(i)?c.r.filter(x=>x!==i):[...c.r,i];saveCheckin(c);try{navigator.vibrate&&navigator.vibrate(12)}catch(err){}renderMealChecks()}});
+// lembretes de água: 2 por dia, no calendário (funciona com o app fechado) e por notificação com o app aberto
+const AGMSG=['Você se lembrou de tomar água hoje?','Já bebeu sua água da tarde? Bora pra meta!','Hora de um copo d\'água.','Músculo é 75% água: já bebeu hoje?'];
+const aguaHoras=()=>{const h=ajustes().aguaHoras;return Array.isArray(h)&&h.length===2?h:['10:00','16:00']};
+function icsAgua(hs){const now=new Date(),stamp=now.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',url=location.origin+location.pathname,ymd=iso(now).replace(/-/g,'');const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Overload//PT-BR','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+hs.forEach((h,i)=>{const[hh,mm]=h.split(':').map(Number),t=pad(hh)+pad(mm)+'00',e=pad(hh)+pad(Math.min(59,mm+10))+'00';
+L.push('BEGIN:VEVENT','UID:agua-'+i+'-'+stamp+'@overload-treino','DTSTAMP:'+stamp,'DTSTART:'+ymd+'T'+t,'DTEND:'+ymd+'T'+e,'RRULE:FREQ=DAILY','SUMMARY:'+AGMSG[i].replace(/[,;]/g,' '),'DESCRIPTION:Marque os copos no Overload: '+url,'URL:'+url,'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+AGMSG[i].replace(/[,;]/g,' '),'TRIGGER:PT0M','END:VALARM','END:VEVENT')});
+L.push('END:VCALENDAR');return L.join('\r\n')}
+let agT=[];function scheduleAgua(){agT.forEach(clearTimeout);agT=[];const now=new Date();aguaHoras().forEach((h,i)=>{const[hh,mm]=h.split(':').map(Number),t=new Date();t.setHours(hh,mm,0,0);const ms=t-now;
+if(ms>0&&ms<864e5)agT.push(setTimeout(()=>{const c=checkin(),n=aguaMeta();if(c.agua<n){const msg=AGMSG[i]+` (${c.agua} de ${n} copos até agora)`;if(document.hidden)notify('Água',msg,'agua');else toast('<b>Água:</b> '+esc(msg))}renderHojeAgua()},ms))})}
 function renderMealChecks(){const c=checkin(),all=document.querySelectorAll('[data-mchk]');all.forEach(b=>{const on=c.r.includes(+b.dataset.mchk);b.setAttribute('aria-pressed',String(on));b.closest('.meal').classList.toggle('eaten',on)});
 const t=$('mealProg');if(t)t.textContent=all.length?`${c.r.length} de ${all.length} refeições feitas hoje`:''}
 
@@ -1367,7 +1399,7 @@ function renderAll(){S.plan=planOf();if(S.day==null||S.plan[S.day].rest)S.day=pi
 async function reload(){const d=await S.store.load();S.regs=d.regs;S.peso=d.peso;S.perfil=d.perfil||{};renderAll()}
 function setLoading(t){$('boot').hidden=!t;if(t)$('bootTxt').textContent=t}
 async function startLocal(){S.store=LocalStore();S.user=null;document.body.classList.remove('authing');await reload();setLoading('');maybeOnboard();G.loaded=true;renderGrupos()}
-function maybeOnboard(){if(obNeeded()&&!LSget('ficha-ob-pulou',false))startOnboarding();else afterReady();syncDevicePrefs()}
+function maybeOnboard(){scheduleAgua();if(obNeeded()&&!LSget('ficha-ob-pulou',false))startOnboarding();else afterReady();syncDevicePrefs()}
 // preferências que antes ficavam só no aparelho passam a ir pra conta (e voltam ao entrar em outro aparelho)
 function syncDevicePrefs(){if(!S.store)return;const aj=ajustes(),r=S.perfil.ajustes&&typeof S.perfil.ajustes==='object'?S.perfil.ajustes:{},patch={};
 const ob=LSget('ficha-ob-respostas',null);if(ob&&!r.local){patch.local=ob.local||'academia';patch.limites=ob.limites||[]}

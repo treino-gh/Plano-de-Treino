@@ -664,6 +664,10 @@ img{-webkit-user-drag:none}
 input,textarea,select{font-size:max(16px,1em)}
 .splashname{display:block;margin-top:10px;font-size:22px;font-weight:850;font-stretch:115%;color:var(--ink);letter-spacing:-.01em}
 .splash{display:grid;justify-items:center}
+.hjpeso.aguah{border-left-color:#3b82f6}.aguah .hjct .hjbar i{background:#3b82f6}
+.agwarn{display:block;margin-top:4px;color:light-dark(#1d4ed8,#93c5fd)!important;font-weight:600}
+.agact{margin-top:10px}.chip.sm{min-height:38px;font-size:14px;padding:0 14px}
+.agwhy{margin-top:12px;font-size:14px}.agwhy summary{cursor:pointer;font-weight:700;color:var(--soft)}.agwhy p{margin:8px 0 4px}.agwhy ul{margin:4px 0 0;padding-left:18px;color:var(--soft)}.agwhy li{margin:3px 0}
 </style>
 </head>
 <body>
@@ -715,6 +719,7 @@ input,textarea,select{font-size:max(16px,1em)}
 <div class="hjpeso" id="hjPeso" hidden><div><b>Pesagem de hoje</b><span>De manhã, em jejum. O app usa a média da semana, então pesar quase todo dia deixa a meta mais precisa.</span></div><form id="hjPesoForm" class="hjpf"><input id="hjKg" inputmode="decimal" placeholder="Peso em kg" aria-label="Peso em kg"><button class="btn pri" type="submit">Salvar</button><span class="msg" id="hjMsg" role="status"></span></form></div>
 <div class="hjpeso leve" id="hjLeve" hidden></div>
 <div class="hjpeso cardio" id="hjCardio" hidden></div>
+<div class="hjpeso aguah" id="hjAgua"></div>
 <div class="hjbox resumo" id="hjResumo" hidden></div>
 <div class="hjbox grbox" id="hjGroup" hidden></div>
 <div class="hj2">
@@ -915,6 +920,7 @@ input,textarea,select{font-size:max(16px,1em)}
 <div class="meal">
 <div class="mh"><h3>Avisos</h3></div>
 <div class="pfredo"><div><b>Aviso do descanso</b><span id="pfNotTxt"></span></div><button class="btn" type="button" id="pfNot">Ativar notificações</button></div>
+<div class="pfredo"><div><b>Lembretes de água</b><span>Dois lembretes por dia no calendário do celular, tipo "Você se lembrou de tomar água hoje?". Com o app aberto, ele também avisa se você estiver atrasado na meta.</span><span class="msg" id="pfAgMsg" role="status"></span></div><div class="obrow"><label class="hora">1º lembrete<input type="time" id="pfAg1" value="10:00"></label><label class="hora">2º lembrete<input type="time" id="pfAg2" value="16:00"></label><button class="btn pri" type="button" id="pfAgIcs">Adicionar ao calendário</button></div></div>
 <div class="pfredo"><div><b>Lembretes de treino</b><span>Cria lembretes no calendário do seu celular nos seus dias de treino, 15 min antes do horário. Funciona até com o app fechado.</span><span class="msg" id="pfIcsMsg" role="status"></span></div><div class="obrow"><label class="hora">Horário<input type="time" id="pfHora" value="18:00"></label><button class="btn pri" type="button" id="pfIcs">Adicionar ao calendário</button></div></div>
 </div>
 
@@ -954,6 +960,6 @@ input,textarea,select{font-size:max(16px,1em)}
 
 <script src="config.js?v=3.2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="app.js?v=7.2"></script>
+<script src="app.js?v=7.3"></script>
 </body>
 </html>
