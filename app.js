@@ -1327,6 +1327,11 @@ const metaTheme=document.querySelector('meta[name=theme-color]');
 function setThemeColor(){const v=(location.hash.slice(1)||'hoje'),dark=matchMedia('(prefers-color-scheme: dark)').matches;let c=dark?'#121314':'#ffffff';
 if(v==='treino'&&!document.body.classList.contains('authing')){const d=S.plan&&S.plan[S.day];if(d&&!d.rest)c=PL[d.p][0]}if(metaTheme)metaTheme.setAttribute('content',c)}
 
+/* ---------- sem zoom (pinça, duplo toque, Ctrl + roda e Ctrl +/-) ---------- */
+['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+window.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0','Add','Subtract'].includes(e.key))e.preventDefault()});
 /* ---------- animações ---------- */
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 // barra colorida embaixo da anilha escolhida: escorrega até o dia novo, esticando e trocando de cor
