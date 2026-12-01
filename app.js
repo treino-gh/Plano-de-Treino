@@ -504,6 +504,7 @@ const week=$('week'),rows=$('rows');
 function renderWeek(){const p=S.editing?S.draft:S.plan,tw=(new Date().getDay()+6)%7;
 week.innerHTML=p.map((d,i)=>{const c=d.rest?['transparent','#000']:PL[d.p];const short=d.rest?'Folga':esc(d.n.length>6?d.n.slice(0,5)+'.':d.n);
 return `<button class="plate${d.rest?' rest':''}${i===tw?' today':''}" type="button" data-wd="${i}" style="--pc:${c[0]};--pt:${c[1]}" aria-pressed="${i===S.day}"><span class="disc"><b>${WD[i].slice(0,3)}</b>${dayIconSvg(d)}</span><span class="lab"><i class="lg">${d.rest?'Descanso':esc(d.n)}</i><i class="sh">${WD[i].slice(0,3)}</i><span>${i===tw?'hoje':d.rest?'recuperar':d.ex.length===1?'1 exercício':d.ex.length+' exercícios'}</span></span></button>`}).join('')+'<i class="weekbar" aria-hidden="true"></i>';placeBar()}
+function refreshSets(i,it){const el=$('sets-'+i);if(el)el.innerHTML=setRows(i,it);renderQP(i)}
 function setRows(i,it){
 const info=exInfo(it),sv=ses(),cur=sv.ex[info.id]||[],rs=recsOf(info.id),last=rs[rs.length-1],r=rangeOf(it.s);
 if(info.id==='cardio'){const c=cur[0]||{};return `<li class="set cardio${c.ok?' ok':''}"><span class="sn">1</span><input type="hidden" class="skg" id="skg-${i}-0" value="0"><input class="srp" id="srp-${i}-0" inputmode="numeric" value="${c.reps!=null?esc(c.reps):''}" placeholder="${esc(r.top||20)}" aria-label="Minutos de cardio"><span class="u">min</span><button type="button" class="chk" data-set="${i}:0" aria-label="Concluir cardio" aria-pressed="${!!c.ok}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>`}
@@ -526,8 +527,8 @@ $('dname').textContent='Treino '+d.n;$('dfocus').textContent=(leveOn()?'Semana l
 rows.innerHTML=d.ex.map((it,i)=>{const e=exInfo(it),q=encodeURIComponent(e.name.replace(/\(.*?\)/g,'')+' execução'),done=todayRegs(e.id).length>0;
 const img=e.img?`<img src="img/${e.img}.webp" alt="Execução: ${esc(e.name)}" loading="lazy" width="240" height="180">`:`<div class="noimg"><span>${esc(e.name)}</span></div>`;
 const df=LIB[e.id]?difOf(e.id):0,nv=ajustes().nivel,ev=evtOf(e.id),easy=EASIER[e.id];
-return `<article class="exr${done?' done':''}" data-id="${esc(e.id)}" style="--i:${i}"><div class="media">${img}<div class="mus" title="Músculos trabalhados">${body(e.m)}</div></div><div class="info"><span class="num">Exercício ${i+1} de ${d.ex.length}</span><div class="ex">${esc(e.name)}${df?`<span class="difb d${df}">${DIFTXT[df]}</span>`:''}</div><p class="tip">${esc(e.tip)}</p>${ev?`<p class="evt"><b>Pra render mais:</b> ${esc(ev)}</p>`:''}${nv==='ini'&&df===3?`<p class="evt warnb">Este exige técnica. Peça pro professor olhar a execução${easy&&LIB[easy]?` ou troque por <b>${esc(LIB[easy][0])}</b>`:''}.</p>`:''}<a class="yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Ver vídeo no YouTube</a>${variantsOf(e.id).length?`<div class="vars"><span>Trocar por:</span>${variantsOf(e.id).map(v=>`<button type="button" class="vchip" data-swap="${i}:${v}">${esc(LIB[v][0])}${difOf(v)!==df?`<small class="vd d${difOf(v)}">${difOf(v)===3?'mais difícil':difOf(v)===1?'mais fácil':'médio'}</small>`:''}</button>`).join('')}</div>`:''}<p class="last" id="last-${i}"></p>${noteHTML(e.id)}</div><div class="side"><div class="sethead"><span class="sr">${esc(it.s)}</span>${done?'<span class="donechip">Feito hoje</span>':''}</div>${warmHTML(it,i,d)}<ol class="sets" id="sets-${i}">${setRows(i,it)}</ol><div class="setfoot"><button type="button" class="link" data-addset="${i}">+ série</button><button class="btn sm" type="button" data-save="${i}">${done?'Registrar de novo':'Salvar exercício'}</button></div></div></article>`}).join('');
-fillLast();dayProgress();applyFocus();setThemeColor();
+return `<article class="exr${done?' done':''}" data-id="${esc(e.id)}" style="--i:${i}"><div class="media">${img}<div class="mus" title="Músculos trabalhados">${body(e.m)}</div></div><div class="info"><span class="num">Exercício ${i+1} de ${d.ex.length}</span><div class="ex">${esc(e.name)}${df?`<span class="difb d${df}">${DIFTXT[df]}</span>`:''}</div><p class="tip">${esc(e.tip)}</p>${ev?`<p class="evt"><b>Pra render mais:</b> ${esc(ev)}</p>`:''}${nv==='ini'&&df===3?`<p class="evt warnb">Este exige técnica. Peça pro professor olhar a execução${easy&&LIB[easy]?` ou troque por <b>${esc(LIB[easy][0])}</b>`:''}.</p>`:''}<a class="yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Ver vídeo no YouTube</a>${variantsOf(e.id).length?`<div class="vars"><span>Trocar por:</span>${variantsOf(e.id).map(v=>`<button type="button" class="vchip" data-swap="${i}:${v}">${esc(LIB[v][0])}${difOf(v)!==df?`<small class="vd d${difOf(v)}">${difOf(v)===3?'mais difícil':difOf(v)===1?'mais fácil':'médio'}</small>`:''}</button>`).join('')}</div>`:''}<p class="last" id="last-${i}"></p>${noteHTML(e.id)}<button type="button" class="infotgl" data-info="${i}" aria-expanded="false">Ver dicas e vídeo do exercício</button></div><div class="side"><div class="sethead"><span class="sr">${esc(it.s)}</span>${done?'<span class="donechip">Feito hoje</span>':''}</div>${warmHTML(it,i,d)}<div class="qp" id="qp-${i}"></div><ol class="sets" id="sets-${i}">${setRows(i,it)}</ol><div class="setfoot"><button type="button" class="link" data-addset="${i}">+ série</button><button class="btn sm" type="button" data-save="${i}">${done?'Registrar de novo':'Salvar exercício'}</button></div></div></article>`}).join('');
+fillLast();dayProgress();applyFocus();setThemeColor();d.ex.forEach((_,i)=>renderQP(i));
 if(S.animDay&&!RM()){rows.classList.remove('stagger');void rows.offsetWidth;rows.classList.add('stagger');clearTimeout(rows._st);rows._st=setTimeout(()=>rows.classList.remove('stagger'),1200)}S.animDay=false;
 }
 function fillLast(){
@@ -595,14 +596,14 @@ rows.addEventListener('click',async e=>{
 const ab=e.target.closest('[data-act]');if(ab&&S.editing){editAct(ab.dataset.act,+ab.dataset.ei);return}
 const sw=e.target.closest('[data-swap]');if(sw){const[i,v]=sw.dataset.swap.split(':');const day=S.plan[S.day],it=day.ex[+i],old=exInfo(it).name;const np=JSON.parse(JSON.stringify(S.plan));np[S.day].ex[+i]={id:v,s:it.s};
 try{await S.store.savePerfil({plano:np});S.perfil.plano=np;S.plan=np;renderTreino();renderHoje();renderProg();toast(`Trocado: ${esc(old)} → ${esc(LIB[v][0])}`)}catch(err){toast('Não deu pra trocar agora.')}return}
-const rb=e.target.closest('[data-rir]');if(rb){const[i,k]=rb.dataset.rir.split(':').map(Number),it=S.plan[S.day].ex[i],sv=ses(),cur=readSets(i);const o=[null,2,1,0,3],v=cur[k].rir;cur[k].rir=o[(o.indexOf(v)+1)%o.length];sv.ex[exInfo(it).id]=cur;sesSave(sv);$('sets-'+i).innerHTML=setRows(i,it);const nb=document.querySelector(`[data-rir="${i}:${k}"]`);if(nb)nb.focus();return}
-const add=e.target.closest('[data-addset]');if(add){const i=+add.dataset.addset,it=S.plan[S.day].ex[i],id=exInfo(it).id,sv=ses();const cur=readSets(i);cur.push({kg:cur.length?cur[cur.length-1].kg:null,reps:null,ok:false});sv.ex[id]=cur;sesSave(sv);$('sets-'+i).innerHTML=setRows(i,it);return}
+const rb=e.target.closest('[data-rir]');if(rb){const[i,k]=rb.dataset.rir.split(':').map(Number),it=S.plan[S.day].ex[i],sv=ses(),cur=readSets(i);const o=[null,2,1,0,3],v=cur[k].rir;cur[k].rir=o[(o.indexOf(v)+1)%o.length];sv.ex[exInfo(it).id]=cur;sesSave(sv);refreshSets(i,it);const nb=document.querySelector(`[data-rir="${i}:${k}"]`);if(nb)nb.focus();return}
+const add=e.target.closest('[data-addset]');if(add){const i=+add.dataset.addset,it=S.plan[S.day].ex[i],id=exInfo(it).id,sv=ses();const cur=readSets(i);cur.push({kg:cur.length?cur[cur.length-1].kg:null,reps:null,ok:false});sv.ex[id]=cur;sesSave(sv);refreshSets(i,it);return}
 const ck=e.target.closest('[data-set]');if(ck){const[i,k]=ck.dataset.set.split(':').map(Number),it=S.plan[S.day].ex[i],info=exInfo(it),sv=ses();const cur=readSets(i);const s=cur[k];
-if(s.ok){s.ok=false;sv.ex[info.id]=cur;sesSave(sv);$('sets-'+i).innerHTML=setRows(i,it);return}
+if(s.ok){s.ok=false;sv.ex[info.id]=cur;sesSave(sv);refreshSets(i,it);return}
 if(s.kg==null||!(s.kg>=0)){$('skg-'+i+'-'+k).focus();toast('Coloque a carga da série.');return}
 if(!s.reps){const ph=parseInt($('srp-'+i+'-'+k).placeholder);if(ph>0)s.reps=ph;else{$('srp-'+i+'-'+k).focus();toast('Coloque as repetições da série.');return}}
-s.ok=true;S.pop=i+':'+k;try{navigator.vibrate&&navigator.vibrate(15)}catch(err){}if(!LSget(sesStartKey(),null))LSset(sesStartKey(),Date.now());for(let j=k+1;j<cur.length;j++)if(!cur[j].ok&&cur[j].kg==null)cur[j].kg=s.kg;sv.ex[info.id]=cur;sesSave(sv);$('sets-'+i).innerHTML=setRows(i,it);S.pop=null;
-if(cur.every(x=>x.ok)){await saveExercise(i,true);if(info.id!=='cardio')startTimer(restFor(it.s,it.id),'próximo exercício')}else startTimer(restFor(it.s,it.id),info.name+' · série '+(k+2));return}
+s.ok=true;S.pop=i+':'+k;try{navigator.vibrate&&navigator.vibrate(15)}catch(err){}if(!LSget(sesStartKey(),null))LSset(sesStartKey(),Date.now());for(let j=k+1;j<cur.length;j++)if(!cur[j].ok&&cur[j].kg==null)cur[j].kg=s.kg;sv.ex[info.id]=cur;sesSave(sv);refreshSets(i,it);S.pop=null;
+if(cur.every(x=>x.ok)){await saveExercise(i,true);if(info.id!=='cardio'){const nx=S.plan[S.day].ex.find(x=>!todayRegs(x.id).length);startTimer(restFor(it.s,it.id),nx?'próximo: '+exInfo(nx).name:'último exercício feito!')}}else startTimer(restFor(it.s,it.id),info.name+' · série '+(k+2));return}
 const b=e.target.closest('[data-save]');if(b){saveExercise(+b.dataset.save,false)}});
 rows.addEventListener('input',e=>{const t=e.target;if(S.editing||!t.matches('.skg,.srp'))return;const m=t.id.match(/-(\d+)-(\d+)$/);if(!m)return;const i=+m[1],it=S.plan[S.day].ex[i],sv=ses();sv.ex[exInfo(it).id]=readSets(i);sesSave(sv)});
 
@@ -1379,6 +1380,45 @@ if(pf){pf.hidden=!show;$('pfInstTxt').textContent=INST?'Instale pra ter o ícone
 async function doInstall(){if(!INST){toast(esc(installHelp()));return}INST.prompt();try{const r=await INST.userChoice;if(r.outcome==='accepted')INST=null}catch(e){}renderInstall()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-install]');if(!b)return;if(b.dataset.install==='later'){const d=new Date();d.setDate(d.getDate()+7);LSset('ficha-inst-fechado',iso(d));renderInstall();return}doInstall()});
 $('pfInstBtn').addEventListener('click',doInstall);
+/* ---------- painel rápido do modo treino: série atual com botões grandes ---------- */
+const KGSTEP=[-5,-2.5,2.5,5],CARDSTEP=[10,15,20,25,30,45];
+function qpState(i){const d=S.plan[S.day],it=d.ex[i];if(!it||!$('sets-'+i))return null;const info=exInfo(it),cur=readSets(i),k=cur.findIndex(s=>!s.ok);
+return{it,info,cur,k,n:cur.length,r:rangeOf(it.s),low:+((String(it.s).match(/x\s*(\d+)/)||[0,0])[1])}}
+function qpReps(i,k){const el=$('srp-'+i+'-'+k);if(!el)return null;const v=parseInt(el.value);return v>0?v:(parseInt(el.placeholder)||null)}
+function renderQP(i){const box=$('qp-'+i);if(!box)return;const st=qpState(i);if(!st){box.innerHTML='';return}
+const{info,cur,k,n,r,low}=st,cardio=info.id==='cardio';const card=box.closest('.exr');if(card)card.classList.toggle('started',k!==0);
+if(k<0){box.innerHTML=`<div class="qpdone"><b>${cardio?'Cardio feito':'Todas as séries feitas'}</b><span>${todayRegs(info.id).length?'Exercício salvo.':'Toque em Salvar exercício.'}</span></div>`;return}
+const kgEl=$('skg-'+i+'-'+k),kg=num(kgEl?kgEl.value:''),reps=qpReps(i,k),rir=cur[k].rir;
+if(cardio){box.innerHTML=`<div class="qph"><b>Cardio</b><span>minutos</span></div>
+<div class="qprow"><button type="button" class="qb" data-q="${i}:r:-5" aria-label="Menos 5 minutos">−5</button><output class="qv">${reps||'—'}<small>min</small></output><button type="button" class="qb" data-q="${i}:r:5" aria-label="Mais 5 minutos">+5</button></div>
+<div class="qchips">${CARDSTEP.map(v=>`<button type="button" class="qc${v===reps?' on':''}" data-q="${i}:rs:${v}">${v}</button>`).join('')}</div>
+<button type="button" class="btn pri qgo" data-qdone="${i}:${k}">Concluir cardio</button>`;return}
+const top=r.top||Math.max(low,10),from=Math.max(1,(low||top)-1),to=Math.min(from+5,top+1),chips=[];for(let v=from;v<=to;v++)chips.push(v);
+box.innerHTML=`<div class="qph"><b>Série ${k+1} de ${n}</b><span>meta: ${esc(String(it_s(st)))}</span></div>
+<div class="qlbl">Carga (kg)</div>
+<div class="qprow"><button type="button" class="qb sm" data-q="${i}:k:-5" aria-label="Menos 5 kg">−5</button><button type="button" class="qb sm" data-q="${i}:k:-2.5" aria-label="Menos 2,5 kg">−2,5</button><label class="qv qin"><input inputmode="decimal" data-qkg="${i}:${k}" value="${isFinite(kg)?esc(String(kg).replace('.',',')):''}" placeholder="0" aria-label="Carga da série ${k+1} em kg"></label><button type="button" class="qb sm" data-q="${i}:k:2.5" aria-label="Mais 2,5 kg">+2,5</button><button type="button" class="qb sm" data-q="${i}:k:5" aria-label="Mais 5 kg">+5</button></div>
+<div class="qlbl">Repetições</div>
+<div class="qprow"><button type="button" class="qb" data-q="${i}:r:-1" aria-label="Menos 1 repetição">−</button><output class="qv">${reps||'—'}</output><button type="button" class="qb" data-q="${i}:r:1" aria-label="Mais 1 repetição">+</button></div>
+<div class="qchips">${chips.map(v=>`<button type="button" class="qc${v===reps?' on':''}${v>=low&&v<=top?' in':''}" data-q="${i}:rs:${v}">${v}</button>`).join('')}</div>
+<div class="qlbl">Quantas ainda dava pra fazer? <span>(opcional)</span></div>
+<div class="qrir">${[0,1,2,3].map(v=>`<button type="button" class="qr${rir===v?' on':''}" data-q="${i}:s:${v}" aria-pressed="${rir===v}">${v===3?'3+':v}</button>`).join('')}</div>
+<button type="button" class="btn pri qgo" data-qdone="${i}:${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Concluir série ${k+1}</button>`}
+const it_s=st=>st.it.s;
+function qpWrite(i,k,field,val){const sv=ses(),st=qpState(i);if(!st)return;const cur=st.cur;
+if(field==='kg'){const el=$('skg-'+i+'-'+k);if(el)el.value=String(val).replace('.',',');cur[k].kg=val;for(let j=k+1;j<cur.length;j++)if(!cur[j].ok){cur[j].kg=val;const e2=$('skg-'+i+'-'+j);if(e2)e2.value=String(val).replace('.',',')}}
+if(field==='reps'){const el=$('srp-'+i+'-'+k);if(el)el.value=val;cur[k].reps=val}
+if(field==='rir')cur[k].rir=cur[k].rir===val?null:val;
+sv.ex[st.info.id]=cur;sesSave(sv)}
+rows.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){const[i,f,v]=q.dataset.q.split(':'),I=+i,st=qpState(I);if(!st||st.k<0)return;const k=st.k;
+if(f==='k'){const el=$('skg-'+I+'-'+k),cur=num(el?el.value:''),nv=Math.max(0,Math.round(((isFinite(cur)?cur:0)+(+v))*100)/100);qpWrite(I,k,'kg',nv)}
+else if(f==='r'){const cur=qpReps(I,k)||0;qpWrite(I,k,'reps',Math.max(1,Math.min(199,cur+(+v))))}
+else if(f==='rs')qpWrite(I,k,'reps',+v);
+else if(f==='s')qpWrite(I,k,'rir',+v);
+try{navigator.vibrate&&navigator.vibrate(8)}catch(err){}refreshSets(I,S.plan[S.day].ex[I]);return}
+const dn=e.target.closest('[data-qdone]');if(dn){const[i,k]=dn.dataset.qdone.split(':').map(Number);const el=$('srp-'+i+'-'+k);if(el&&!el.value&&el.placeholder)el.value=el.placeholder;const b=document.querySelector(`[data-set="${i}:${k}"]`);if(b)b.click();setTimeout(()=>{const qp=$('qp-'+i);if(qp&&S.focus!=null&&document.body.classList.contains('focusing')){const y=qp.getBoundingClientRect().top+scrollY-((($('focusTop')||{}).offsetHeight)||0)-8;window.scrollTo({top:y,behavior:RM()?'auto':'smooth'})}},60);return}
+const tg=e.target.closest('[data-info]');if(tg){const card=tg.closest('.exr'),on=!card.classList.contains('showinfo');card.classList.toggle('showinfo',on);tg.setAttribute('aria-expanded',String(on));tg.textContent=on?'Esconder dicas':'Ver dicas e vídeo do exercício'}});
+rows.addEventListener('change',e=>{const q=e.target.closest('[data-qkg]');if(!q)return;const[i,k]=q.dataset.qkg.split(':').map(Number),v=num(q.value);if(isFinite(v)&&v>=0&&v<1000){qpWrite(i,k,'kg',Math.round(v*100)/100);refreshSets(i,S.plan[S.day].ex[i])}});
+
 /* ---------- animações ---------- */
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 // barra colorida embaixo da anilha escolhida: escorrega até o dia novo, esticando e trocando de cor

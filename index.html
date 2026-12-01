@@ -705,6 +705,48 @@ span.chip.n{background:var(--panel);color:var(--soft)}
 .edhead .edchk{flex-direction:row;align-items:center;gap:10px;font-size:16px;align-self:center}
 .edhead .edchk input{min-height:0;width:22px;height:22px;padding:0;flex:none}
 .pfredo>div.obrow{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:10px;max-width:none}
+/* v8: painel rápido do modo treino */
+.qp,.infotgl{display:none}
+body.focusing .exr.cur .qp{display:grid;gap:10px;margin-bottom:16px;padding:16px;border-radius:20px;background:var(--panel);border:2px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.qph{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.qph b{font-size:20px;font-weight:850}.qph span{color:var(--soft);font-size:14px}
+.qlbl{font-size:13px;font-weight:700;color:var(--soft);margin-top:4px}.qlbl span{font-weight:500}
+.qprow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(96px,1.6fr) repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+.qprow:has(>.qb:nth-of-type(2):last-of-type){grid-template-columns:72px minmax(0,1fr) 72px}
+.qb{appearance:none;font:inherit;font-size:18px;font-weight:800;min-height:58px;border-radius:16px;border:2px solid var(--mute2);background:var(--bg);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;padding:0 4px;touch-action:manipulation}
+.qb.sm{font-size:16px}
+.qv{display:flex;align-items:baseline;justify-content:center;gap:4px;min-height:58px;border-radius:16px;background:var(--bg);font-size:34px;font-weight:850;font-stretch:110%;font-variant-numeric:tabular-nums;line-height:58px}
+.qv small{font-size:14px;font-weight:600;color:var(--soft)}
+.qin input{all:unset;width:3.6ch;text-align:right;font:inherit;font-size:34px;font-weight:850;font-variant-numeric:tabular-nums;color:var(--ink)}
+.qin{cursor:text}
+.qchips{display:flex;gap:6px;flex-wrap:wrap}
+.qc{appearance:none;font:inherit;font-size:17px;font-weight:700;min-width:46px;min-height:46px;border-radius:12px;border:1.5px solid var(--mute2);background:transparent;color:var(--soft);cursor:pointer;flex:1;touch-action:manipulation}
+.qc.in{color:var(--ink);border-color:var(--ink)}
+.qc.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qrir{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qr{appearance:none;font:inherit;font-size:18px;font-weight:800;min-height:48px;border-radius:12px;border:1.5px dashed var(--mute2);background:transparent;color:var(--soft);cursor:pointer;touch-action:manipulation}
+.qr.on{border-style:solid;border-color:var(--c);background:var(--c);color:var(--ct)}
+.qgo{min-height:64px;font-size:19px;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:18px;background:var(--c)!important;color:var(--ct)!important;border-color:var(--c)!important}
+.qgo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.qpdone{display:grid;gap:2px;text-align:center;padding:8px}.qpdone b{font-size:18px}.qpdone span{color:var(--soft);font-size:14px}
+.qb:active,.qc:active,.qr:active,.qgo:active{transform:scale(.95)}
+/* modo treino: séries no topo, dicas recolhidas */
+body.focusing .exr.cur{display:flex;flex-direction:column}
+body.focusing .exr.cur .info{order:0}body.focusing .exr.cur .side{order:1}body.focusing .exr.cur .media{order:2;margin-top:16px}
+body.focusing .exr.cur:not(.showinfo) :is(.tip,.evt,.yt,.vars){display:none}
+body.focusing .exr.cur:not(.showinfo) .media{display:none}
+body.focusing .infotgl{display:inline-flex;align-items:center;margin:8px 0 4px;font:inherit;font-size:14px;font-weight:700;color:var(--soft);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+body.focusing .exr.cur .set:not(.ok){opacity:.6}
+body.focusing .exr.cur .set.ok{opacity:1}
+@media(max-width:420px){.qprow{gap:6px}.qb{min-height:56px;border-radius:14px}.qb.sm{font-size:15px}.qv,.qin input{font-size:30px}.qprow{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(88px,1.5fr) repeat(2,minmax(0,1fr))}}
+body.focusing .exr.cur .num,body.focusing .exr.cur .sethead{display:none}
+body.focusing .exr.cur:not(.showinfo) .notebtn:not(.has){display:none}
+body.focusing .exr.cur .info .ex{font-size:clamp(22px,6vw,30px)}
+body.focusing .exr.cur .last{margin-top:6px;font-size:14px}
+body.focusing .infotgl{margin:4px 0 0}
+body.focusing .timer{padding:12px 14px;gap:8px}body.focusing .timer #tmTime{font-size:32px}
+@media(max-width:760px){body.focusing .timer{left:8px;right:8px;width:auto;transform:none;bottom:8px}body.focusing .timer:not([hidden]){animation:none}body.focusing:has(#timer:not([hidden])) main{padding-bottom:170px}}
+@media(max-width:600px){body.focusing .timer{grid-template-columns:auto minmax(0,1fr);align-items:center}body.focusing .timer .tb{flex-wrap:nowrap;justify-content:flex-end;gap:5px}body.focusing .timer button{flex:0 1 auto;padding:0 8px;font-size:14px;min-width:0}body.focusing .timer strong,body.focusing .timer #tmTime{font-size:30px}body.focusing:has(#timer:not([hidden])) main{padding-bottom:130px}}
+body.focusing .exr.cur.started .warm{display:none}
 </style>
 </head>
 <body>
@@ -1001,6 +1043,6 @@ span.chip.n{background:var(--panel);color:var(--soft)}
 
 <script src="config.js?v=3.2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="app.js?v=7.7"></script>
+<script src="app.js?v=8.0"></script>
 </body>
 </html>
