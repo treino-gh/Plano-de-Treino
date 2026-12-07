@@ -747,6 +747,54 @@ body.focusing .timer{padding:12px 14px;gap:8px}body.focusing .timer #tmTime{font
 @media(max-width:760px){body.focusing .timer{left:8px;right:8px;width:auto;transform:none;bottom:8px}body.focusing .timer:not([hidden]){animation:none}body.focusing:has(#timer:not([hidden])) main{padding-bottom:170px}}
 @media(max-width:600px){body.focusing .timer{grid-template-columns:auto minmax(0,1fr);align-items:center}body.focusing .timer .tb{flex-wrap:nowrap;justify-content:flex-end;gap:5px}body.focusing .timer button{flex:0 1 auto;padding:0 8px;font-size:14px;min-width:0}body.focusing .timer strong,body.focusing .timer #tmTime{font-size:30px}body.focusing:has(#timer:not([hidden])) main{padding-bottom:130px}}
 body.focusing .exr.cur.started .warm{display:none}
+/* v8.1: modo treino com foto no topo e visual novo */
+.fhero,.fdots{display:none}
+body.focusing .exr.cur{overflow:hidden;padding:0 0 18px;gap:0;border-radius:24px;border:0;box-shadow:0 10px 30px -12px color-mix(in srgb,var(--c) 45%,transparent),var(--shadow)}
+body.focusing .exr.cur>.info,body.focusing .exr.cur>.side{padding:0 18px}
+body.focusing .exr.cur .media{display:none!important}
+body.focusing .exr.cur .fhero{display:block;position:relative;order:-1;height:min(36vh,330px);background:#f8f1e9;overflow:hidden}
+.fhero img{width:100%;height:100%;object-fit:contain;display:block;padding:14px 14px 22px}
+body.focusing .exr.cur .fhero img{animation:heroin .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes heroin{from{transform:scale(1.06);opacity:.4}to{transform:none;opacity:1}}
+.fhero::after{content:"";position:absolute;inset:auto 0 0 0;height:46px;background:linear-gradient(transparent,var(--card));pointer-events:none}
+.fhero::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--c);z-index:1}
+.fhnoimg{height:100%;display:grid;place-items:center;padding:24px;text-align:center;font-size:24px;font-weight:850;color:var(--ct);background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000))}
+.fhn{position:absolute;left:14px;top:16px;z-index:2;display:inline-flex;align-items:baseline;gap:1px;padding:6px 12px;border-radius:999px;background:rgba(17,18,20,.82);color:#fff;font-size:18px;font-weight:850;font-variant-numeric:tabular-nums;backdrop-filter:blur(6px)}
+.fhn small{font-size:13px;font-weight:600;opacity:.7}
+.fhmus{position:absolute;right:12px;bottom:14px;z-index:2;width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;place-items:center;overflow:hidden}
+.fhmus svg.body{width:66px;height:62px}
+body.focusing .exr.cur .info{padding-top:12px}body.focusing .exr.cur .side{margin-top:14px}
+body.focusing .exr.cur .fdots{display:flex;align-items:center;gap:6px;margin:2px 0 8px}
+.fdots i{width:10px;height:10px;border-radius:50%;background:var(--mute);transition:background-color .3s,transform .3s}
+.fdots i.ok{background:var(--c)}
+.fdots i.now{background:transparent;box-shadow:inset 0 0 0 2.5px var(--c);animation:pulse 1.6s ease-in-out infinite}
+.fdots i.pop{animation:dotpop .45s cubic-bezier(.2,1.6,.4,1)}
+.fdots span{margin-left:6px;font-size:13px;font-weight:700;color:var(--soft)}
+@keyframes pulse{50%{transform:scale(1.3)}}
+@keyframes dotpop{0%{transform:scale(.4)}60%{transform:scale(1.5)}100%{transform:scale(1)}}
+body.focusing .exr.cur .info .ex{font-size:clamp(24px,7vw,34px);line-height:1.08;letter-spacing:-.01em}
+body.focusing .exr.cur .difb{vertical-align:6px}
+body.focusing .exr.cur .last{padding:10px 12px;border-radius:14px;background:var(--panel)}
+body.focusing .exr.cur .qp{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,var(--card)),var(--card));border:1.5px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:24px;padding:18px 16px;box-shadow:0 1px 0 color-mix(in srgb,#fff 6%,transparent) inset}
+.qb{background:var(--card);border-color:color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.qv{background:var(--bg);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 35%,transparent)}
+.qv.bump,.qin.bump{animation:bump .28s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{40%{transform:scale(1.08)}}
+.qc.on{background:var(--c);color:var(--ct);border-color:var(--c)}
+.qc.in:not(.on){border-color:color-mix(in srgb,var(--c) 70%,transparent);color:var(--ink)}
+.qgo{box-shadow:0 10px 22px -10px var(--c);transition:transform .12s,box-shadow .2s}
+.qgo:active{box-shadow:0 4px 10px -6px var(--c)}
+body.focusing .exr.cur.fin-r{animation:finr .38s cubic-bezier(.2,.8,.2,1)}
+body.focusing .exr.cur.fin-l{animation:finl .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes finr{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes finl{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+body.focusing #fcBar{transition:width .5s cubic-bezier(.2,.8,.2,1)}
+body.focusing .fcnav .btn{box-shadow:0 6px 18px -8px rgba(0,0,0,.35);border-radius:18px}
+@media(min-width:900px){body.focusing .exr.cur{max-width:760px;margin:0 auto}body.focusing .exr.cur .fhero{height:340px}}
+body.focusing .exr.cur{align-items:stretch}
+body.focusing .exr.cur .info .difb{display:none}
+.fhd{position:absolute;right:14px;top:16px;z-index:2;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:800;background:rgba(17,18,20,.82);color:#fff;backdrop-filter:blur(6px)}
+.fhd.d1{background:rgba(31,122,55,.9)}.fhd.d3{background:rgba(180,83,9,.92)}
 </style>
 </head>
 <body>
@@ -1043,6 +1091,6 @@ body.focusing .exr.cur.started .warm{display:none}
 
 <script src="config.js?v=3.2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="app.js?v=8.0"></script>
+<script src="app.js?v=8.1"></script>
 </body>
 </html>
